@@ -1,0 +1,13 @@
+{
+  "note": "Template only. Replace with exact observed live action/channel and commissioned element ID. No reading values belong here.",
+  "bindings": [
+    {
+      "action_name": "EXACT_ACTION_NAME_FROM_CAPTURE",
+      "channel": "EXACT_DATA_CHANNEL_FROM_CAPTURE",
+      "element_id": "COMMISSIONED_EXISTING_ELEMENT_ID",
+      "approved": false,
+      "approved_by": "",
+      "globally_unique_action": false
+    }
+  ]
+}

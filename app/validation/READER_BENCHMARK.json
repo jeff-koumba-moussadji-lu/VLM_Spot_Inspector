@@ -1,0 +1,290 @@
+{
+  "schema": "project-gauge-ai/reader-benchmark/2",
+  "what": "v0.7.0 readers (gauge_reader 1.0.0, display reader 1.0.0, router 1.0.0) scored against human-reviewed reference readings of real inspection photographs",
+  "evidence_level": "LOCAL RESULT on an x86-64 evaluation host. Not a Core I/O measurement, not a Spot receipt, not Orbit proof.",
+  "reader_code_sha256_of_concatenated_sources": "d824d89cf8c379cf40abf15b0e6fb1b83498d671d79bc7aef9df8f1f8431e1a1",
+  "environment": {
+    "host": "x86-64 Linux, 2 CPU cores",
+    "python": "CPython 3.8.20",
+    "numpy": "1.24.4",
+    "opencv-python-headless": "4.10.0.84",
+    "onnxruntime": "1.16.3 (CPU)",
+    "rapidocr_onnxruntime": "1.4.4",
+    "language_model": "none",
+    "gpu": "none"
+  },
+  "data": {
+    "source": "handoff source S0912 COREIO_Human_Reference_Workbench_20261025: 1,636 reviewed photographs, most 1066x600 pixels",
+    "split": "by action group, sha256('gauge-bench-v1' + group) parity; the same split as the v0.6.0 dial benchmark",
+    "tasks": {
+      "dial": [
+        522,
+        605
+      ],
+      "digital": [
+        192,
+        171
+      ],
+      "photohelic": [
+        13,
+        18
+      ],
+      "liquid_level": [
+        22,
+        18
+      ],
+      "container_presence": [
+        8,
+        11
+      ],
+      "rotameter": [
+        8,
+        9
+      ],
+      "digital_status": [
+        9,
+        13
+      ],
+      "lamp_status": [
+        3,
+        5
+      ],
+      "multiple/mixed/linear": [
+        5,
+        4
+      ]
+    },
+    "tasks_note": "[development, held-out] image counts",
+    "labels_used_by_readers": false
+  },
+  "protocol": {
+    "fixed_before_results": true,
+    "dial": "value within the reviewer's tolerance of a reference channel; every image with a numeric reference in the denominator",
+    "display": "references are exact transcriptions (tolerance 0); an image is correct when EVERY reference reading is matched by an output field, one field per reading; 'with units' also needs the canonical unit",
+    "development_split": "all design and tuning (display reader v1-v3, router v1-v3)",
+    "held_out_split": "scored once for the display reader and once for the automatic path, after the code was frozen. The dial images of this split were scored once before, in v0.6.0, with the dial reader alone; the dial reader has not been changed since except that Photohelic/Magnehelic faces are no longer accepted.",
+    "after_scoring": "one change was made after the held-out run: a time budget that stops a second reader from starting after 90 s. It cannot trigger on the evaluation host (slowest photo 28.8 s), so the figures below are those of the shipped code on this host.",
+    "interval": "Wilson 95 %"
+  },
+  "automatic_path_router_plus_readers": {
+    "development": {
+      "dial": {
+        "eligible": 506,
+        "correct": [
+          388,
+          506,
+          "76.7 %"
+        ],
+        "accepted_ok": 327,
+        "accepted_ok_correct": [
+          310,
+          327,
+          "94.8 %"
+        ]
+      },
+      "display": {
+        "eligible": 184,
+        "all_values_correct": [
+          79,
+          184,
+          "42.9 %"
+        ],
+        "accepted_ok": 39,
+        "accepted_ok_all_correct": [
+          35,
+          39,
+          "89.7 %"
+        ]
+      },
+      "photohelic": {
+        "eligible": 13,
+        "correct": 1,
+        "accepted_ok": 0
+      },
+      "other_tasks_without_a_reader": {
+        "images": 55,
+        "accepted_ok": 4
+      }
+    },
+    "held_out": {
+      "dial": {
+        "eligible": 586,
+        "correct": [
+          403,
+          586,
+          "68.8 % [64.9-72.4]"
+        ],
+        "correct_with_unit": [
+          296,
+          586
+        ],
+        "accepted_ok": [
+          371,
+          586,
+          "63.3 %"
+        ],
+        "accepted_ok_correct": [
+          332,
+          371,
+          "89.5 % [86.0-92.2]"
+        ],
+        "unreadable_controls_accepted": [
+          1,
+          19
+        ],
+        "routing_of_605_images": {
+          "graduation_marks": 385,
+          "numbered_scale": 128,
+          "round_rim_only": 27,
+          "display_text": 29,
+          "nothing_found": 36
+        }
+      },
+      "display": {
+        "eligible": 166,
+        "all_values_correct": [
+          65,
+          166,
+          "39.2 % [32.1-46.7]"
+        ],
+        "all_values_and_units_correct": [
+          46,
+          166
+        ],
+        "accepted_ok": [
+          42,
+          166,
+          "25.3 %"
+        ],
+        "accepted_ok_all_correct": [
+          33,
+          42,
+          "78.6 % [64.1-88.3]"
+        ],
+        "controls_accepted": [
+          0,
+          5
+        ],
+        "by_routing": {
+          "display_confirmed_ok": {
+            "right": 33,
+            "wrong": 5
+          },
+          "display_text_for_review": {
+            "right": 32,
+            "wrong": 46
+          },
+          "nothing_found": 45,
+          "sent_to_dial_reader": {
+            "accepted_wrongly": 4,
+            "for_review": 6
+          }
+        }
+      },
+      "photohelic": {
+        "eligible": 18,
+        "correct": 0,
+        "accepted_ok": 0
+      },
+      "other_tasks_without_a_reader": {
+        "images": 60,
+        "accepted_ok": 3,
+        "detail": "container_presence 1 of 11, liquid_level 2 of 18, others 0"
+      },
+      "seconds_per_image_on_evaluation_host": {
+        "median": 3.57,
+        "p95": 15.08,
+        "max": 28.81,
+        "median_when_both_readers_ran": 11.7,
+        "note": "two processes sharing two cores; dial text recognition of this split was already cached. NOT a Core I/O timing: the v0.6.0 robot run was 10-20 times slower than this host."
+      }
+    },
+    "targets": {
+      "accuracy_above_85_percent": "NOT MET for all photos of either kind. Dials: 89.5 % among the 63 % accepted. Displays: 78.6 % among the 25 % accepted.",
+      "under_300_seconds": "expected for one reader; a photo that needs both readers may approach the limit on the Core I/O (time budget 90 s for the first reader, unchanged worker deadline 240 s). Not measured on the robot."
+    }
+  },
+  "display_reader_alone": {
+    "development": {
+      "eligible": 184,
+      "all_values_correct": [
+        85,
+        184,
+        "46.2 %"
+      ],
+      "accepted_ok": 44,
+      "accepted_ok_all_values_and_units_correct": [
+        40,
+        44,
+        "90.9 %"
+      ],
+      "controls_accepted": [
+        0,
+        8
+      ]
+    },
+    "held_out": {
+      "eligible": 166,
+      "reference_readings": 431,
+      "all_values_correct": [
+        72,
+        166,
+        "43.4 % [36.1-51.0]"
+      ],
+      "all_values_and_units_correct": [
+        48,
+        166,
+        "28.9 %"
+      ],
+      "reading_recall_value": [
+        228,
+        431,
+        "52.9 %"
+      ],
+      "status": {
+        "ok": 43,
+        "needs_review": 82,
+        "unreadable": 41
+      },
+      "accepted_ok_all_values_correct": [
+        38,
+        43,
+        "88.4 % [75.5-94.9]"
+      ],
+      "accepted_ok_all_values_and_units_correct": [
+        36,
+        43,
+        "83.7 %"
+      ],
+      "controls_accepted": [
+        0,
+        5
+      ],
+      "seconds_per_image_on_evaluation_host": {
+        "mean": 4.14,
+        "median": 3.93,
+        "max": 15.5
+      }
+    }
+  },
+  "dial_reader_alone": "validation/history_v0.6.0/GAUGE_BENCHMARK.json (held-out 405 / 586 = 69.1 %; accepted 375, 332 correct = 88.5 %)",
+  "robot_photographs_of_2026_11_04_and_16": {
+    "what": "the seven 1920x1080 photographs exported from the Core I/O queue; six drive keypads, one wide shot of two cabinets",
+    "result": "six read as display with three fields each (speed rpm, frequency Hz, current A), status ok; the wide shot unreadable with nothing drawn",
+    "evidence_level": "sanity check on the build machine. The display reader was developed with these photographs in view, so this is NOT an accuracy measurement and NOT a Core I/O result. Values of the three 2026-11-16 photographs equal those written in the field handoff."
+  },
+  "known_weak_points": [
+    "displays: low-contrast dot-matrix LCDs photographed small or blurred are often not found (41 of 166 held-out photos unreadable)",
+    "displays: seven-segment LED read-outs are misread by the bundled recogniser",
+    "displays: a printed label with a number and a unit can be accepted as a display (3 of 60 held-out photos of other instrument types)",
+    "router: 4 of 171 held-out display photos were read as dials and accepted",
+    "dials: unchanged from v0.6.0 (few readable scale numbers, several pointers, edgewise meters)",
+    "Photohelic / Magnehelic gauges are detected and never accepted, but not read"
+  ],
+  "not_measured": [
+    "anything of v0.7.0 on the Core I/O",
+    "Orbit display",
+    "commissioned displays on repeat captures (no labelled repeat captures of one screen exist)",
+    "language-model assistant"
+  ]
+}

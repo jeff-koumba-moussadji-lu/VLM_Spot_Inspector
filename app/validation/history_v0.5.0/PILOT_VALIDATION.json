@@ -1,0 +1,105 @@
+{
+  "schema": "project-gauge-ai/pilot-validation/2",
+  "version": "0.5.0",
+  "validated_at_utc": "2026-11-06T03:27:32.016767+00:00",
+  "software": {
+    "application": {
+      "run": 559,
+      "passed": 559,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "skip_reasons": [],
+      "python": "3.12.14",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "dependencies": "real host SDK protobuf/client; network, model, Docker and Orbit fixtures; real local subprocess/SQLite/file operations"
+    },
+    "runtime_package": {
+      "run": 38,
+      "passed": 38,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "total": {
+      "run": 597,
+      "passed": 597,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "syntax": {
+      "python38_grammar_files": 101,
+      "bash_syntax_files": 41,
+      "scope": "syntax only; not native CPython3.8 or ARM64 execution"
+    },
+    "systemd_unit_validation": {
+      "scope": "static unit verification with Docker dependency fixture; no service started; not target systemd245 boot test",
+      "analyzer": "systemd 257 (257.13-1~deb13u1)",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "units": [
+        "project-gauge-model.service",
+        "project-gauge-pipeline.service",
+        "project-gauge-model-recovery.timer"
+      ]
+    },
+    "upgrade_preimages": [
+      "0.3.0",
+      "0.3.0 plus model fix 0.3.1",
+      "0.4.0"
+    ],
+    "upgrade_config_sdk_spool_preserved": true,
+    "observer_stdlib_entrypoints": true
+  },
+  "implemented": [
+    "Native Spot three-artifact publication: marked JPEG, explicit JSON attachment, associated metadata",
+    "All-type bounded Spot content readback and exact uncertain-write reconciliation",
+    "One-time robot credential validation and protected local persistence",
+    "Fixed root model service, spot-account pipeline service, bounded recovery timer and pipeline watchdog",
+    "Read-only portable exact Orbit verification on a reachable host; offline acceptance bound to current artifacts",
+    "Durable collector cursor, backoff/authentication circuit, failed-image quarantine and model-generation fencing",
+    "RAM guards retained; spool pressure pause, separate root model disk reserve and bounded owned log segments"
+  ],
+  "historical_supplied_evidence": {
+    "three_spot_storage_receipts": true,
+    "three_corrected_spot_identifier_matches": true,
+    "orbit_copied_image_rendered": true,
+    "orbit_json_attachment_channel_visible": true,
+    "orbit_json_and_metadata_contents_verified": false,
+    "orbit_download_hashes_verified": false,
+    "real_ai_inference_in_transport_test": false,
+    "meaning": "Supplied historical evidence only; no new live robot or Orbit tests were performed here."
+  },
+  "hardware": {
+    "native_cuda_compile": "not_performed_here",
+    "native_python38_arm64_execution": "not_performed_here",
+    "native_systemd245_boot_and_permissions": "not_performed_here",
+    "gpu_vision_offload": "not_performed_here",
+    "actual_instrument_inference": "not_performed_here",
+    "live_robot_collection": "not_performed_here",
+    "live_daq_write": "not_performed_here",
+    "live_orbit_content_readback": "not_performed_here",
+    "24h_or_longer_soak": "not_performed_here"
+  },
+  "performance": {
+    "inference_target_seconds_exclusive": 300,
+    "worker_preparation_and_child_deadline_seconds": 240,
+    "measured_real_image_latency": null,
+    "accuracy_target_exclusive": 0.85,
+    "measured_real_image_accuracy": null,
+    "held_out_cohort": null
+  },
+  "qualification": "software_tested_unattended_pilot_candidate_not_hardware_qualified",
+  "limits": [
+    "Automatic boot configuration is implemented; actual Core I/O boot, power loss and network interruption require on-device qualification.",
+    "Native compilation/warmup and previous Qwen HTTP500/RAM behavior remain live qualification steps.",
+    "General model candidates require review; unverified marks do not establish calibrated gauge geometry.",
+    "Spot receipts, exact Spot derived-content proof, exact Orbit artifact proof, native UI rendering and accuracy are distinct.",
+    "Orbit unsigned portable reports are operator-supplied artifact-bound evidence, not a fresh query or cryptographic signature.",
+    "No automatic data purge: disk reserves deliberately pause processing when storage is low.",
+    "Queue and synchronization delay may exceed the local inference deadline; field workload must be measured.",
+    "No image, model weight, current on-device receipt/database/log or live credential was reconstructed as device evidence."
+  ]
+}

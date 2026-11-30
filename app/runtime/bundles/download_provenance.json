@@ -1,0 +1,12 @@
+{
+  "llama_source": {
+    "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/1f5accb8d0056e6099cd5b772b1cb787dd590a13",
+    "commit": "1f5accb8d0056e6099cd5b772b1cb787dd590a13",
+    "sha256": "f44edaac93a4a9c1841aafc25f3e19f23116a0e7a1405b63d236dd39db549419"
+  },
+  "cmake": {
+    "url": "https://files.pythonhosted.org/packages/93/a5/b48cccc7ebaabc10de59931649d2a8636455e0619efa4a1a22cad3640c3b/cmake-3.28.3-py2.py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+    "filename": "cmake-3.28.3-py2.py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+    "sha256": "795c4c7f0ad16cc6553085502a76aa7fcf36fd2f4c8420542d1c7f3be6f9de1e"
+  }
+}

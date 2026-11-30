@@ -1,0 +1,9 @@
+Autowalk AI v0.2.0 builds on the user's supplied inspection project source.
+Bundled third-party wheels retain their original licenses and metadata inside each wheel.
+Boston Dynamics SDK packages remain subject to their included SDK license.
+Model weights, NVIDIA runtime images and the legacy inference dependency installation are not redistributed here.
+Synthetic test fixtures are transport/software tests, not measured robot results.
+
+v0.6.0 additions: vision_wheels/ contains unmodified wheels from PyPI (OpenCV, ONNX Runtime, RapidOCR with its
+bundled PP-OCR ONNX models, pyclipper, Shapely, PyYAML and pure-Python dependencies). Each wheel carries its own
+licence in its .dist-info directory; names, versions and SHA-256 are listed in vision_wheels/manifest.json.

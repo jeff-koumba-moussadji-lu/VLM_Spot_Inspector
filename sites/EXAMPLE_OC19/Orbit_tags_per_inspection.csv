@@ -1,0 +1,628 @@
+﻿mission,inspection,tags (one per line in Orbit),note
+OC19_Pilot,VFD1,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+OC19_Pilot,VFD7,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+OC19_Pilot,VFD8,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+OC19_Pilot,VFD5,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+OC19_Pilot,VFD4,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+OC19_Pilot,VFD6,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+OC19_Pilot,VFD2,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+OC19_Pilot,VFD3,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+OC19_Pilot,PB1A-ATS212-09-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,outlet_press_01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,inlet_press_01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,Temp_ashcroft_01,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,Temp_ashcroft_02,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,diff_press_midwest_01,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,sahara_purge_flow01,"type=dial
+range=200-600
+unit=SCFM
+field=Purge flow:SCFM:200:600:below=0","Sahara purge flow, 200-600 SCFM. Needle below 200 = inactive / zero purge: reported as 0"
+OC19_Pilot,Temp_ashcroft_03,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,rosemount_digital_press01,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,ashcroft_press_01,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+OC19_Pilot,ashcroft_press_02,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+OC19_Pilot,ashcroft_press_03,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+OC19_Pilot,rosemount_digital_press11,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,diff_press_midwest_02,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,rosemount_digital_press02,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,ashcroft_press_04,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+OC19_Pilot,fisher_press_02,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Fisher 0-160 psi (photo 24 Nov)
+OC19_Pilot,Temp_ashcroft_06,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,dewpoint_transmitter01,"type=display
+field=Dew Point:°C:-110:20",Process Insights dew point transmitter; the minus sign is printed apart from the digits
+OC19_Pilot,diff_press_midwest_29,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,dewpoint_transmitter02,"type=display
+field=Dew Point:°C:-110:20",Process Insights dew point transmitter; the minus sign is printed apart from the digits
+OC19_Pilot,ashcroft_press_05,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+OC19_Pilot,ashcroft_press_06,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+OC19_Pilot,rosemount_digital_press03,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,diff_press_midwest_08,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,Temp_ashcroft_10,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,diff_press_midwest_09,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,Temp_ashcroft_11,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,sahara_purge_flow03,"type=dial
+range=200-600
+unit=SCFM
+field=Purge flow:SCFM:200:600:below=0","Sahara purge flow, 200-600 SCFM. Needle below 200 = inactive / zero purge: reported as 0"
+OC19_Pilot,swagelok_press02,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Swagelok 0-200 psi outer / 0-13.5 bar inner
+OC19_Pilot,diff_press_midwest_10,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_11,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,Temp_ashcroft_09,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,king_flow_03,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:18:other=3.53147",King: SCFH right scale (2-18); a value read on the SLPH x100 scale (0-5) is converted
+OC19_Pilot,ge_hygropro_09,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,PB1A-ATS212-6-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,press_200_04,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+OC19_Pilot,outlet_press_04,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,inlet_press_04,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,outlet_press_03,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,inlet_press_03,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,PB1A-ATS212-7-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,PB1A-ATS212-6-00,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,hmi_press,"type=display
+field=Pressure:psi:0:200",Atlas Copco ZH1000 screen: big number = delivery pressure. Other screen values left out
+OC19_Pilot,press_200_03,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+OC19_Pilot,press_200_02,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+OC19_Pilot,inlet_press_02,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,outlet_press_02,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,press_200_01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+OC19_Pilot,Temp_ashcroft_05,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,ge_hygropro_01,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,wika_press01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",WIKA 0-200 psi outer / 0-13.5 bar inner
+OC19_Pilot,diff_press_midwest_04,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_05,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_03,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,Temp_ashcroft_04,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,king_flow_01,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:18:other=3.53147",King: SCFH right scale (2-18); a value read on the SLPH x100 scale (0-5) is converted
+OC19_Pilot,diff_press_midwest_06,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,swagelok_press01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Swagelok 0-200 psi outer / 0-13.5 bar inner
+OC19_Pilot,ge_hygropro_02,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,Temp_ashcroft_07,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,sahara_purge_flow02,"type=dial
+range=200-600
+unit=SCFM
+field=Purge flow:SCFM:200:600:below=0","Sahara purge flow, 200-600 SCFM. Needle below 200 = inactive / zero purge: reported as 0"
+OC19_Pilot,Temp_ashcroft_08,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,diff_press_midwest_07,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_28,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_13,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_27,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_16,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_15,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,Temp_ashcroft_16,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,Temp_ashcroft_17,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,sahara_purge_flow04,"type=dial
+range=200-600
+unit=SCFM
+field=Purge flow:SCFM:200:600:below=0","Sahara purge flow, 200-600 SCFM. Needle below 200 = inactive / zero purge: reported as 0"
+OC19_Pilot,Temp_ashcroft_15,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,diff_press_midwest_14,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,ge_hygropro_04,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,parker_press_02,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Parker 0-200 psi outer / 0-14 bar inner
+OC19_Pilot,ki_flow_02,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:20:other=0.0353147",Key Instruments: SCFH left scale (2-20); a value read on the LPH scale (54-540) is converted (1 LPH = 0.0353 SCFH)
+OC19_Pilot,PB1A-ATS212-4-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,inlet_press_06,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,outlet_press_06,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,press_200_06,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+OC19_Pilot,fisher_press_01,"type=dial
+range=0-60
+unit=psi
+field=Pressure:psi",Fisher 0-60 psi (photo 24 Nov)
+OC19_Pilot,outlet_press_07,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,inlet_press_07,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,PB1A-ATS212-3-00,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,PB1A-ATS212-3-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,press_200_07,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+OC19_Pilot,outlet_press_08,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,inlet_press_08,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,fisher_press_04,"type=dial
+range=0-??  (read the top of the psi scale)
+unit=psi
+field=Pressure:psi","Fisher regulator gauge; ranges differ per gauge: give each its own row (01, 02 below) or Orbit tags"
+OC19_Pilot,PB1A-ATS212-2-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,outlet_press_09,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,inlet_press_09,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,PB1A-ATS212-2-00,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,rosemount_digital_press08,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,press_200_08,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+OC19_Pilot,rosemount_digital_press09,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,PB1A-ATS212-1-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,ki_flow_4,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:20:other=0.0353147",Key Instruments: SCFH left scale (2-20); a value read on the LPH scale (54-540) is converted (1 LPH = 0.0353 SCFH)
+OC19_Pilot,parker_press_06,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Parker 0-200 psi outer / 0-14 bar inner
+OC19_Pilot,ge_hygropro_08,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,rosemount_digital_press07,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,Temp_ashcroft_27,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,ashcroft_dp_pdi1,"type=dial
+range=0-1
+unit=psi
+field=Differential pressure:psi:0:1:below=0",Ashcroft PSID 0-1.0 (differential). Pointer resting below 0 = reported 0
+OC19_Pilot,ashcroft_dp_pdi2,"type=dial
+range=0-1
+unit=psi
+field=Differential pressure:psi:0:1:below=0",Ashcroft PSID 0-1.0 (differential). Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_23,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,rosemount_digital_press06,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,rosemount_digital_press10,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,diff_press_midwest_26,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,Temp_ashcroft_26,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,diff_press_midwest_24,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,Temp_ashcroft_25,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,sahara_purge_flow07,"type=dial
+range=200-600
+unit=SCFM
+field=Purge flow:SCFM:200:600:below=0","Sahara purge flow, 200-600 SCFM. Needle below 200 = inactive / zero purge: reported as 0"
+OC19_Pilot,diff_press_midwest_25,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,Temp_ashcroft_24,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,ge_hygropro_07,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,parker_press_05,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Parker 0-200 psi outer / 0-14 bar inner
+OC19_Pilot,ki_flow_3,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:20:other=0.0353147",Key Instruments: SCFH left scale (2-20); a value read on the LPH scale (54-540) is converted (1 LPH = 0.0353 SCFH)
+OC19_Pilot,rosemount_digital_press12,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,parker_press_04,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Parker 0-200 psi outer / 0-14 bar inner
+OC19_Pilot,Temp_ashcroft_21,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,ki_flow_5,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:20:other=0.0353147",Key Instruments: SCFH left scale (2-20); a value read on the LPH scale (54-540) is converted (1 LPH = 0.0353 SCFH)
+OC19_Pilot,ge_hygropro_06,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,diff_press_midwest_20,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,sahara_purge_flow06,"type=dial
+range=200-600
+unit=SCFM
+field=Purge flow:SCFM:200:600:below=0","Sahara purge flow, 200-600 SCFM. Needle below 200 = inactive / zero purge: reported as 0"
+OC19_Pilot,Temp_ashcroft_22,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,Temp_ashcroft_23,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,diff_press_midwest_21,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,ashcroft_press_07,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+OC19_Pilot,ashcroft_press_08,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+OC19_Pilot,diff_press_midwest_22,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_19,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,diff_press_midwest_18,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,sahara_purge_flow05,"type=dial
+range=200-600
+unit=SCFM
+field=Purge flow:SCFM:200:600:below=0","Sahara purge flow, 200-600 SCFM. Needle below 200 = inactive / zero purge: reported as 0"
+OC19_Pilot,ki_flow_01,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:20:other=0.0353147",Key Instruments: SCFH left scale (2-20); a value read on the LPH scale (54-540) is converted (1 LPH = 0.0353 SCFH)
+OC19_Pilot,ge_hygropro_05,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,parker_press_03,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Parker 0-200 psi outer / 0-14 bar inner
+OC19_Pilot,Temp_ashcroft_18,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,Temp_ashcroft_19,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,Temp_ashcroft_20,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,diff_press_midwest_17,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,rosemount_digital_press04,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+OC19_Pilot,Temp_ashcroft_14,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,Temp_ashcroft_13,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,Temp_ashcroft_12,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+OC19_Pilot,parker_press_01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Parker 0-200 psi outer / 0-14 bar inner
+OC19_Pilot,ki_flow_06,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:20:other=0.0353147",Key Instruments: SCFH left scale (2-20); a value read on the LPH scale (54-540) is converted (1 LPH = 0.0353 SCFH)
+OC19_Pilot,diff_press_midwest_12,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+OC19_Pilot,ge_hygropro_03,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+OC19_Pilot,press_200_05,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+OC19_Pilot,PB1A-ATS212-5-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,inlet_press_05,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+OC19_Pilot,outlet_press_05,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+OC19_Pilot,PB1A-ATS212-1-00,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+OC19_Pilot,fisher_press_03,"type=dial
+range=0-??  (read the top of the psi scale)
+unit=psi
+field=Pressure:psi","Fisher regulator gauge; ranges differ per gauge: give each its own row (01, 02 below) or Orbit tags"
+OC19_Pilot,HVAC1,type=display,Drive keypad like the VFDs; a 4th line shows % (kept)
+OC19_Pilot,HVAC2,type=display,Drive keypad like the VFDs; a 4th line shows % (kept)
+OC19_Pilot,HVAC3,type=display,Drive keypad like the VFDs; a 4th line shows % (kept)
+Mission_inspection_each,VFD1,type=display,"ABB drive keypad: motor speed (rpm), output frequency (Hz), motor current (A)"
+Mission_inspection_each,inlet_press_01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (INLET PRESSURE plate)
+Mission_inspection_each,outlet_press_01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Ashcroft 0-200 psi (OUTLET PRESSURE plate)
+Mission_inspection_each,PB1A-ATS212-09-30,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+Mission_inspection_each,Temp_ashcroft_01,"type=dial
+range=50-550
+unit=°F
+field=Temperature:°F","Ashcroft Maxivision bimetal thermometer. Broad counterweight, thin tip"
+Mission_inspection_each,sahara_purge_flow01,"type=dial
+range=200-600
+unit=SCFM
+field=Purge flow:SCFM:200:600:below=0","Sahara purge flow, 200-600 SCFM. Needle below 200 = inactive / zero purge: reported as 0"
+Mission_inspection_each,diff_press_midwest_01,"type=dial
+range=0-10
+unit=psi
+field=Differential pressure:psi:0:10:below=0",Mid-West PSID 0-10 (differential). Pointer rests near 0 in all runs seen. Pointer resting below 0 = reported 0
+Mission_inspection_each,ashcroft_press_01,"type=dial
+range=0-160
+unit=psi
+field=Pressure:psi",Ashcroft Duralife 0-160 psi
+Mission_inspection_each,rosemount_digital_press01,"type=display
+field=Pressure:psi:0:200:decimals=1",Rosemount LCD 'PRESS ... PSI'; the decimal point is faint (1215 means 121.5)
+Mission_inspection_each,dewpoint_transmitter01,"type=display
+field=Dew Point:°C:-110:20",Process Insights dew point transmitter; the minus sign is printed apart from the digits
+Mission_inspection_each,king_flow_01,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:18:other=3.53147",King: SCFH right scale (2-18); a value read on the SLPH x100 scale (0-5) is converted
+Mission_inspection_each,swagelok_press01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Swagelok 0-200 psi outer / 0-13.5 bar inner
+Mission_inspection_each,wika_press01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",WIKA 0-200 psi outer / 0-13.5 bar inner
+Mission_inspection_each,ge_hygropro_01,"type=display
+field=Dew Point:°F:-200:60
+field=Temperature:°F:0:150
+field=Pressure:psig:0:250",GE HygroPro: dew point / temperature / pressure
+Mission_inspection_each,press_200_01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",0-200 psi outer / 0-14 bar inner
+Mission_inspection_each,hmi_press,"type=display
+field=Pressure:psi:0:200",Atlas Copco ZH1000 screen: big number = delivery pressure. Other screen values left out
+Mission_inspection_each,parker_press_01,"type=dial
+range=0-200
+unit=psi
+field=Pressure:psi",Parker 0-200 psi outer / 0-14 bar inner
+Mission_inspection_each,fisher_press_01,"type=dial
+range=0-60
+unit=psi
+field=Pressure:psi",Fisher 0-60 psi (photo 24 Nov)
+Mission_inspection_each,PB1A-ATS212-3-00,type=lamp,"Transfer switch: CPS POWER and NORMAL POWER lamps. The plates (120 VOLT, CKT 8) are not readings"
+Mission_inspection_each,ki_flow_01,"type=rotameter
+unit=SCFH
+field=Flow:SCFH:0:20:other=0.0353147",Key Instruments: SCFH left scale (2-20); a value read on the LPH scale (54-540) is converted (1 LPH = 0.0353 SCFH)
+Mission_inspection_each,ashcroft_dp_pdi1,"type=dial
+range=0-1
+unit=psi
+field=Differential pressure:psi:0:1:below=0",Ashcroft PSID 0-1.0 (differential). Pointer resting below 0 = reported 0
+Mission_inspection_each,HVAC1,type=display,Drive keypad like the VFDs; a 4th line shows % (kept)

@@ -1,0 +1,3 @@
+# Keep every file byte-for-byte: the .sh/.py files run on the Core I/O (need LF), the .cmd/.ps1 files are CRLF,
+# and app/PACKAGE_FILES.json holds checksums of the exact bytes. No line-ending conversion on any system.
+* -text

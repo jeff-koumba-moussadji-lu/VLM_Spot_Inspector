@@ -1,0 +1,882 @@
+test_global_scope_cannot_shadow_existing_scoped_binding (test_binding_review.BindingReviewTests) ... ok
+test_list_skip_and_cancel_are_read_only (test_binding_review.BindingReviewTests) ... ok
+test_missing_scope_or_operator_does_not_bind (test_binding_review.BindingReviewTests) ... ok
+test_no_live_observations_does_not_create_spool_or_touch_files (test_binding_review.BindingReviewTests) ... ok
+test_refuses_stale_review_after_concurrent_update (test_binding_review.BindingReviewTests) ... ok
+test_same_action_distinct_groups_bind_to_different_elements_and_preserve_config (test_binding_review.BindingReviewTests) ... ok
+test_stable_site_ids_disambiguate_same_named_actions (test_binding_review.BindingReviewTests) ... ok
+test_capture_store_reset_is_not_silent (test_collector.CollectorTests) ... ok
+test_checkpoint_follows_durable_save (test_collector.CollectorTests) ... ok
+test_empty_store_then_first_capture (test_collector.CollectorTests) ... ok
+test_first_connect_requires_deliberate_history_choice (test_collector.CollectorTests) ... ok
+test_max_is_integer_in_sdk (test_collector.CollectorTests) ... ok
+test_max_message_also_accepted (test_collector.CollectorTests) ... ok
+test_pagination_exclusive_no_id_skipped (test_collector.CollectorTests) ... ok
+test_pagination_inclusive_no_id_skipped (test_collector.CollectorTests) ... ok
+test_response_max_is_not_used_as_cursor (test_collector.CollectorTests) ... ok
+test_restart_does_not_duplicate (test_collector.CollectorTests) ... ok
+test_start_now_skips_only_initial_history (test_collector.CollectorTests) ... ok
+test_daq_access_denied_does_not_count_as_a_poll (test_collector_recovery.CollectorStartupTest) ... ok
+test_failed_first_poll_is_not_success_even_in_once_mode (test_collector_recovery.CollectorStartupTest) ... READ-ONLY CAPTURE: robot=TEST-SERIAL; after ID=0; epoch=test-epoch
+Existing missions supply the photos. No model, motion, camera steering or mission commands.
+ok
+test_first_poll_is_a_real_rpc_with_authenticated_sdk_schema (test_collector_recovery.CollectorStartupTest) ... READ-ONLY CAPTURE: robot=TEST-SERIAL; after ID=0; epoch=test-epoch
+Existing missions supply the photos. No model, motion, camera steering or mission commands.
+ok
+test_missing_query_field_marks_startup_failure_before_auth (test_collector_recovery.CollectorStartupTest) ... ok
+test_new_capture_with_group_filter_uses_real_image_query (test_collector_recovery.CollectorStartupTest) ... READ-ONLY CAPTURE: robot=TEST-SERIAL; after ID=41; epoch=test-epoch
+Existing missions supply the photos. No model, motion, camera steering or mission commands.
+Saved 1 new image(s); queue={'queued': 1}
+ok
+test_robot_login_is_distinct_from_daq_and_never_logs_auth_input (test_collector_recovery.CollectorStartupTest) ... ok
+test_list_valued_keys_and_missing_fields (test_collector_recovery.SchemaTest) ... ok
+test_enrollment_is_scoped_and_cannot_be_reset_by_reimport (test_daq_files.Enrollment) ... ok
+test_bounded_payload_failure_is_never_acknowledged (test_daq_files.FileBodies) ... ok
+test_nonimage_has_a_disposition_before_checkpoint (test_daq_files.FileBodies) ... ok
+test_normal_file_enrolled_after_native_cursor_passes_id (test_daq_files.FileBodies) ... ok
+test_partial_large_file_preserves_cursor_and_complete_retry_enqueues_one (test_daq_files.FileBodies) ... ok
+test_unknown_channels_do_not_request_file_identifiers_or_bodies (test_daq_files.FileBodies) ... ok
+test_authenticated_stream_with_real_protobuf_chunks (test_daq_history.DAQHistoryTests) ... ok
+test_both_cursor_conventions_small_pages_and_narrow_selection (test_daq_history.DAQHistoryTests) ... ok
+test_import_dedup_matches_live_key_and_preserves_existing_cursor (test_daq_history.DAQHistoryTests) ... Already present #2 'cam'
+Saved #3 'cam'
+Already present #2 'cam'
+Already present #3 'cam'
+Could not recover #2: Capture 2 is no longer returned (expired, changed or unavailable).
+Already present #3 'cam'
+ok
+test_large_jpeg_requires_whole_ordered_file (test_daq_history.DAQHistoryTests) ... ok
+test_preview_with_installed_sdk_never_initializes_spool_or_fetches_payload (test_daq_history.DAQHistoryTests) ... ok
+test_record_cap_and_unordered_ids_fail_closed (test_daq_history.DAQHistoryTests) ... ok
+test_recovery_enrolls_file_channel_once_and_live_follows_future_photo (test_daq_history.DAQHistoryTests) ... Saved #2 'cam'
+Saved #3 'cam'
+Already present #2 'cam'
+Already present #3 'cam'
+ok
+test_response_byte_cap_cancels_stream_before_join (test_daq_history.DAQHistoryTests) ... ok
+test_changed_original_is_rejected_without_write (test_daq_publish.PublishTests) ... ok
+test_changed_payload_does_not_overwrite_receipt (test_daq_publish.PublishTests) ... ok
+test_confirmed_receipts_make_repeated_call_no_op (test_daq_publish.PublishTests) ... ok
+test_derived_image_cannot_be_republished (test_daq_publish.PublishTests) ... ok
+test_partial_timeout_does_not_repeat_any_write (test_daq_publish.PublishTests) ... ok
+test_pending_receipt_from_crash_blocks_resubmission (test_daq_publish.PublishTests) ... ok
+test_real_proto_payloads_preserve_reference_and_new_identifiers (test_daq_publish.PublishTests) ... ok
+test_without_marks_publishes_metadata_and_json_but_not_complete (test_daq_publish.PublishTests) ... ok
+test_wrong_robot_and_replay_are_rejected_without_write (test_daq_publish.PublishTests) ... ok
+test_accepted_timeout_recovered_without_duplicate_or_repeating_unattempted (test_daq_readback.ReadbackTests) ... ok
+test_current_publications_are_not_starved_by_historical_backfill (test_daq_readback.ReadbackTests) ... ok
+test_different_image_bytes_or_json_bytes_fail (test_daq_readback.ReadbackTests) ... ok
+test_duplicate_full_identity_is_ambiguous_even_when_bytes_match (test_daq_readback.ReadbackTests) ... ok
+test_legacy_frozen_two_artifact_contract_is_never_retrofitted (test_daq_readback.ReadbackTests) ... ok
+test_legacy_receipts_are_backfilled_once_not_resubmitted (test_daq_readback.ReadbackTests) ... ok
+test_lost_local_ack_after_last_write_recovers_unique_ids (test_daq_readback.ReadbackTests) ... ok
+test_missing_uncertain_write_never_authorizes_resubmission (test_daq_readback.ReadbackTests) ... ok
+test_one_item_pages_work_for_both_cursor_semantics (test_daq_readback.ReadbackTests) ... ok
+test_read_only_mode_does_not_repair_pending_receipt (test_daq_readback.ReadbackTests) ... ok
+test_repeated_confirmed_publish_preserves_prior_content_proof (test_daq_readback.ReadbackTests) ... ok
+test_snapshot_and_annotation_changes_are_preserved_and_rejected (test_daq_readback.ReadbackTests) ... ok
+test_snapshot_document_commit_follows_marked_bytes (test_daq_readback.ReadbackTests) ... ok
+test_three_real_proto_artifacts_and_exact_readback (test_daq_readback.ReadbackTests) ... ok
+test_wrong_associated_source_and_large_id_float_loss_fail (test_daq_readback.ReadbackTests) ... ok
+test_wrong_robot_cannot_reconcile (test_daq_readback.ReadbackTests) ... ok
+test_auth_file_permissions_checked (test_dashboard_v2.DashboardTests) ... ok
+test_https_requires_auth_and_allows_only_requested_orbit_frame (test_dashboard_v2.DashboardTests) ... ok
+test_marks_cannot_read_other_attempt_or_secret_file (test_dashboard_v2.DashboardTests) ... ok
+test_original_and_marks_routes_are_separate (test_dashboard_v2.DashboardTests) ... ok
+test_remote_http_and_frame_injection_rejected (test_dashboard_v2.DashboardTests) ... ok
+test_state_has_exact_identities_and_no_raw_model_or_private_metadata (test_dashboard_v2.DashboardTests) ... ok
+test_unavailable_or_conflicting_marks_never_serve_old_annotation (test_dashboard_v2.DashboardTests) ... ok
+test_unknown_host_and_write_routes_rejected (test_dashboard_v2.DashboardTests) ... ok
+test_viewer_javascript_parses (test_dashboard_v2.DashboardTests) ... ok
+test_a_dial_is_not_read_as_a_display_and_nothing_is_read_from_nothing (test_display_reader.DisplayText) ... ok
+test_a_number_glued_to_its_label_becomes_its_own_token (test_display_reader.DisplayText) ... ok
+test_commissioned_fields_are_required_and_keep_their_approved_unit (test_display_reader.DisplayText) ... ok
+test_drawn_screen_is_read_routed_and_marked (test_display_reader.DisplayText) ... ok
+test_numbers_units_and_things_that_are_not_readings (test_display_reader.DisplayText) ... ok
+test_time_budget_stops_before_a_second_reader_and_accepts_nothing (test_display_reader.DisplayText) ... ok
+test_unit_at_the_left_of_the_row_and_unit_from_the_label (test_display_reader.DisplayText) ... ok
+test_both_timings_count_strict_deadline_and_unknown_as_unmet (test_evaluate.EvaluationTests) ... ok
+test_cli_outputs_json_without_overwriting_existing_report (test_evaluate.EvaluationTests) ... ok
+test_duplicate_attempts_and_same_image_split_leakage_are_rejected (test_evaluate.EvaluationTests) ... ok
+test_explicit_tolerance_not_clamping_or_relative_error (test_evaluate.EvaluationTests) ... ok
+test_explicit_worker_latency_uses_known_clock_and_does_not_hide_invalid_measurement (test_evaluate.EvaluationTests) ... ok
+test_extra_predictions_never_inflate_numerator (test_evaluate.EvaluationTests) ... ok
+test_live_frozen_synthetic_sample_passes_statistics_but_not_orbit_display (test_evaluate.EvaluationTests) ... ok
+test_missing_error_and_unreadable_never_disappear_from_main_denominator (test_evaluate.EvaluationTests) ... ok
+test_review_candidate_does_not_count_as_accepted_accuracy (test_evaluate.EvaluationTests) ... ok
+test_small_perfect_sample_not_confident_claim (test_evaluate.EvaluationTests) ... ok
+test_store_export_uses_completion_time_not_processed_at_start (test_evaluate.EvaluationTests) ... ok
+test_store_orbit_source_gets_api_clock_but_daq_needs_conversion (test_evaluate.EvaluationTests) ... ok
+test_unconfigured_job_is_missing_target_failure_not_excluded_label (test_evaluate.EvaluationTests) ... ok
+test_units_booleans_nonfinite_and_numeric_strings_are_not_correct (test_evaluate.EvaluationTests) ... ok
+test_unsynchronized_or_unknown_clock_never_passes_elapsed_deadline (test_evaluate.EvaluationTests) ... ok
+test_an_open_circuit_is_never_restarted_silently (test_gauge_operations.GaugeOperations) ... CAPTURE READY | first successful poll: 1 | latest poll: 2
+ok
+test_assistant_flag_is_passed_only_when_configured (test_gauge_operations.GaugeOperations) ... CAPTURE READY | first successful poll: 1 | latest poll: 2
+Gauge reader: CPU only, no model needed | 0 commissioned gauge(s) in <tmp>/kit/config/gauges.json
+Publisher connected. The first store receipt will establish write access.
+PIPELINE RUNNING | capture polling verified | reader gauge | serialized inference
+Queued photos and future captures are processed automatically. Run RESULTS.sh to see each field.
+Publication receipts prove robot storage. VERIFY_ORBIT.sh checks delivery to the selected Orbit run.
+ok
+test_setup_writes_a_gauge_configuration_without_a_password (test_gauge_operations.GaugeOperations) ... Saved: <tmp>/kit/config/local.json
+Readers: analog dials and numeric displays on the CPU, no model. The robot password is asked at start and never stored.
+Next: bash CHECK_VISION.sh   then   bash START_GAUGE_PIPELINE.sh
+Saved: <tmp>/kit/config/local.json
+Readers: analog dials and numeric displays on the CPU, no model. The robot password is asked at start and never stored.
+Next: bash CHECK_VISION.sh   then   bash START_GAUGE_PIPELINE.sh
+Imported 1 commissioned entr(y/ies) from <tmp>/kit
+Saved: <tmp>/newer/config/local.json
+Readers: analog dials and numeric displays on the CPU, no model. The robot password is asked at start and never stored.
+Next: bash CHECK_VISION.sh   then   bash START_GAUGE_PIPELINE.sh
+ok
+test_start_launches_capture_publication_and_a_model_free_worker (test_gauge_operations.GaugeOperations) ... CAPTURE READY | first successful poll: 1 | latest poll: 2
+Gauge reader: CPU only, no model needed | 0 commissioned gauge(s) in <tmp>/kit/config/gauges.json
+Publisher connected. The first store receipt will establish write access.
+PIPELINE RUNNING | capture polling verified | reader gauge | serialized inference
+Queued photos and future captures are processed automatically. Run RESULTS.sh to see each field.
+Publication receipts prove robot storage. VERIFY_ORBIT.sh checks delivery to the selected Orbit run.
+ok
+test_the_configured_deadline_is_one_the_worker_accepts (test_gauge_operations.GaugeOperations) ... WORKER SESSION COMPLETE: 0 returned results from 0 attempted images. Accuracy not scored.
+ok
+test_a_photo_with_no_instrument_carries_no_candidate_and_no_drawn_geometry (test_gauge_pipeline.GaugePipeline) ... Pump 3 discharge pressure | no readable fields | unreadable | worker 2.53s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_a_photo_without_a_dial_is_published_as_unreadable_not_as_an_error (test_gauge_pipeline.GaugePipeline) ... Pump 3 discharge pressure | no readable fields | unreadable | worker 2.02s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_ambiguous_commissioning_blocks_the_image_without_reading_it (test_gauge_pipeline.GaugePipeline) ... WORKER SESSION COMPLETE: 0 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_capture_is_read_marked_and_published_without_any_model (test_gauge_pipeline.GaugePipeline) ... Pump 3 discharge pressure | Pointer reading=6.296312308513348 bar (ok) | ok | worker 2.52s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_commissioned_action_uses_the_approved_scale_and_unit (test_gauge_pipeline.GaugePipeline) ... Pump 3 discharge pressure | Pointer reading=2.5617369063322837 kgf/cm² (ok) | ok | worker 2.52s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_commissioned_display_needs_every_approved_field (test_gauge_pipeline.GaugePipeline) ... Pump 3 discharge pressure | Motor speed used=893.45 rpm (needs_review); Output frequency=45.0 Hz (needs_review); Motor current=45.29 A (needs_review) | needs_review | worker 2.02s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_display_capture_is_routed_read_and_published_field_by_field (test_gauge_pipeline.GaugePipeline) ... Spot Cam - PTZ - 1 | Motor speed used=893.45 rpm (ok); Outputfrequency=45.0 Hz (ok); Motorcurrent=45.29 A (ok) | ok | worker 2.52s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_one_failed_image_does_not_stop_the_mission_but_repeated_failures_do (test_gauge_pipeline.GaugePipeline) ... READER ERROR (image kept, not retried): <tmp>/spool/attempts/7401a4ba07ed65da08527a4d65e1eca3/1
+READER ERROR (image kept, not retried): <tmp>/spool/attempts/1098f091ab1ea8e58e07f0645f864e5b/1
+WORKER SESSION COMPLETE: 0 returned results from 2 attempted images. Accuracy not scored.
+READER ERROR (image kept, not retried): <tmp>/spool/attempts/c24b6d1dd7f107811e9a5ed4b8b788e8/1
+READER ERROR (image kept, not retried): <tmp>/spool/attempts/28764a78d0a848be2dc1e9b0062c6a19/1
+WORKER HALTED. Image and error response retained: <tmp>/spool/attempts/220a8bbab308021d4e64196802fd1357/1
+ok
+test_command_line_commissioning (test_gauge_pipeline.RegistryRules) ... APPROVED: Pump 3 discharge pressure      channel=* | dial scale 0..16 bar (typed_scale) | approved by Jeff
+APPROVED: Pump 3 discharge pressure      channel=* | dial scale 0..10 bar (typed_scale) | approved by Jeff
+Removed. Previous registry kept as <tmp>/gauges.json.previous
+ok
+test_display_proposal_needs_units_and_a_named_approval (test_gauge_pipeline.RegistryRules) ... APPROVED: Spot Cam - PTZ - 1             channel=* | display: Motor speed used [rpm], Outputfrequency [Hz], Motorcurrent [A] | approved by Jeff
+ok
+test_instrument_type_and_display_entries (test_gauge_pipeline.RegistryRules) ... APPROVED: Spot Cam - PTZ - 1             channel=* mission=MissionOc19labTest | reader fixed to display | approved by Jeff
+usage: python -m unittest type [-h] --action ACTION [--channel CHANNEL]
+                               [--group-prefix GROUP_PREFIX]
+                               [--mission MISSION] --instrument {dial,display}
+                               --by BY
+python -m unittest type: error: argument --instrument: invalid choice: 'thermometer' (choose from 'dial', 'display')
+ok
+test_only_one_approved_entry_may_identify_a_capture (test_gauge_pipeline.RegistryRules) ... ok
+test_proposal_needs_a_named_approval_before_use (test_gauge_pipeline.RegistryRules) ... APPROVED: Pump 3 discharge pressure      channel=* | dial scale -0.05714..10 bar (reader_proposal) | approved by Jeff
+ok
+test_automatic_reading_uses_printed_numbers_and_unit (test_gauge_reader.RenderedDial) ... ok
+test_calibration_documents_are_validated (test_gauge_reader.RenderedDial) ... ok
+test_dial_that_contradicts_the_approved_scale_is_never_accepted (test_gauge_reader.RenderedDial) ... ok
+test_flat_image_has_no_reading (test_gauge_reader.RenderedDial) ... ok
+test_marked_image_is_drawn_for_every_status (test_gauge_reader.RenderedDial) ... ok
+test_proposal_then_same_view_anchors (test_gauge_reader.RenderedDial) ... ok
+test_typed_scale_card_reads_without_text_recognition (test_gauge_reader.RenderedDial) ... ok
+test_without_text_recognition_or_calibration_no_value_is_invented (test_gauge_reader.RenderedDial) ... ok
+test_model_can_confirm_but_never_replace_a_measured_value (test_gauge_reader.RowContract) ... ok
+test_model_candidates_are_review_only_when_nothing_was_measured (test_gauge_reader.RowContract) ... ok
+test_only_an_accepted_reading_has_a_value (test_gauge_reader.RowContract) ... ok
+test_rows_are_json_native (test_gauge_reader.RowContract) ... ok
+test_config_limits_cannot_disable_deadline (test_general_reader.AdapterTests) ... ok
+test_empty_result_has_caption_photo_without_invented_boxes (test_general_reader.AdapterTests) ... ok
+test_full_adapter_annotation_multifield_and_provenance (test_general_reader.AdapterTests) ... ok
+test_ocr_corroboration_keeps_candidate_status (test_general_reader.AdapterTests) ... ok
+test_analog_estimate_never_claims_needle_geometry (test_general_reader.SchemaTests) ... ok
+test_count_limits_completion_flag_and_duplicate_labels (test_general_reader.SchemaTests) ... ok
+test_endpoint_is_loopback_and_path_bounded (test_general_reader.SchemaTests) ... ok
+test_invalid_boxes_suppressed_without_losing_candidate (test_general_reader.SchemaTests) ... ok
+test_invisible_unit_does_not_get_invented_from_label (test_general_reader.SchemaTests) ... ok
+test_json_duplicate_keys_nonfinite_and_prose_rejected (test_general_reader.SchemaTests) ... ok
+test_multiple_fields_independent_and_provisional (test_general_reader.SchemaTests) ... ok
+test_ocr_polygon_only_for_unique_text_inside_model_region (test_general_reader.SchemaTests) ... ok
+test_setpoint_role_and_text_state_preserved (test_general_reader.SchemaTests) ... ok
+test_type_nan_numeric_mismatch_and_locale_are_rejected (test_general_reader.SchemaTests) ... ok
+test_malformed_model_json_fails (test_general_reader.TransportTests) ... ok
+test_one_real_http_request_and_actual_transport_image (test_general_reader.TransportTests) ... ok
+test_truncation_is_error_no_partial_candidates_or_retry (test_general_reader.TransportTests) ... ok
+test_cli_replay_persists_across_processes (test_integration.IntegrationTests) ... ok
+test_dashboard_is_local_readonly_and_survives_unknown_route (test_integration.IntegrationTests) ... ok
+test_export_does_not_include_credential_file (test_integration.IntegrationTests) ... Export: <tmp>/out.zip
+ok
+test_no_motion_mission_write_or_lease_apis_in_application (test_integration.IntegrationTests) ... ok
+test_cancel_during_authentication_reaps_controller_before_any_model_start (test_model_background.ModelBackgroundTests) ... ok
+test_credential_pipe_is_consumed_closed_and_bounded (test_model_background.ModelBackgroundTests) ... ok
+test_current_keeper_cannot_reuse_old_ready_model_record (test_model_background.ModelBackgroundTests) ... ok
+test_password_uses_sudo_stdin_and_never_command_or_terminal (test_model_background.ModelBackgroundTests) ... ok
+test_private_terminal_survives_launcher_exit_and_sanitizes_logs (test_model_background.ModelBackgroundTests) ... ok
+test_rejected_auth_does_not_echo_sudo_diagnostics_or_run_model (test_model_background.ModelBackgroundTests) ... ok
+test_argument_and_environment_values_have_strict_allowlists (test_model_diagnostics.DiagnosticsTests) ... ok
+test_attention_record_is_filtered_and_separate_from_llm_decision (test_model_diagnostics.DiagnosticsTests) ... ok
+test_bounded_telemetry_reports_incomplete_scan_and_retains_tail (test_model_diagnostics.DiagnosticsTests) ... ok
+test_docker_cli_preserves_caller_session_for_terminal_sudo_ticket (test_model_diagnostics.DiagnosticsTests) ... ok
+test_docker_error_is_preserved_by_container_report_without_reading_logs (test_model_diagnostics.DiagnosticsTests) ... ok
+test_exact_guard_record_retains_failure_and_omits_raw_exception (test_model_diagnostics.DiagnosticsTests) ... ok
+test_explicit_output_is_private_new_file_only (test_model_diagnostics.DiagnosticsTests) ... ok
+test_filter_logs_has_line_limit_and_removes_secret_bearing_lines (test_model_diagnostics.DiagnosticsTests) ... ok
+test_four_slot_shared_cache_evidence_is_reported_without_multiplication (test_model_diagnostics.DiagnosticsTests) ... ok
+test_known_command_failures_are_distinguished_without_raw_output (test_model_diagnostics.DiagnosticsTests) ... ok
+test_missing_files_do_not_create_spool_or_database (test_model_diagnostics.DiagnosticsTests) ... ok
+test_normal_timeout_terminates_owned_cli_without_group_signal (test_model_diagnostics.DiagnosticsTests) ... ok
+test_preflight_failure_without_run_directory_is_preserved (test_model_diagnostics.DiagnosticsTests) ... ok
+test_report_preserves_effective_settings_oom_flag_and_worker_pressure (test_model_diagnostics.DiagnosticsTests) ... ok
+test_timeout_signals_only_owned_cli_and_escalates_if_it_does_not_exit (test_model_diagnostics.DiagnosticsTests) ... ok
+test_unowned_container_logs_are_never_read (test_model_diagnostics.DiagnosticsTests) ... ok
+test_vision_attention_and_unsupported_graph_logs_are_retained (test_model_diagnostics.DiagnosticsTests) ... ok
+test_background_guard_saves_failed_sample_before_stopping_owned_model (test_model_memory_evidence.ModelMemoryEvidenceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+MODEL GUARD: Available host RAM 1610612672 bytes is below the 1.5 GiB floor (1610612736 bytes); failed sample saved
+Model state: stopped | log directory: <tmp>/model/3f2be9993cd24467a3c3d1fd9298d151
+ok
+test_before_model_start_rejection_records_sample_and_never_starts_container (test_model_memory_evidence.ModelMemoryEvidenceTests) ... Model state: stopped | log directory: <tmp>/model/e55e850301ac4ba496b7c17976c1c383
+ok
+test_correct_observed_profile_still_requires_idle_before_readiness (test_model_memory_evidence.ModelMemoryEvidenceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/94c9b56ce7ec4d3bab6ca00cb361e906
+ok
+test_disabled_or_missing_vision_evidence_stops_before_ready (test_model_memory_evidence.ModelMemoryEvidenceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+Model state: stopped | log directory: <tmp>/model/8bdfb966aabc437f94268a23f036efb9
+Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+Model state: stopped | log directory: <tmp>/model/7201a1fd34d54604965769e93c01ee9a
+ok
+test_floor_unchanged_and_exact_boundary_is_accepted (test_model_memory_evidence.ModelMemoryEvidenceTests) ... ok
+test_four_idle_slots_are_rejected_without_ready_callback (test_model_memory_evidence.ModelMemoryEvidenceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+Model state: stopped | log directory: <tmp>/model/24d7cbc1c6fc441dbcdd6dc1fa042b20
+ok
+test_llm_flash_attention_cannot_substitute_for_vision_evidence (test_model_memory_evidence.ModelMemoryEvidenceTests) ... ok
+test_main_check_failure_sample_is_in_telemetry_and_final_state (test_model_memory_evidence.ModelMemoryEvidenceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/27d3bf5621b94e7aa73701acba166bdb
+ok
+test_missing_invalid_or_throwing_measurement_is_distinct_from_low_memory (test_model_memory_evidence.ModelMemoryEvidenceTests) ... ok
+test_missing_wrong_or_noninteger_context_cannot_verify (test_model_memory_evidence.ModelMemoryEvidenceTests) ... ok
+test_preflight_low_sample_is_saved_before_rejection_without_container_creation (test_model_memory_evidence.ModelMemoryEvidenceTests) ... ok
+test_requested_profile_avoids_installed_servers_auto_four_slot_rule (test_model_memory_evidence.ModelMemoryEvidenceTests) ... ok
+test_verified_cuda_vision_mode_is_recorded_without_claiming_memory_savings (test_model_memory_evidence.ModelMemoryEvidenceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/42c4b23f2319447398d0c15af9cd9214
+ok
+test_vision_flash_attention_on_cpu_does_not_pass_cuda_requirement (test_model_memory_evidence.ModelMemoryEvidenceTests) ... ok
+test_vision_last_disabled_decision_overrides_earlier_enabled_line (test_model_memory_evidence.ModelMemoryEvidenceTests) ... ok
+test_empty_and_invalid_magic_or_version_weights_are_rejected (test_model_missing_original.MissingOriginalTests) ... ok
+test_external_symlink_is_rejected (test_model_missing_original.MissingOriginalTests) ... ok
+test_fallback_uses_verified_immutable_image_readonly_weights_and_current_groups (test_model_missing_original.MissingOriginalTests) ... ok
+test_image_must_be_linux_arm64_and_have_full_immutable_id (test_model_missing_original.MissingOriginalTests) ... ok
+test_inspection_permission_error_never_becomes_missing_original (test_model_missing_original.MissingOriginalTests) ... ok
+test_missing_original_full_lifecycle_preserves_existing_guard_and_cleanup (test_model_missing_original.MissingOriginalTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/data/model/80b497d197504874918924b48b6dccc3
+ok
+test_missing_weight_fails_before_any_container_mutation (test_model_missing_original.MissingOriginalTests) ... ok
+test_original_appearing_running_stops_only_owned_fallback (test_model_missing_original.MissingOriginalTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/data/model/a5fde14e84cd4cf78c78d64ef4333b39
+ok
+test_unreadable_weight_fails_before_create (test_model_missing_original.MissingOriginalTests) ... ok
+test_absent_selection_keeps_default_and_does_not_create_file (test_model_runtime.RuntimeSelectionTests) ... ok
+test_defaults_keep_original_or_fallback_without_requiring_new_labels (test_model_runtime.RuntimeSelectionTests) ... ok
+test_invalid_explicit_selection_fails_before_retiring_previous_helper (test_model_runtime.RuntimeSelectionTests) ... ok
+test_malformed_or_ambiguous_selection_never_falls_back (test_model_runtime.RuntimeSelectionTests) ... ok
+test_oversized_and_nonregular_selections_are_rejected_without_opening_them (test_model_runtime.RuntimeSelectionTests) ... ok
+test_running_or_restarting_original_cannot_be_overridden (test_model_runtime.RuntimeSelectionTests) ... ok
+test_selected_image_full_lifecycle_records_selection_and_uses_existing_guards (test_model_runtime.RuntimeSelectionTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/data/model/b02fc29342904d32a5814a4a5f847b35
+ok
+test_selected_image_must_match_immutable_id_architecture_and_all_labels (test_model_runtime.RuntimeSelectionTests) ... ok
+test_selected_image_with_stopped_original_preserves_existing_mounts_and_gpu_settings (test_model_runtime.RuntimeSelectionTests) ... ok
+test_selected_image_without_original_uses_existing_readonly_weights (test_model_runtime.RuntimeSelectionTests) ... ok
+test_symlink_and_broken_symlink_are_not_treated_as_absent (test_model_runtime.RuntimeSelectionTests) ... ok
+test_symlink_config_directory_is_rejected (test_model_runtime.RuntimeSelectionTests) ... ok
+test_valid_labels_do_not_bypass_observed_flash_attention_readiness (test_model_runtime.RuntimeSelectionTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+Model state: stopped | log directory: <tmp>/data/model/6646384fe6f64f54b4325982cea24a1e
+ok
+test_valid_selection_can_be_reused_by_activation_script (test_model_runtime.RuntimeSelectionTests) ... ok
+test_create_timeout_recovers_owned_container_by_label (test_model_service.ModelServiceTests) ... Model state: stopped | log directory: <tmp>/model/b4db0d85591c422087416073c900465d
+ok
+test_current_startup_requires_positive_offload (test_model_service.ModelServiceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+Model state: stopped | log directory: <tmp>/model/a07c1f19a1ec4e7da9f1fb9c3457e2ef
+ok
+test_existing_unknown_container_is_not_removed (test_model_service.ModelServiceTests) ... ok
+test_idle_requires_explicit_false_for_every_slot (test_model_service.ModelServiceTests) ... ok
+test_keyboard_interrupt_confirms_owned_stop (test_model_service.ModelServiceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/eb680d24095347ab8f686af3a4029e09
+ok
+test_last_zero_offload_does_not_pass (test_model_service.ModelServiceTests) ... ok
+test_memory_guard_persists_after_ready (test_model_service.ModelServiceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+MODEL GUARD: Available host RAM 1610612735 bytes is below the 1.5 GiB floor (1610612736 bytes); failed sample saved
+Model state: stopped | log directory: <tmp>/model/2f715eccd0244d1bb7c9ace4508c5d5d
+ok
+test_missing_run_label_and_receipt_never_count_as_owned (test_model_service.ModelServiceTests) ... ok
+test_occupied_port_prevents_create_and_stop (test_model_service.ModelServiceTests) ... ok
+test_original_restarted_does_not_get_stopped_by_supervisor (test_model_service.ModelServiceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/897f889b122a4952bd0f16431446ee92
+ok
+test_profile_has_no_download_or_copied_credentials (test_model_service.ModelServiceTests) ... ok
+test_readiness_timeout_stops_only_owned (test_model_service.ModelServiceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+Model state: stopped | log directory: <tmp>/model/e1ff0782b94b4c2f877d90f9f40d58e5
+ok
+test_ready_foreground_lifetime_stops_owned_on_exit (test_model_service.ModelServiceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/0475db58c7844902a579377cfe43b0c1
+ok
+test_repeated_start_retires_only_previously_owned_stopped_helper (test_model_service.ModelServiceTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/d745ae52715641e7a32b589f3dc7bcc8
+Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/0de463104ab64de8ad4330760082166d
+ok
+test_running_original_is_never_stopped (test_model_service.ModelServiceTests) ... ok
+test_stop_between_create_and_start_prevents_start (test_model_service.ModelServiceTests) ... Owned model is stopped. Original inspection-vlm and robot services were not changed.
+Model state: stopped | log directory: <tmp>/model/e3bd8e8f560040909efae893c4ca3620
+ok
+test_stop_recovers_late_create_with_matching_label (test_model_service.ModelServiceTests) ... Owned model is stopped. Original inspection-vlm and robot services were not changed.
+ok
+test_wrong_ownership_never_stops_container (test_model_service.ModelServiceTests) ... ok
+test_busy_slot_allowed_for_health_but_not_reconciliation (test_model_unattended.ForegroundTests) ... ok
+test_controller_change_during_http_invalidates_readiness (test_model_unattended.ForegroundTests) ... ok
+test_direct_docker_has_no_sudo_or_caller_environment (test_model_unattended.ForegroundTests) ... ok
+test_direct_docker_refuses_unprivileged_caller (test_model_unattended.ForegroundTests) ... ok
+test_existing_root_receipt_preserved_without_import (test_model_unattended.ForegroundTests) ... ok
+test_foreground_pid_reuse_uid_and_boot_are_not_readiness (test_model_unattended.ForegroundTests) ... ok
+test_foreground_ready_records_heartbeat_and_group_readable_state (test_model_unattended.ForegroundTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/7e6e293efe1d46b8960e4df7dcb9a019
+ok
+test_group_readable_state_is_complete_before_atomic_exposure (test_model_unattended.ForegroundTests) ... ok
+test_isolated_installed_entrypoint_argv_matches_real_unit_contract (test_model_unattended.ForegroundTests) ... ok
+test_low_root_disk_prevents_new_run_or_container (test_model_unattended.ForegroundTests) ... ok
+test_orphan_label_mismatch_never_stops_container (test_model_unattended.ForegroundTests) ... ok
+test_orphan_requires_proved_dead_controller_and_matching_container (test_model_unattended.ForegroundTests) ... ok
+test_readiness_requires_current_model_and_fresh_http (test_model_unattended.ForegroundTests) ... ok
+test_receipt_migration_never_changes_running_or_unowned_container (test_model_unattended.ForegroundTests) ... ok
+test_restart_request_is_bound_to_current_model_and_private_owner (test_model_unattended.ForegroundTests) ... ok
+test_restart_request_saved_before_supervisor_stops (test_model_unattended.ForegroundTests) ... ok
+test_running_root_disk_pressure_stops_only_owned_model (test_model_unattended.ForegroundTests) ... Loading existing weights. The supervisor must remain active; stopping it stops only gauge-autowalk-model-v2
+MODEL READY: GPU layer offload and vision flash attention verified; 1 idle slot(s). RAM guard remains active.
+Start the Autowalk application after readiness. HTTP 500 and accuracy still require validation.
+Model state: stopped | log directory: <tmp>/model/d219437cee6744fdbe8ab06f42186f03
+ok
+test_stopped_receipt_migration_is_live_verified_and_sanitized (test_model_unattended.ForegroundTests) ... ok
+test_unknown_root_disk_space_fails_closed (test_model_unattended.ForegroundTests) ... ok
+test_annotation_route_serves_actual_bytes (test_multifield_results.MultifieldDisplayTests) ... ok
+test_caption_only_annotation_separate_from_supported_reading_marks (test_multifield_results.MultifieldDisplayTests) ... ok
+test_every_field_retained_with_truthful_evidence_and_no_debug_data (test_multifield_results.MultifieldDisplayTests) ... ok
+test_terminal_and_gallery_separate_storage_api_proof_and_ui (test_multifield_results.MultifieldDisplayTests) ... ok
+test_empty_multifield_result_does_not_score_aggregate_as_success (test_multifield_results.MultifieldEvaluationTests) ... ok
+test_field_ids_match_exactly_with_no_best_value_or_position_matching (test_multifield_results.MultifieldEvaluationTests) ... ok
+test_missing_field_remains_in_denominator_and_no_candidate_becomes_accepted (test_multifield_results.MultifieldEvaluationTests) ... ok
+test_root_values_never_fill_missing_field_value_and_bad_ids_fail (test_multifield_results.MultifieldEvaluationTests) ... ok
+test_two_targets_with_same_field_id_are_independent (test_multifield_results.MultifieldEvaluationTests) ... ok
+test_daq_ambiguous_cross_mission_name_requires_scope (test_operations_v2.OperationsTests) ... ok
+test_matching_managed_collector_is_reused (test_operations_v2.OperationsTests) ... collector is already running with the requested configuration.
+ok
+test_repeated_group_names_do_not_create_duplicate_draft (test_operations_v2.OperationsTests) ... Draft with 1 observed capture identities: <tmp>/draft.json
+ok
+test_stable_element_identity_takes_priority_over_display_name (test_operations_v2.OperationsTests) ... ok
+test_decode_real_image_proto (test_optional_sdk.ActualSDKTests) ... ok
+test_decode_real_metadata_proto (test_optional_sdk.ActualSDKTests) ... ok
+test_query_schema (test_optional_sdk.ActualSDKTests) ... ok
+test_external_spec_reference_is_rejected (test_orbit.ContractTests) ... ok
+test_historical_time_partition_contract (test_orbit.ContractTests) ... ok
+test_local_parameter_reference (test_orbit.ContractTests) ... ok
+test_offset_requires_actual_spec_parameter (test_orbit.ContractTests) ... ok
+test_unknown_envelope_is_blocked (test_orbit.ContractTests) ... ok
+test_offset_handles_timestamp_ties (test_orbit.PaginationTests) ... ok
+test_offset_ignored_by_server_rejected (test_orbit.PaginationTests) ... ok
+test_page_bound_does_not_silently_finish (test_orbit.PaginationTests) ... ok
+test_server_time_filter_must_be_respected (test_orbit.PaginationTests) ... ok
+test_time_partition_refuses_unsplittable_bucket (test_orbit.PaginationTests) ... ok
+test_time_partition_returns_every_record (test_orbit.PaginationTests) ... ok
+test_binary_nonimage_is_not_submitted_to_reader (test_orbit.PollerTests) ... ok
+test_distinct_servers_do_not_deduplicate_equal_uuids (test_orbit.PollerTests) ... ok
+test_filters_change_namespace (test_orbit.PollerTests) ... ok
+test_idempotent_restart_and_start_now_cannot_reset_lower_bound (test_orbit.PollerTests) ... ok
+test_late_visible_capture_before_last_scan_is_found (test_orbit.PollerTests) ... ok
+test_origin_and_run_identity_preserved_without_false_site_element (test_orbit.PollerTests) ... ok
+test_partial_download_failure_keeps_done_images_and_retries_remaining (test_orbit.PollerTests) ... ok
+test_wrong_event_identity_blocks_association (test_orbit.PollerTests) ... ok
+test_allof_response_properties (test_orbit.PreflightTests) ... ok
+test_missing_data_url_is_revisited (test_orbit.PreflightTests) ... ok
+test_preflight_saves_contract_and_version_without_token (test_orbit.PreflightTests) ... ok
+test_schema_fetch_failure_retains_version_and_blocker (test_orbit.PreflightTests) ... ok
+test_version_pin_is_exact_not_substring (test_orbit.PreflightTests) ... ok
+test_cross_origin_image_never_gets_token (test_orbit.TransportTests) ... ok
+test_cross_origin_redirect_rejected (test_orbit.TransportTests) ... ok
+test_request_bounded_and_tls_url_required (test_orbit.TransportTests) ... ok
+test_same_origin_signed_url_is_accepted (test_orbit.TransportTests) ... ok
+test_token_permissions (test_orbit.TransportTests) ... ok
+test_bounded_run_list_and_lookback_are_visible_not_full_history_scan (test_orbit_monitor.MonitorTests) ... ok
+test_candidate_time_and_robot_filters_never_use_mission_names (test_orbit_monitor.MonitorTests) ... ok
+test_config_paths_resolve_beside_config_and_fingerprint_detects_token_rotation (test_orbit_monitor.MonitorTests) ... ok
+test_connection_status_requires_authenticated_successful_poll (test_orbit_monitor.MonitorTests) ... ok
+test_exact_bytes_and_metadata_proof_is_saved_and_not_repeated (test_orbit_monitor.MonitorTests) ... ok
+test_failed_auth_is_never_ready (test_orbit_monitor.MonitorTests) ... ORBIT MONITOR: Orbit GET returned HTTP 401
+ok
+test_forged_origin_serial_never_becomes_a_candidate (test_orbit_monitor.MonitorTests) ... ok
+test_identical_proofs_in_two_runs_are_ambiguous_without_intermediate_success (test_orbit_monitor.MonitorTests) ... ok
+test_keyset_scan_is_fair_to_multiple_pending_jobs (test_orbit_monitor.MonitorTests) ... ok
+test_late_sync_keeps_pending_then_becomes_verified (test_orbit_monitor.MonitorTests) ... ok
+test_matching_image_bytes_with_wrong_reading_metadata_do_not_pass (test_orbit_monitor.MonitorTests) ... ok
+test_missing_late_artifact_get_retries_instead_of_permanent_failure (test_orbit_monitor.MonitorTests) ... ORBIT MONITOR: Orbit GET returned HTTP 404
+ok
+test_nonconfirmed_and_nonlive_publications_never_verified (test_orbit_monitor.MonitorTests) ... ok
+test_partial_candidate_network_failure_does_not_install_success (test_orbit_monitor.MonitorTests) ... ok
+test_supplied_configuration_fingerprint_blocks_changed_file_before_connection (test_orbit_monitor.MonitorTests) ... ok
+test_transient_backoff_is_bounded_and_status_not_ready (test_orbit_monitor.MonitorTests) ... ORBIT MONITOR: Orbit GET returned HTTP 503
+ORBIT MONITOR: Orbit GET returned HTTP 503
+ORBIT MONITOR: Orbit GET returned HTTP 503
+ORBIT MONITOR: Orbit GET returned HTTP 503
+ORBIT MONITOR: Orbit GET returned HTTP 503
+ok
+test_unknown_clock_uses_recent_candidates_but_exact_source_proof (test_orbit_monitor.MonitorTests) ... ok
+test_wrong_marked_bytes_do_not_pass (test_orbit_monitor.MonitorTests) ... ok
+test_legacy_spec_runtime_fallback_does_not_hide_authorization_failure (test_orbit_probe.RunProbeTests) ... ok
+test_machine_never_passes_token_via_cli_or_leaves_named_tempfile (test_orbit_probe.RunProbeTests) ... ok
+test_never_auto_select_across_fleet (test_orbit_probe.RunProbeTests) ... ok
+test_no_false_success_on_wrong_robot_event_capture_or_truncation (test_orbit_probe.RunProbeTests) ... ok
+test_no_image_no_pass_even_if_metadata_and_derived_photos_exist (test_orbit_probe.RunProbeTests) ... ok
+test_refuses_broken_images_and_unknown_contract (test_orbit_probe.RunProbeTests) ... ok
+test_replay_only_approved_jobs_and_independent_of_live_database (test_orbit_probe.RunProbeTests) ... ok
+test_selected_relationship_and_hash_not_url (test_orbit_probe.RunProbeTests) ... ok
+test_real_tls_auth_list_image_permission_and_separate_certificate_failure (test_orbit_probe.TlsProbeTests) ... ok
+test_bundle_verifies_exact_artifacts_without_mutating_live_queue (test_orbit_proof.PortableProofTests) ... ok
+test_changed_attempt_cannot_reuse_an_older_snapshot (test_orbit_proof.PortableProofTests) ... ok
+test_changed_bundle_bytes_are_rejected (test_orbit_proof.PortableProofTests) ... ok
+test_existing_bundle_and_report_are_preserved (test_orbit_proof.PortableProofTests) ... {
+  "schema": "project-gauge-ai/orbit-proof-report/1",
+  "producer": "mission_inspection.orbit_proof",
+  "at": "2026-11-16T21:54:11.314102+00:00",
+  "robot_writes": 0,
+  "orbit_writes": 0,
+  "live_queue_mutations": 0,
+  "orbit_api_delivery_verified": false,
+  "native_ui_rendering": "unverified",
+  "stage": "configuration",
+  "error": "Report already exists; choose a new filename"
+}
+ok
+test_export_excludes_secrets_and_queue_and_preserves_live_state (test_orbit_proof.PortableProofTests) ... ok
+test_missing_or_unconfirmed_publication_cannot_be_exported (test_orbit_proof.PortableProofTests) ... ok
+test_path_traversal_is_rejected_before_extraction (test_orbit_proof.PortableProofTests) ... ok
+test_selection_requires_exact_group_and_robot (test_orbit_proof.PortableProofTests) ... ok
+test_unrelated_file_is_rejected_even_if_manifest_hash_is_correct (test_orbit_proof.PortableProofTests) ... ok
+test_workstation_cli_writes_separate_get_only_report (test_orbit_proof.PortableProofTests) ... ok
+test_equivalent_nanosecond_utc_timestamps (test_orbit_verify.IdentityTests) ... ok
+test_numeric_json_normalization_preserves_types_and_finite_values (test_orbit_verify.IdentityTests) ... ok
+test_default_selection_uses_robot_and_synchronized_run_time (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_document_moved_to_action_level_does_not_prove_image_association (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_duplicate_complete_matches_are_ambiguous (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_duplicate_json_attachment_is_ambiguous (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_exact_multi_result_association_and_bytes_are_verified (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_json_attachment_bytes_are_required_for_new_publications (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_legacy_two_artifact_receipt_is_not_rewritten_or_rejected (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_matching_channels_with_wrong_marked_bytes_do_not_pass (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_matching_names_without_original_bytes_do_not_pass (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_named_json_channel_without_file_is_not_verified (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_no_metadata_url_cannot_be_called_delivered (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_snapshots_frozen_and_repeated_publication_is_no_op (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_unfinished_local_capture_prevents_all_selected_success (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_wrong_metadata_reading_or_boolean_numeric_swap_does_not_pass (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_wrong_robot_missing_snapshot_and_uncertain_receipt_fail_locally (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_wrong_source_data_identifier_does_not_pass (test_orbit_verify.OrbitDeliveryTests) ... ok
+test_busy_slot_is_healthy_for_running_worker_but_not_new_arm (test_pilot.PilotTests) ... ok
+test_capture_latency_uses_verified_capture_clock_not_queue_creation (test_pilot.PilotTests) ... ok
+test_changed_model_ownership_during_http_fails (test_pilot.PilotTests) ... ok
+test_changed_monitor_configuration_does_not_restart_active_worker (test_pilot.PilotTests) ... ALREADY ARMED: current model and local services verified; active inference continues.
+ok
+test_default_disabled_observer_never_requires_dns_token_or_ca (test_pilot.PilotTests) ... ARMED: normal Autowalk captures will be collected, inferred and published to Spot for native Orbit synchronization.
+Spot receipts/content readback and Orbit delivery remain separate evidence. Direct Orbit access is optional.
+Orbit API delivery is not currently observed from this host; this does not block local processing.
+Use PILOT_STATUS.sh to inspect health, queue and publication evidence.
+ok
+test_existing_config_not_rewritten_and_live_publish_enabled (test_pilot.PilotTests) ... ok
+test_foreground_model_uses_trusted_state_root_and_fresh_owner (test_pilot.PilotTests) ... ok
+test_gpu_profile_without_observed_vision_attention_rejected (test_pilot.PilotTests) ... ok
+test_halt_prevents_any_model_or_service_launch_and_is_preserved (test_pilot.PilotTests) ... ok
+test_mismatched_service_and_stale_heartbeat_never_armed (test_pilot.PilotTests) ... ok
+test_model_requires_matching_selected_immutable_image (test_pilot.PilotTests) ... ok
+test_monitor_cannot_claim_ready_for_different_origin (test_pilot.PilotTests) ... ok
+test_new_orbit_token_mode600_only_after_successful_read (test_pilot.PilotTests) ... ok
+test_new_orbit_token_never_saved_after_failed_authenticated_read (test_pilot.PilotTests) ... ok
+test_orbit_history_route_and_unbounded_deadlines_rejected (test_pilot.PilotTests) ... ok
+test_orbit_insecure_url_public_token_and_invalid_ca_rejected (test_pilot.PilotTests) ... ok
+test_processing_worker_heartbeat_bounded_by_request_timeout (test_pilot.PilotTests) ... ok
+test_reader_config_edit_prevents_active_worker_reuse (test_pilot.PilotTests) ... ok
+test_remote_or_wrong_port_model_rejected (test_pilot.PilotTests) ... ok
+test_repeated_start_during_owned_inference_reuses_after_fresh_checks (test_pilot.PilotTests) ... ok
+test_robot_storage_is_not_orbit_proof_or_accuracy (test_pilot.PilotTests) ... ok
+test_running_services_from_replaced_model_do_not_reuse_armed_badge (test_pilot.PilotTests) ... ok
+test_same_path_orbit_token_rotation_invalidates_only_observer (test_pilot.PilotTests) ... ALREADY ARMED: current model and local services verified; active inference continues.
+ok
+test_spot_exact_content_stays_separate_from_orbit_proof (test_pilot.PilotTests) ... ok
+test_stale_attempt_readback_does_not_count_current_delivery (test_pilot.PilotTests) ... ok
+test_stale_foreground_model_does_not_fall_back_to_old_keeper (test_pilot.PilotTests) ... ok
+test_stale_model_keeper_cannot_pass_stored_ready_state (test_pilot.PilotTests) ... ok
+test_start_arms_only_after_current_service_checks_and_preserves_config (test_pilot.PilotTests) ... ok
+test_stop_processing_preserves_uncertain_inference_halt (test_pilot.PilotTests) ... ok
+test_unavailable_explicit_observer_does_not_block_local_arming (test_pilot.PilotTests) ... Optional Orbit observer unavailable; local capture/inference/publication remain active: DNS unavailable
+ARMED: normal Autowalk captures will be collected, inferred and published to Spot for native Orbit synchronization.
+Spot receipts/content readback and Orbit delivery remain separate evidence. Direct Orbit access is optional.
+Orbit API delivery is not currently observed from this host; this does not block local processing.
+Use PILOT_STATUS.sh to inspect health, queue and publication evidence.
+ok
+test_300_seconds_fails_inference_deadline_and_unknown_clock_does_not_guess_delivery_time (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_assessment_does_not_write_database_and_outputs_are_private_new_files (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_blank_template_contains_no_predictions_or_expected_values (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_candidate_extraction_qualifies_with_review_required_and_separate_timings (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_cli_no_references_emits_not_qualified_and_keeps_originals_unchanged (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_exactly_85_percent_is_not_above_85_percent (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_manual_ui_attestation_is_separate_from_api_checks (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_matching_uses_geometry_not_values_and_duplicate_regions_are_ambiguous (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_metadata_only_receipt_cannot_claim_marked_image_delivery (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_missing_and_failed_jobs_remain_in_field_and_time_denominators (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_missing_annotations_or_unknown_marks_dimensions_cannot_qualify (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_no_labels_is_unmeasured_not_a_zero_denominator_pass (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_omitted_local_capture_prevents_success_only_selection (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_reference_region_outside_original_dimensions_is_rejected (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_scope_preview_is_observed_only_and_includes_blocked_images (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_spurious_predictions_increase_quality_denominator (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_stale_attempt_cannot_substitute_a_later_success (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_tampered_publication_and_stale_orbit_receipt_are_not_delivery_proof (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_unknown_label_provenance_and_posthoc_prespecification_do_not_qualify (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_unreadable_abstention_is_separate_and_does_not_inflate_accuracy (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_unsupported_unattempted_capture_is_retained_as_failure (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_wrong_type_unit_and_marks_each_fail_joint_quality (test_pilot_acceptance.PilotAcceptanceTests) ... ok
+test_active_model_lifecycle_lock_refused (test_pilot_install.PilotInstallTests) ... ok
+test_active_worker_publisher_and_monitor_refused (test_pilot_install.PilotInstallTests) ... ok
+test_check_installed_is_read_only_for_pending_upgrade (test_pilot_install.PilotInstallTests) ... PILOT APPLICATION UPGRADE PENDING: 2 verified files
+ok
+test_destination_symlink_refused (test_pilot_install.PilotInstallTests) ... ok
+test_idempotent_upgrade_does_not_touch_running_services (test_pilot_install.PilotInstallTests) ... PILOT APPLICATION INSTALLED: <tmp>/target
+Backup: <tmp>/target/pre-pilot-0.7.0-eibo5p5f
+Configuration, SDK, queued captures, model weights and runtime selection were preserved.
+PILOT APPLICATION ALREADY CURRENT: <tmp>/target
+ok
+test_known_upgrade_preserves_configuration_sdk_and_queue (test_pilot_install.PilotInstallTests) ... PILOT APPLICATION INSTALLED: <tmp>/target
+Backup: <tmp>/target/pre-pilot-0.7.0-af7vf52a
+Configuration, SDK, queued captures, model weights and runtime selection were preserved.
+ok
+test_missing_config_is_not_treated_as_fresh_install (test_pilot_install.PilotInstallTests) ... ok
+test_protected_manifest_path_refused (test_pilot_install.PilotInstallTests) ... ok
+test_real_managed_collector_stops_while_lifecycle_lock_is_held (test_pilot_install.PilotInstallTests) ... Managed collector stopped; its lifecycle lock remains held during installation.
+PILOT APPLICATION INSTALLED: <tmp>/target
+Backup: <tmp>/target/pre-pilot-0.7.0-p764_ofu
+The managed collector was stopped for the upgrade; the pilot start step will reconnect it.
+Configuration, SDK, queued captures, model weights and runtime selection were preserved.
+ok
+test_rollback_before_and_after_rename_restores_originals (test_pilot_install.PilotInstallTests) ... ok
+test_source_checksum_failure_has_no_mutations (test_pilot_install.PilotInstallTests) ... ok
+test_unknown_local_changes_refused_before_stopping_collector (test_pilot_install.PilotInstallTests) ... ok
+test_package_hash_and_path_checks_reject_tampering_before_execution (test_pilot_prepare.PackageGateTests) ... Pilot package checksums verified.
+ok
+test_selection_checks_fresh_pilot_manifest_not_old_runtime_patch_hash (test_pilot_prepare.PackageGateTests) ... ok
+test_build_failure_never_selects_or_starts_services_and_preserves_config (test_pilot_prepare.PrepareTests) ... Preparing the native runtime. This is a one-time compile, not image inference.
+Keep this terminal open; rerunning PREPARE_PILOT.sh resumes verified interrupted work.
+ok
+test_explicit_fresh_or_resume_is_not_ignored_for_prepared_installation (test_pilot_prepare.PrepareTests) ... Preparing the native runtime. This is a one-time compile, not image inference.
+Keep this terminal open; rerunning PREPARE_PILOT.sh resumes verified interrupted work.
+Next: launch the unchanged Autowalk on the tablet. The installed services restart after reboot.
+Inspect PILOT_STATUS.sh for real readiness and separate Spot/Orbit delivery evidence.
+Preparing the native runtime. This is a one-time compile, not image inference.
+Keep this terminal open; rerunning PREPARE_PILOT.sh resumes verified interrupted work.
+Next: launch the unchanged Autowalk on the tablet. The installed services restart after reboot.
+Inspect PILOT_STATUS.sh for real readiness and separate Spot/Orbit delivery evidence.
+ok
+test_first_prepare_orders_checks_build_selection_and_arming_without_config_rewrite (test_pilot_prepare.PrepareTests) ... Preparing the native runtime. This is a one-time compile, not image inference.
+Keep this terminal open; rerunning PREPARE_PILOT.sh resumes verified interrupted work.
+Next: launch the unchanged Autowalk on the tablet. The installed services restart after reboot.
+Inspect PILOT_STATUS.sh for real readiness and separate Spot/Orbit delivery evidence.
+ok
+test_installation_conflict_stops_before_expensive_build (test_pilot_prepare.PrepareTests) ... ok
+test_prepared_installation_reuses_runtime_without_rebuilding (test_pilot_prepare.PrepareTests) ... Next: launch the unchanged Autowalk on the tablet. The installed services restart after reboot.
+Inspect PILOT_STATUS.sh for real readiness and separate Spot/Orbit delivery evidence.
+ok
+test_unrecognized_installation_and_nuc_stop_before_build (test_pilot_prepare.PrepareTests) ... ok
+test_active_worker_lock_preserves_halt_before_readiness_or_reset (test_pilot_prepare.ReconcileTests) ... ok
+test_empty_queue_reconciliation_preserves_errors_and_records_no_image_qualification (test_pilot_prepare.ReconcileTests) ... Saved halt reconciled against the current owned, idle model. Failed images remain blocked.
+No queued image was available: image inference, accuracy and latency remain unqualified.
+ok
+test_empty_queue_requires_current_model_proof_before_clearing_halt (test_pilot_prepare.ReconcileTests) ... ok
+test_no_saved_halt_never_requests_inference (test_pilot_prepare.ReconcileTests) ... No saved worker halt. Live mission inference remains unqualified.
+ok
+test_queued_image_uses_guarded_trial_with_normalized_temporary_config (test_pilot_prepare.ReconcileTests) ... ok
+test_child_cannot_label_the_original_image_as_its_annotation (test_pilot_results.PilotResultsTests) ... Inspection | 12.3 (unit unknown) | needs_review | worker 0.00s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_child_receives_only_remaining_budget_and_total_includes_preparation (test_pilot_results.PilotResultsTests) ... Inspection | 12.3 (unit unknown) | needs_review | worker 9.00s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_configuration_block_counts_attempt_not_returned_result (test_pilot_results.PilotResultsTests) ... WORKER SESSION COMPLETE: 0 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_existing_attempt_artifacts_are_preserved_on_directory_collision (test_pilot_results.PilotResultsTests) ... ok
+test_invalid_timeout_never_claims_image (test_pilot_results.PilotResultsTests) ... ok
+test_mixed_instruments_never_accept_model_confidence_or_invent_needle (test_pilot_results.PilotResultsTests) ... ok
+test_old_capture_processed_with_honest_latency_and_source_linkage (test_pilot_results.PilotResultsTests) ... Inspection | 12.3 (unit unknown) | needs_review | worker 0.00s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_preparation_uses_attempt_budget_and_failure_keeps_original (test_pilot_results.PilotResultsTests) ... ok
+test_real_child_uses_current_adapter_when_legacy_root_contains_old_sidecar (test_pilot_results.PilotResultsTests) ... ok
+test_uncertain_timeout_preserves_backlog_and_cannot_auto_retry (test_pilot_results.PilotResultsTests) ... ok
+test_body_budget_resumes_next_sweep (test_pilot_transport.FileDiscoveryPilot) ... ok
+test_changed_full_identifier_never_advances_cursor (test_pilot_transport.FileDiscoveryPilot) ... ok
+test_discovers_unknown_channel_and_preserves_full_identity_without_native_cursor (test_pilot_transport.FileDiscoveryPilot) ... ok
+test_interrupted_body_retains_watermark_and_restart_retries_read_without_skipping (test_pilot_transport.FileDiscoveryPilot) ... ok
+test_nonimage_and_derived_are_disposed_before_cursor_and_derived_never_downloaded (test_pilot_transport.FileDiscoveryPilot) ... ok
+test_collector_recovers_timeout_without_new_auth_or_new_watermark (test_pilot_transport.TransportPilot) ... READ-ONLY CAPTURE: robot=SERIAL; after ID=77; epoch=epoch
+Existing missions supply the photos. No model, motion, camera steering or mission commands.
+CAPTURE PAUSED: connection lost
+ok
+test_completed_orbit_input_does_not_fill_daq_publication_backpressure (test_pilot_transport.TransportPilot) ... ok
+test_metadata_only_receipt_is_not_complete_requested_artifacts (test_pilot_transport.TransportPilot) ... ok
+test_missing_source_id_is_rejected_before_any_write (test_pilot_transport.TransportPilot) ... ok
+test_old_receipt_is_reconciled_without_repeating_rpc_after_upgrade (test_pilot_transport.TransportPilot) ... ok
+test_pending_publications_are_oldest_first_and_survive_restart (test_pilot_transport.TransportPilot) ... ok
+test_publisher_commissioned_serial_mismatch_never_writes (test_pilot_transport.TransportPilot) ... ok
+test_publisher_denied_read_fails_without_logging_sdk_response (test_pilot_transport.TransportPilot) ... ok
+test_publisher_empty_queue_probes_every_poll_and_reports_outage (test_pilot_transport.TransportPilot) ... ok
+test_read_retry_excludes_local_capacity_and_invalid_contract (test_pilot_transport.TransportPilot) ... ok
+test_same_capture_bytes_cannot_change_original_data_identifier (test_pilot_transport.TransportPilot) ... ok
+test_uncertain_sdk_write_does_not_log_response_secrets (test_pilot_transport.TransportPilot) ... ok
+test_uncertain_write_is_durable_and_does_not_block_other_jobs_after_reconnect (test_pilot_transport.TransportPilot) ... ok
+test_unpublished_completed_results_apply_backpressure (test_pilot_transport.TransportPilot) ... ok
+test_cheap_guard_rejects_unowned_root_record (test_pilot_v5_release.WorkerGenerationTests) ... ok
+test_cheap_guard_requires_root_process_and_fresh_same_generation (test_pilot_v5_release.WorkerGenerationTests) ... ok
+test_generation_guard_stops_real_child_and_reports_unconfirmed_server_cancellation (test_pilot_v5_release.WorkerGenerationTests) ... ok
+test_model_replacement_after_preparation_blocks_without_submitting (test_pilot_v5_release.WorkerGenerationTests) ... ok
+test_model_replacement_during_return_cannot_be_recorded_as_success (test_pilot_v5_release.WorkerGenerationTests) ... ok
+test_replaced_model_before_claim_leaves_capture_queued (test_pilot_v5_release.WorkerGenerationTests) ... ok
+test_capture_child_multifield_publication_and_feedback_exclusion (test_pipeline_end_to_end.PipelineEndToEndTests) ... Unknown physical asset inspection | Pump output=12.34 bar (needs_review); Tank temperature=27.8 C (needs_review) | needs_review | worker 0.51s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_truncated_model_response_never_publishes_or_repeats (test_pipeline_end_to_end.PipelineEndToEndTests) ... WORKER HALTED. Image and error response retained: <tmp>/spool/attempts/7401a4ba07ed65da08527a4d65e1eca3/1
+ok
+test_auto_starts_without_fake_physical_binding (test_pipeline_start.PipelineStartTests) ... CAPTURE READY | first successful poll: 1 | latest poll: 1
+Publisher connected. The first store receipt will establish write access.
+PIPELINE RUNNING | capture polling verified | reader auto | serialized inference
+Queued photos and future captures are processed automatically. Run RESULTS.sh to see each field.
+Publication receipts prove robot storage. VERIFY_ORBIT.sh checks delivery to the selected Orbit run.
+ok
+test_old_worker_row_cannot_pass_new_worker_ready (test_pipeline_start.PipelineStartTests) ... ok
+test_pipeline_flags_explicit_and_old_default_remains (test_pipeline_start.PipelineStartTests) ... ok
+test_boolean_without_bound_schema_and_artifacts_does_not_qualify (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_changed_current_attempt_or_snapshot_cannot_reuse_proof (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_changed_recorded_reader_code_fails_frozen_identity_gate (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_duplicate_report_job_is_rejected (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_failed_json_check_cannot_inherit_local_success (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_missing_one_portable_argument_is_rejected (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_new_session_autofills_freeze_and_records_observation_boundary (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_offline_core_can_qualify_with_bound_report_without_queue_mutation (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_wrong_bundle_run_attempt_and_artifact_hash_are_rejected (test_portable_acceptance.PortableAcceptanceTests) ... ok
+test_capacity_never_silently_drops (test_queue.QueueTests) ... ok
+test_claim_is_exclusive (test_queue.QueueTests) ... ok
+test_database_survives_new_process_object (test_queue.QueueTests) ... ok
+test_distinct_captures_same_pixels_are_retained (test_queue.QueueTests) ... ok
+test_duplicate_is_idempotent (test_queue.QueueTests) ... ok
+test_error_retry_is_explicit (test_queue.QueueTests) ... ok
+test_fixture_never_claimed_by_real_worker (test_queue.QueueTests) ... ok
+test_id_reuse_different_bytes_is_rejected (test_queue.QueueTests) ... ok
+test_interrupted_is_blocked_not_automatically_retried (test_queue.QueueTests) ... ok
+test_live_not_claimed_by_replay_worker (test_queue.QueueTests) ... ok
+test_lock_excludes_other_worker (test_queue.QueueTests) ... ok
+test_low_disk_does_not_acknowledge (test_queue.QueueTests) ... ok
+test_nonfinite_metadata_rejected (test_queue.QueueTests) ... ok
+test_path_escape_rejected (test_queue.QueueTests) ... ok
+test_raw_image_retained_but_not_queued (test_queue.QueueTests) ... ok
+test_secrets_redacted (test_queue.QueueTests) ... ok
+test_success_preserves_uncertain_result (test_queue.QueueTests) ... ok
+test_unknown_or_completed_retry_rejected (test_queue.QueueTests) ... ok
+test_agreement_keeps_only_measured_primary_geometry (test_reader_v2.AdapterFlowTests) ... ok
+test_conflicting_candidate_cannot_keep_old_ocr_marks (test_reader_v2.AdapterFlowTests) ... ok
+test_vlm_only_value_has_no_manufactured_ocr_polygon (test_reader_v2.AdapterFlowTests) ... ok
+test_conflict_and_vlm_only_suppress_classical_marks (test_reader_v2.GeometryTests) ... ok
+test_dial_crop_rejects_invalid_anchors_and_incomplete_frame (test_reader_v2.GeometryTests) ... ok
+test_dial_marks_are_mapped_to_original_pixels (test_reader_v2.GeometryTests) ... ok
+test_empty_marks_overwrites_stale_annotation (test_reader_v2.GeometryTests) ... ok
+test_failed_registration_cannot_fall_back_to_wrong_scene (test_reader_v2.GeometryTests) ... ok
+test_full_frame_dial_uses_anchor_location_without_reading_value (test_reader_v2.GeometryTests) ... ok
+test_ocr_marks_include_crop_origin_and_inverse_registration (test_reader_v2.GeometryTests) ... ok
+test_perspective_inverse_preserves_ocr_source_polygon (test_reader_v2.GeometryTests) ... ok
+test_registered_new_view_uses_warped_target_not_full_original (test_reader_v2.GeometryTests) ... ok
+test_same_reference_crops_target (test_reader_v2.GeometryTests) ... ok
+test_singular_or_outside_geometry_is_not_drawn (test_reader_v2.GeometryTests) ... ok
+test_bad_roi_rejected (test_reader_v2.MeasurementTests) ... ok
+test_invalid_nested_model_diagnostics_can_be_persisted (test_reader_v2.MeasurementTests) ... ok
+test_physical_range_rejects_without_clamping (test_reader_v2.MeasurementTests) ... ok
+test_rejects_bool_nan_infinity_and_wrong_unit (test_reader_v2.MeasurementTests) ... ok
+test_unit_whitespace_is_not_a_conversion (test_reader_v2.MeasurementTests) ... ok
+test_failed_login_does_not_launch_downstream_workers (test_recovery_start.RecoveryStartupTests) ... ok
+test_first_real_successful_poll_can_confirm_capture (test_recovery_start.RecoveryStartupTests) ... ok
+test_old_healthy_row_cannot_verify_a_new_process (test_recovery_start.RecoveryStartupTests) ... ok
+test_zero_identity_does_not_create_empty_draft (test_recovery_start.RecoveryStartupTests) ... ok
+test_all_pinned_wheels_extract_together_without_namespace_conflict (test_sdk_bundle.BundleTests) ... ok
+test_bad_service_name_rejected (test_services.ServiceTests) ... ok
+test_detached_service_identity_and_safe_stop (test_services.ServiceTests) ... worker process launched: PID 2522
+Log: <tmp>/queue/logs/worker-a1f64a41c203.log
+Launch is NOT proof of connection/inference readiness. Check service status and log.
+/root/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/subprocess.py:946: ResourceWarning: subprocess 2522 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+worker process stopped. No model or robot service was stopped.
+Recorded process is no longer running with matching identity. No signal sent.
+ok
+test_duplicate_service_is_refused (test_services.ServiceTests) ... worker process launched: PID 2524
+Log: <tmp>/queue/logs/worker-26dc41d5ee11.log
+Launch is NOT proof of connection/inference readiness. Check service status and log.
+/root/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/subprocess.py:946: ResourceWarning: subprocess 2524 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+worker process stopped. No model or robot service was stopped.
+ok
+test_stale_record_never_signals_reused_pid (test_services.ServiceTests) ... Recorded process is no longer running with matching identity. No signal sent.
+ok
+test_unrelated_pid_is_not_owned (test_services.ServiceTests) ... ok
+test_config_error_and_wrong_endpoint_precede_reset (test_single_image_trial.SingleImageTrialTests) ... ok
+test_empty_or_failed_only_queue_preserves_halt_and_never_retries (test_single_image_trial.SingleImageTrialTests) ... ok
+test_missing_attention_evidence_preserves_halt (test_single_image_trial.SingleImageTrialTests) ... ok
+test_new_interrupted_jobs_stay_blocked_and_are_not_retried (test_single_image_trial.SingleImageTrialTests) ... ONE IMAGE TRIAL: processing at most one queued inspection. Failed images remain blocked.
+ONE IMAGE RETURNED. Check the value and marks; accuracy and Orbit delivery still need verification.
+The model remains available. Use RESULTS.sh for the stored result and publication status.
+ok
+test_other_workers_completion_does_not_count_as_trial_success (test_single_image_trial.SingleImageTrialTests) ... ONE IMAGE TRIAL: processing at most one queued inspection. Failed images remain blocked.
+ok
+test_owned_model_and_fresh_profile_required_before_circuit_reset (test_single_image_trial.SingleImageTrialTests) ... ok
+test_real_worker_configuration_block_is_not_a_returned_image (test_single_image_trial.SingleImageTrialTests) ... ONE IMAGE TRIAL: processing at most one queued inspection. Failed images remain blocked.
+WORKER SESSION COMPLETE: 0 returned results from 1 attempted images. Accuracy not scored.
+ONE IMAGE TRIAL STOPPED: Trial did not complete one result; inspect RESULTS.sh and DIAGNOSE_MODEL.sh
+ok
+test_trial_uses_config_and_one_normal_worker_without_retrying_failed_jobs (test_single_image_trial.SingleImageTrialTests) ... ONE IMAGE TRIAL: processing at most one queued inspection. Failed images remain blocked.
+ONE IMAGE RETURNED. Check the value and marks; accuracy and Orbit delivery still need verification.
+The model remains available. Use RESULTS.sh for the stored result and publication status.
+ok
+test_worker_return_without_result_is_failure (test_single_image_trial.SingleImageTrialTests) ... ONE IMAGE TRIAL: processing at most one queued inspection. Failed images remain blocked.
+ok
+test_concurrent_writers_do_not_overrun_segments (test_storage_health.StorageHealthTests) ... ok
+test_disk_pressure_hysteresis_preserves_all_evidence (test_storage_health.StorageHealthTests) ... ok
+test_hardlinked_log_is_rejected (test_storage_health.StorageHealthTests) ... ok
+test_low_reserve_is_not_silently_accepted (test_storage_health.StorageHealthTests) ... ok
+test_oversize_chunk_is_explicitly_truncated (test_storage_health.StorageHealthTests) ... ok
+test_rotation_bounds_total_diagnostics_and_preserves_current_tail (test_storage_health.StorageHealthTests) ... ok
+test_storage_recovery_allows_next_job_without_retrying_old_failure (test_storage_health.StorageHealthTests) ... 5067b08aff57a77f70cbcdc09d08d8d1 | 1.2 (unit unknown) | needs_review | worker 0.01s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_symlink_log_or_backup_does_not_touch_target (test_storage_health.StorageHealthTests) ... ok
+test_worker_storage_pause_does_not_claim_or_contact_model (test_storage_health.StorageHealthTests) ... ok
+test_active_install_rotation_requires_stop_before_prompt (test_unattended_install.InstallerFlowTests) ... ok
+test_full_setup_reaches_live_readiness_and_excludes_unknown_secret_fields (test_unattended_install.InstallerFlowTests) ... Installed automatic boot services. No SSH or sudo password was stored.
+Robot credential: root-only /etc/project-gauge-ai/robot.json; runtime copy: spot-only /run/project-gauge-ai/robot.json.
+{"armed_for_capture":true}
+ARMED: existing Autowalk captures will be processed automatically. Real mission qualification remains required.
+ok
+test_inventory_path_escape_rejected (test_unattended_install.InstallerFlowTests) ... ok
+test_inventory_tamper_rejected_before_sdk_or_service_execution (test_unattended_install.InstallerFlowTests) ... ok
+test_running_identical_install_reuses_health_without_credential_prompt (test_unattended_install.InstallerFlowTests) ... {}
+ALREADY ARMED: identical protected installation reused; no credential prompt or restart.
+ok
+test_sdk_extract_uses_isolated_verified_stage_and_never_user_sdk (test_unattended_install.InstallerFlowTests) ... ok
+test_auth_failure_backoff_is_durable_and_does_not_reread_credentials_during_cooldown (test_unattended_integration.RunnerRecoveryIntegration) ... ok
+test_crash_recovery_requests_once_and_preserves_failed_image_without_retry (test_unattended_integration.RunnerRecoveryIntegration) ... ok
+test_disk_pressure_and_model_failure_do_not_gate_publication (test_unattended_integration.RunnerRecoveryIntegration) ... ok
+test_new_generation_must_also_be_fresh_and_idle_before_halt_reconciliation (test_unattended_integration.RunnerRecoveryIntegration) ... ok
+test_stale_owned_worker_is_stopped_and_quarantined_without_replacement_submission (test_unattended_integration.RunnerRecoveryIntegration) ... ok
+test_unknown_deployment_is_never_signalled_by_watchdog (test_unattended_integration.RunnerRecoveryIntegration) ... ok
+test_accepted_json_timeout_is_reconciled_after_restart_without_duplicate_write (test_unattended_integration.UnattendedTransportIntegration) ... ok
+test_duplicate_same_name_capture_is_ambiguous_and_never_repeated (test_unattended_integration.UnattendedTransportIntegration) ... ok
+test_partial_acceptance_repairs_only_that_artifact_then_finishes_never_attempted_ones (test_unattended_integration.UnattendedTransportIntegration) ... ok
+test_success_receipt_with_changed_robot_bytes_cannot_be_content_verified (test_unattended_integration.UnattendedTransportIntegration) ... ok
+test_verified_upgrade_preserves_configuration_and_is_idempotent (test_upgrade_v3.UpgradeTests) ... Installed v0.3.0 in <tmp>/installed
+Previous release files saved in <tmp>/installed/pre-pipeline-0.3.0-tckoauj8
+On Core I/O run START_MODEL_BACKGROUND.sh, then START_PIPELINE.sh.
+Use RESULTS.sh and VERIFY_ORBIT.sh to check actual delivery.
+v0.3.0 is already installed.
+ok
+test_cli_propagates_generation_and_enrolled_identity_arguments (test_v5_core_wiring.CoreWiringTests) ... ok
+test_enrolled_robot_mismatch_stops_before_cursor_or_capture_query (test_v5_core_wiring.CoreWiringTests) ... ok
+test_journal_child_has_no_growing_file_and_no_password_in_command (test_v5_core_wiring.CoreWiringTests) ... collector process launched: PID 1234
+Log: journal:project-gauge-pipeline.service
+Launch is NOT proof of connection/inference readiness. Check service status and log.
+ok
+test_credential_staging_requires_root_and_fixed_private_destination (test_v5_service_entry.ServiceEntryTests) ... ok
+test_failed_rotation_preserves_existing_secret_bytes (test_v5_service_entry.ServiceEntryTests) ... ok
+test_group_writable_code_parent_is_rejected (test_v5_service_entry.ServiceEntryTests) ... ok
+test_mismatched_release_and_non_spot_account_are_rejected (test_v5_service_entry.ServiceEntryTests) ... ok
+test_private_write_is_atomic_mode600_and_readable_by_expected_owner (test_v5_service_entry.ServiceEntryTests) ... ok
+test_root_model_entry_uses_fixed_unattended_profile_and_trusted_import_paths (test_v5_service_entry.ServiceEntryTests) ... ok
+test_root_owned_matching_release_config_is_accepted (test_v5_service_entry.ServiceEntryTests) ... ok
+test_saved_credential_is_reused_without_password_prompt (test_v5_service_entry.ServiceEntryTests) ... ok
+test_secret_file_rejects_world_readable_hardlinks_and_wrong_robot (test_v5_service_entry.ServiceEntryTests) ... ok
+test_secret_reader_rejects_symlink_and_fifo_without_blocking (test_v5_service_entry.ServiceEntryTests) ... ok
+test_status_entry_requires_spot_uid_and_never_runs_pipeline (test_v5_service_entry.ServiceEntryTests) ... ok
+test_symlink_application_config_is_rejected (test_v5_service_entry.ServiceEntryTests) ... ok
+test_systemd_privileges_are_split_and_no_secret_environment_is_declared (test_v5_service_entry.ServiceEntryTests) ... ok
+test_unprivileged_model_entry_does_not_call_model (test_v5_service_entry.ServiceEntryTests) ... ok
+test_validation_failure_does_not_save_or_expose_password (test_v5_service_entry.ServiceEntryTests) ... ok
+test_http_failure_retains_pending_jobs_and_opens_circuit (test_worker.CircuitTests) ... WORKER HALTED. Image and error response retained: <tmp>/queue/attempts/7aa4666ec66a5606dc7639314b980188/1
+ok
+test_post_result_pressure_keeps_returned_result (test_worker.CircuitTests) ... 5e8c9902207afaeb7120430c585a445f | None (unit unknown) | needs_review | worker 0.01s
+ok
+test_reader_source_mismatch_blocks_without_relabeling_image (test_worker.CircuitTests) ... ok
+test_busy (test_worker.EndpointTests) ... ok
+test_empty_slots_not_ready (test_worker.EndpointTests) ... ok
+test_external_endpoint_rejected (test_worker.EndpointTests) ... ok
+test_idle (test_worker.EndpointTests) ... ok
+test_unhealthy (test_worker.EndpointTests) ... ok
+test_unknown_is_not_idle (test_worker.EndpointTests) ... ok
+test_configuration_is_copied_not_modified (test_worker.WorkerTests) ... ok
+test_draft_live_mapping_is_rejected (test_worker.WorkerTests) ... ok
+test_duplicate_bindings_fail_closed (test_worker.WorkerTests) ... ok
+test_http_500_body_retained (test_worker.WorkerTests) ... ok
+test_inference_requires_explicit_enable (test_worker.WorkerTests) ... ok
+test_live_mapping_requires_channel_and_operator (test_worker.WorkerTests) ... ok
+test_memory_guard_stops_child (test_worker.WorkerTests) ... ok
+test_reference_escape_rejected (test_worker.WorkerTests) ... ok
+test_subprocess_adapter_returns_fixture_response (test_worker.WorkerTests) ... ok
+test_timeout_stops_child_not_external_server (test_worker.WorkerTests) ... ok
+test_annotation_cannot_point_at_original (test_worker_general.GeneralWorkerTests) ... ok
+test_auto_live_fallback_does_not_guess_element (test_worker_general.GeneralWorkerTests) ... ok
+test_bad_commissioned_asset_does_not_fall_back (test_worker_general.GeneralWorkerTests) ... ok
+test_field_results_are_printed_individually (test_worker_general.GeneralWorkerTests) ... ok
+test_general_prepare_does_not_copy_unrelated_registry (test_worker_general.GeneralWorkerTests) ... ok
+test_general_result_preserves_fields_annotation_and_current_service (test_worker_general.GeneralWorkerTests) ... Photo action | Temperature=12.3 C (needs_review) | needs_review | worker 0.01s
+WORKER SESSION COMPLETE: 1 returned results from 1 attempted images. Accuracy not scored.
+ok
+test_resume_only_explicit_pre_request_markers (test_worker_general.GeneralWorkerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 596 tests in 62.913s
+
+OK

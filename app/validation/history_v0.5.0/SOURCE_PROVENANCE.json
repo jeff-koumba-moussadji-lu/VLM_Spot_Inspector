@@ -1,0 +1,10 @@
+{
+  "schema": "project-gauge-ai/source-provenance/1",
+  "handoff_zip_sha256": "4a01286a825361c3937882c62a13827e6fe3a50bf5b99f8b4e1ab105c8f555f1",
+  "base_v040_zip_sha256": "be5f94627475c7d52dd9aca51f988fa35ea7d243d36ea5cfc4fd18b7e607f42d",
+  "handoff_manifest_entries_verified": 509,
+  "source_files_from_user": true,
+  "credentials_in_release": false,
+  "inspection_photographs_in_release": false,
+  "synthetic_transport_fixture": "examples/transport_fixture.png; test fixture, not a measured mission or accuracy example"
+}

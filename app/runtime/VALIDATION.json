@@ -1,0 +1,26 @@
+{
+  "version": "0.3.4",
+  "application_suite": {
+    "run": 328,
+    "passed": 326,
+    "skipped": 2,
+    "scope": "Development host Python 3.12, mock SDK/device tests; not live hardware"
+  },
+  "package_suite": {
+    "run": 25,
+    "passed": 25,
+    "skipped": 0,
+    "scope": "installer, selection/rollback, bounded builder and receipt validation"
+  },
+  "python_3_8_grammar": "PASS",
+  "shell_syntax": "PASS",
+  "actual_v033_payload_upgrade_idempotence_backup_preservation": "PASS",
+  "bundled_source_and_cmake_hashes_and_actual_extraction": "PASS",
+  "native_arm64_cuda_compile": "NOT_PERFORMED",
+  "core_io_gpu_readiness": "NOT_PERFORMED",
+  "live_image_inference": "NOT_PERFORMED",
+  "orbit_delivery": "NOT_VERIFIED",
+  "accuracy": "NOT_MEASURED",
+  "latency": "NOT_MEASURED",
+  "reason": "Original uploaded Dockerfile.vlm explicitly disables CUDA Flash Attention; runtime copies only binaries. Candidate rebuild enables FA with same pinned source/toolchain family and weights."
+}

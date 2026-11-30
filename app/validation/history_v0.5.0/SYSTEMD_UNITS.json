@@ -1,0 +1,12 @@
+{
+  "scope": "static unit verification with Docker dependency fixture; no service started; not target systemd245 boot test",
+  "analyzer": "systemd 257 (257.13-1~deb13u1)",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "units": [
+    "project-gauge-model.service",
+    "project-gauge-pipeline.service",
+    "project-gauge-model-recovery.timer"
+  ]
+}

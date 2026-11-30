@@ -1,0 +1,173 @@
+{
+ "schema": "project-gauge-ai/benchmark/1.0.0",
+ "protocol": "Reviewed S0912 photos with an instrument code; dev/held-out split by action group as in v0.6.0/v0.7.0; guided policy tuned on dev only (three dev runs), held-out scored once on 2026-11-19; labels never enter inference; the code is mission metadata available on the robot",
+ "environment": "x86-64 build machine, CPython 3.8.20, OpenCV 4.10.0.84, RapidOCR 1.4.4 / onnxruntime 1.16.3; not the Core I/O",
+ "runs": {
+  "dev": {
+   "auto": {
+    "photos": 203,
+    "value": 153,
+    "value_unit": 127,
+    "accepted": 139,
+    "accepted_value": 132,
+    "accepted_value_unit": 115,
+    "crashed": 0
+   },
+   "guided": {
+    "photos": 203,
+    "value": 151,
+    "value_unit": 147,
+    "accepted": 136,
+    "accepted_value": 128,
+    "accepted_value_unit": 126,
+    "crashed": 0
+   },
+   "by_task": {
+    "dial": {
+     "auto": {
+      "photos": 190,
+      "value": 152,
+      "value_unit": 127,
+      "accepted": 139,
+      "accepted_value": 132,
+      "accepted_value_unit": 115,
+      "crashed": 0
+     },
+     "guided": {
+      "photos": 190,
+      "value": 150,
+      "value_unit": 146,
+      "accepted": 136,
+      "accepted_value": 128,
+      "accepted_value_unit": 126,
+      "crashed": 0
+     }
+    },
+    "photohelic": {
+     "auto": {
+      "photos": 13,
+      "value": 1,
+      "value_unit": 0,
+      "accepted": 0,
+      "accepted_value": 0,
+      "accepted_value_unit": 0,
+      "crashed": 0
+     },
+     "guided": {
+      "photos": 13,
+      "value": 1,
+      "value_unit": 1,
+      "accepted": 0,
+      "accepted_value": 0,
+      "accepted_value_unit": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "two_gauge_photos": {
+    "auto": {
+     "photos": 4,
+     "value": 4,
+     "value_unit": 4,
+     "accepted": 4,
+     "accepted_value": 4,
+     "accepted_value_unit": 4,
+     "crashed": 0
+    },
+    "guided": {
+     "photos": 4,
+     "value": 4,
+     "value_unit": 4,
+     "accepted": 1,
+     "accepted_value": 1,
+     "accepted_value_unit": 1,
+     "crashed": 0
+    }
+   },
+   "median_seconds_guided_x86": 0.76
+  },
+  "held_out": {
+   "auto": {
+    "photos": 232,
+    "value": 159,
+    "value_unit": 123,
+    "accepted": 161,
+    "accepted_value": 146,
+    "accepted_value_unit": 114,
+    "crashed": 0
+   },
+   "guided": {
+    "photos": 232,
+    "value": 159,
+    "value_unit": 151,
+    "accepted": 156,
+    "accepted_value": 140,
+    "accepted_value_unit": 134,
+    "crashed": 0
+   },
+   "by_task": {
+    "dial": {
+     "auto": {
+      "photos": 215,
+      "value": 159,
+      "value_unit": 123,
+      "accepted": 161,
+      "accepted_value": 146,
+      "accepted_value_unit": 114,
+      "crashed": 0
+     },
+     "guided": {
+      "photos": 215,
+      "value": 159,
+      "value_unit": 151,
+      "accepted": 156,
+      "accepted_value": 140,
+      "accepted_value_unit": 134,
+      "crashed": 0
+     }
+    },
+    "photohelic": {
+     "auto": {
+      "photos": 17,
+      "value": 0,
+      "value_unit": 0,
+      "accepted": 0,
+      "accepted_value": 0,
+      "accepted_value_unit": 0,
+      "crashed": 0
+     },
+     "guided": {
+      "photos": 17,
+      "value": 0,
+      "value_unit": 0,
+      "accepted": 0,
+      "accepted_value": 0,
+      "accepted_value_unit": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "two_gauge_photos": {
+    "auto": {
+     "photos": 3,
+     "value": 3,
+     "value_unit": 3,
+     "accepted": 3,
+     "accepted_value": 3,
+     "accepted_value_unit": 3,
+     "crashed": 0
+    },
+    "guided": {
+     "photos": 3,
+     "value": 3,
+     "value_unit": 3,
+     "accepted": 0,
+     "accepted_value": 0,
+     "accepted_value_unit": 0,
+     "crashed": 0
+    }
+   },
+   "median_seconds_guided_x86": 0.77
+  }
+ }
+}

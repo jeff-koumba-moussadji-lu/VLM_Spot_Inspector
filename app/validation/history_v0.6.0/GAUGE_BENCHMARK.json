@@ -1,0 +1,286 @@
+{
+  "schema": "project-gauge-ai/gauge-benchmark/1",
+  "what": "CPU gauge reader (gauge_reader 1.0.0) scored against human-reviewed reference readings of real inspection photographs",
+  "evidence_level": "LOCAL RESULT on an x86-64 evaluation host. Not a Core I/O measurement, not a Spot receipt, not Orbit proof.",
+  "reader_code_sha256_of_concatenated_sources": "f4750e3dd5232c8f988303a6c1a7b0c2b19353d104238e69b63456268915f362",
+  "environment": {
+    "host": "x86-64 Linux container, 2 CPU cores",
+    "python": "CPython 3.8.20",
+    "numpy": "1.24.4",
+    "opencv-python-headless": "4.10.0.84",
+    "onnxruntime": "1.16.3 (CPU)",
+    "rapidocr_onnxruntime": "1.4.4 (bundled PP-OCR models)",
+    "language_model": "none",
+    "gpu": "none"
+  },
+  "data": {
+    "source": "handoff source S0912 COREIO_Human_Reference_Workbench_20261025 (original_corrections.json, review/images)",
+    "cohort": "all 1,127 images whose reviewed task is an analog dial; 1,092 have at least one numeric reference reading, 35 are unreadable controls",
+    "split": "by Orbit action group (union of original file names), sha256('gauge-bench-v1' + group) parity: 522 development / 605 held-out images",
+    "labels_used_by_reader": false
+  },
+  "protocol": {
+    "fixed_before_results": true,
+    "correct": "reader value within the reviewer's tolerance of a reference channel; 'value and unit' additionally requires the same canonical unit",
+    "denominator": "every image with at least one numeric reference reading, including images the reader could not read",
+    "development_split": "used for all design and tuning (14 full runs)",
+    "held_out_split": "never inspected; scored exactly once, after the reader code was frozen",
+    "interval": "Wilson 95 %"
+  },
+  "automatic_reader": {
+    "development": {
+      "images": 522,
+      "eligible": 506,
+      "value_correct": [
+        391,
+        506,
+        "77.3 % [73.4-80.7]"
+      ],
+      "value_and_unit_correct": [
+        287,
+        506,
+        "56.7 % [52.4-61.0]"
+      ],
+      "status": {
+        "ok": 330,
+        "needs_review": 147,
+        "unreadable": 29
+      },
+      "accepted_ok": {
+        "coverage": "65.2 %",
+        "value_correct": [
+          310,
+          330,
+          "93.9 % [90.8-96.0]"
+        ],
+        "value_and_unit_correct": [
+          242,
+          330,
+          "73.3 %"
+        ]
+      },
+      "unreadable_controls": {
+        "n": 16,
+        "falsely_accepted": 1
+      }
+    },
+    "held_out": {
+      "images": 605,
+      "eligible": 586,
+      "value_correct": [
+        405,
+        586,
+        "69.1 % [65.3-72.7]"
+      ],
+      "value_and_unit_correct": [
+        299,
+        586,
+        "51.0 % [47.0-55.0]"
+      ],
+      "returned_any_value": [
+        537,
+        586
+      ],
+      "unit_returned": [
+        409,
+        586
+      ],
+      "status": {
+        "ok": 375,
+        "needs_review": 162,
+        "unreadable": 49
+      },
+      "accepted_ok": {
+        "coverage": "64.0 %",
+        "value_correct": [
+          332,
+          375,
+          "88.5 % [84.9-91.4]"
+        ],
+        "value_and_unit_correct": [
+          256,
+          375,
+          "68.3 % [63.4-72.8]"
+        ]
+      },
+      "needs_review_candidate_correct": [
+        73,
+        162
+      ],
+      "value_correct_by_scale_numbers_read": {
+        "6 or more": [
+          231,
+          263
+        ],
+        "4-5": [
+          125,
+          163
+        ],
+        "3": [
+          38,
+          57
+        ],
+        "2": [
+          11,
+          53
+        ],
+        "arc only": [
+          0,
+          1
+        ],
+        "no value": [
+          0,
+          49
+        ]
+      },
+      "value_correct_by_reference_unit": {
+        "psi": [
+          224,
+          327
+        ],
+        "kgf/cm2": [
+          78,
+          109
+        ],
+        "degC": [
+          57,
+          63
+        ],
+        "GPM": [
+          7,
+          21
+        ],
+        "inH2O": [
+          0,
+          15
+        ],
+        "bar": [
+          13,
+          14
+        ],
+        "inHg": [
+          7,
+          10
+        ],
+        "MPa": [
+          9,
+          10
+        ],
+        "kPa": [
+          8,
+          9
+        ],
+        "degF": [
+          1,
+          6
+        ],
+        "A": [
+          0,
+          1
+        ],
+        "kgf/cm2 / bar": [
+          1,
+          1
+        ]
+      },
+      "unreadable_controls": {
+        "n": 19,
+        "falsely_accepted": 1
+      },
+      "seconds_per_image_on_evaluation_host": {
+        "mean": 3.08,
+        "median": 2.57,
+        "p95": 6.2,
+        "max": 10.47,
+        "note": "two reader processes sharing two x86-64 cores, text recognition included; NOT a Core I/O timing"
+      }
+    },
+    "targets": {
+      "accuracy_above_85_percent": "NOT MET for all images (69.1 % held-out); met only on the accepted subset (88.5 % at 64 % coverage)",
+      "under_300_seconds_per_image": "met on the evaluation host by two orders of magnitude; Core I/O timing not measured"
+    }
+  },
+  "commissioned_reader_repeat_captures": {
+    "method": "action groups photographed more than once; one capture is the commissioning reference (its reader proposal is approved only if its own reading matches the reviewer), every other capture is read with that calibration",
+    "caveat": "these groups are NOT guaranteed to show the same physical gauge: one development group holds a pressure gauge and a thermometer under one action label. The result is therefore indicative only; it must be repeated on the robot.",
+    "development": {
+      "groups": 41,
+      "captures": 42,
+      "commissioned": 41,
+      "value_correct": [
+        37,
+        42
+      ],
+      "accepted_ok": 24,
+      "accepted_ok_correct": 24,
+      "flagged_as_not_the_commissioned_gauge": 10,
+      "automatic_reader_on_same_captures": {
+        "value_correct": [
+          37,
+          42
+        ],
+        "accepted_ok": 29,
+        "accepted_ok_correct": 29
+      }
+    },
+    "held_out": {
+      "groups": 49,
+      "captures": 62,
+      "commissioned": 49,
+      "not_commissionable_from_a_proposal": 13,
+      "value_correct_all_captures": [
+        38,
+        62
+      ],
+      "value_correct_when_commissioned": [
+        38,
+        49
+      ],
+      "value_and_unit_correct": [
+        37,
+        62
+      ],
+      "accepted_ok": 26,
+      "accepted_ok_correct": 24,
+      "flagged_as_not_the_commissioned_gauge": 14,
+      "by_mode": {
+        "arc": [
+          9,
+          9
+        ],
+        "automatic_ok": [
+          15,
+          17
+        ],
+        "automatic_needs_review": [
+          6,
+          8
+        ],
+        "mismatch_needs_review": [
+          8,
+          14
+        ]
+      },
+      "automatic_reader_on_same_captures": {
+        "value_correct": [
+          41,
+          62
+        ],
+        "value_and_unit_correct": [
+          31,
+          62
+        ],
+        "accepted_ok": 37,
+        "accepted_ok_correct": 31
+      }
+    },
+    "reading": "commissioning did not raise the share of correct values on this data; it raised unit correctness and the precision of accepted readings (24/26 vs 31/37 held-out) and flagged captures that do not fit the approved scale"
+  },
+  "not_measured": [
+    "anything on the Core I/O (ARM64 execution of the bundled wheels, seconds per image, memory under mission load)",
+    "live Spot data-acquisition capture and publication",
+    "Orbit display",
+    "language-model assistant accuracy, latency and memory",
+    "digital displays, counters, sight glasses (363 reviewed digital images exist in the handoff; this reader does not read them)"
+  ]
+}

@@ -1,0 +1,9 @@
+# per-robot and local files: never commit
+robot.conf
+.known_hosts
+support_*.txt
+VLM_Spot_Inspector_BASE/
+*.gguf
+*.tar.gz.part
+__pycache__/
+.pytest_cache/

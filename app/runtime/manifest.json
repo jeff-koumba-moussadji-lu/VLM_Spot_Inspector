@@ -1,0 +1,11 @@
+{
+  "version": "0.3.4",
+  "files": {
+    "mission_inspection/model_service.py": {
+      "before": [
+        "fd5755b0f06642325d5b778f8e6e10fc5213fc1b5a7be28f6bd35d1b095225e4"
+      ],
+      "after": "4357f3fe34e7a14d428f69fa1920d7839e0f2ce8d5bedd762e96f2e8da1d167e"
+    }
+  }
+}

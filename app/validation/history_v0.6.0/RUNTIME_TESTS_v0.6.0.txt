@@ -1,0 +1,77 @@
+test_all_lifecycle_locks_refuse_install (test_patch_install.PatchInstallTests) ... ok
+test_bad_checksum_and_symlink_refuse_before_install (test_patch_install.PatchInstallTests) ... ok
+test_install_idempotence_backup_and_state_preservation (test_patch_install.PatchInstallTests) ... RUNTIME SELECTION SUPPORT INSTALLED: /tmp/tmpac6iw_zb/app
+Backup: /tmp/tmpac6iw_zb/app/pre-runtime-selection-0.3.4-f682w73m
+No services were restarted. The worker halt and queued photos are preserved.
+Next: SELECT_RUNTIME.py, then the existing TRY_ONE_IMAGE.sh.
+Runtime selection support v0.3.4 is already installed.
+ok
+test_unknown_source_or_new_file_is_preserved_without_partial_install (test_patch_install.PatchInstallTests) ... ok
+test_write_failure_restores_prior_files_and_removes_created_files (test_patch_install.PatchInstallTests) ... ok
+test_active_prior_compiler_blocks_other_resume_candidates (test_runtime_build.RuntimeBuildTests) ... ok
+test_ambiguous_resume_requires_explicit_path (test_runtime_build.RuntimeBuildTests) ... ok
+test_build_status_preserves_interrupted_state_and_log_activity (test_runtime_build.RuntimeBuildTests) ... ok
+test_compile_failure_does_not_package_or_issue_receipt (test_runtime_build.RuntimeBuildTests) ... Preparing offline build in /tmp/tmpfot1t64c/work/cde07dc5fcde445dbee80b9a23cd8ee6
+Keep this terminal open. If interrupted, rerun this command to resume verified work.
+ok
+test_compiler_define_cannot_contradict_cache (test_runtime_build.RuntimeBuildTests) ... ok
+test_compiler_has_no_gpu_network_or_unbounded_resource_access (test_runtime_build.RuntimeBuildTests) ... ok
+test_disabled_flash_attention_does_not_receive_success (test_runtime_build.RuntimeBuildTests) ... ok
+test_incomplete_cache_is_preserved_and_refused (test_runtime_build.RuntimeBuildTests) ... ok
+test_invalid_current_receipt_does_not_silently_import_legacy (test_runtime_build.RuntimeBuildTests) ... ok
+test_missing_receipt_cannot_trust_tag (test_runtime_build.RuntimeBuildTests) ... ok
+test_modified_portable_cmake_refuses_resume (test_runtime_build.RuntimeBuildTests) ... ok
+test_modified_source_refuses_resume (test_runtime_build.RuntimeBuildTests) ... ok
+test_new_log_output_is_incremental_and_preserves_partial_line (test_runtime_build.RuntimeBuildTests) ... ok
+test_resume_discovers_previous_pilot_work_without_discarding_objects (test_runtime_build.RuntimeBuildTests) ... ok
+test_retagged_image_is_not_trusted (test_runtime_build.RuntimeBuildTests) ... ok
+test_reuses_verified_previous_pilot_receipt (test_runtime_build.RuntimeBuildTests) ... Imported the matching verified runtime receipt from /tmp/tmpbqyaslbi/old-pilot-runtime/build-results/runtime_receipt.json
+EXISTING CANDIDATE BUILD VERIFIED: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Receipt: /tmp/tmpbqyaslbi/new/build-results/runtime_receipt.json
+Compilation skipped. This does not establish GPU readiness or inference success.
+ok
+test_valid_compiled_candidate_still_not_gpu_verified (test_runtime_build.RuntimeBuildTests) ... ok
+test_valid_receipt_reused_without_compile (test_runtime_build.RuntimeBuildTests) ... EXISTING CANDIDATE BUILD VERIFIED: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Receipt: /tmp/tmpkdfu0a_u/build-results/runtime_receipt.json
+Compilation skipped. This does not establish GPU readiness or inference success.
+ok
+test_verified_legacy_receipt_imports_without_rebuilding (test_runtime_build.RuntimeBuildTests) ... Imported the matching verified runtime receipt from /tmp/tmpx8f4gm4q/legacy/build-results/runtime_receipt.json
+EXISTING CANDIDATE BUILD VERIFIED: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Receipt: /tmp/tmpx8f4gm4q/pilot/build-results/runtime_receipt.json
+Compilation skipped. This does not establish GPU readiness or inference success.
+ok
+test_verified_legacy_work_resumes_without_touching_objects (test_runtime_build.RuntimeBuildTests) ... ok
+test_wrong_machine_binary_rejected (test_runtime_build.RuntimeBuildTests) ... ok
+test_wrong_source_path_refuses_resume (test_runtime_build.RuntimeBuildTests) ... ok
+test_active_helper_or_original_container_preserves_selection (test_selection.SelectionTests) ... ok
+test_every_model_and_worker_lock_blocks_selection_before_mutation (test_selection.SelectionTests) ... ok
+test_failed_second_selection_restores_prior_config_and_backup (test_selection.SelectionTests) ... Candidate runtime selected by immutable image ID: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+GPU readiness and a real image still require TRY_ONE_IMAGE.sh.
+Previous runtime selection restored. No model was started; the original image is preserved.
+ok
+test_first_selection_failure_after_rename_removes_new_config_and_backup (test_selection.SelectionTests) ... ok
+test_incomplete_rollback_is_reported_and_other_backup_is_restored (test_selection.SelectionTests) ... Candidate runtime selected by immutable image ID: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+GPU readiness and a real image still require TRY_ONE_IMAGE.sh.
+ok
+test_invalid_image_does_not_create_selection_or_backup (test_selection.SelectionTests) ... ok
+test_restore_prior_selected_runtime_validates_that_image (test_selection.SelectionTests) ... Previous runtime selection restored. No model was started; the original image is preserved.
+ok
+test_restore_refuses_to_overwrite_a_later_operator_selection (test_selection.SelectionTests) ... Candidate runtime selected by immutable image ID: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+GPU readiness and a real image still require TRY_ONE_IMAGE.sh.
+ok
+test_second_candidate_keeps_original_restore_target (test_selection.SelectionTests) ... Candidate runtime selected by immutable image ID: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+GPU readiness and a real image still require TRY_ONE_IMAGE.sh.
+Candidate runtime selected by immutable image ID: sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+GPU readiness and a real image still require TRY_ONE_IMAGE.sh.
+Previous runtime selection restored. No model was started; the original image is preserved.
+ok
+test_select_and_restore_absent_config_without_modifying_spool_data (test_selection.SelectionTests) ... Candidate runtime selected by immutable image ID: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+GPU readiness and a real image still require TRY_ONE_IMAGE.sh.
+Previous runtime selection restored. No model was started; the original image is preserved.
+ok
+test_unrecognized_and_other_valid_config_are_preserved_byte_for_byte (test_selection.SelectionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.151s
+
+OK

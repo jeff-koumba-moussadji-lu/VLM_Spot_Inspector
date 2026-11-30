@@ -1,0 +1,502 @@
+{
+ "cases": {
+  "2GRE_ASH_0-200": {
+   "differentiator": "0-200",
+   "family": "2GRE",
+   "make": "ASH",
+   "notes": "Two gauges in image. 2GRE engages pre-processing model",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "CD_CHEM_TOTE": {
+   "differentiator": "TOTE",
+   "family": "CD",
+   "make": "CHEM",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "CV_PSP_LGHT": {
+   "differentiator": "LGHT",
+   "family": "CV",
+   "make": "PSP",
+   "notes": "F28 subfab PSP lights status",
+   "unit": null,
+   "unit_text": null
+  },
+  "GRE_AOL_0-230": {
+   "differentiator": "0-230",
+   "family": "GRE",
+   "make": "AOL",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_ASH_-100-150": {
+   "differentiator": "-100-150",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "GRE_ASH_-20-120": {
+   "differentiator": "-20-120",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": "°F",
+   "unit_text": "°F"
+  },
+  "GRE_ASH_0-100": {
+   "differentiator": "0-100",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_ASH_0-160": {
+   "differentiator": "0-160",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "Gauge Reader Engine Ashcroft 0-160 psi",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_ASH_0-200": {
+   "differentiator": "0-200",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_ASH_0-250": {
+   "differentiator": "0-250",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": "°F",
+   "unit_text": "°F"
+  },
+  "GRE_ASH_0-400": {
+   "differentiator": "0-400",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_ASH_0-60": {
+   "differentiator": "0-60",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_ASH_0-600": {
+   "differentiator": "0-600",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_ASH_30-0": {
+   "differentiator": "30-0",
+   "family": "GRE",
+   "make": "ASH",
+   "notes": "",
+   "unit": null,
+   "unit_text": "inHg vacuum"
+  },
+  "GRE_DWY_0-1": {
+   "differentiator": "0-1",
+   "family": "GRE",
+   "make": "DWY",
+   "notes": "",
+   "unit": "inH2O",
+   "unit_text": "inH2O"
+  },
+  "GRE_ENFM_0-100": {
+   "differentiator": "0-100",
+   "family": "GRE",
+   "make": "ENFM",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_ENFM_0-160": {
+   "differentiator": "0-160",
+   "family": "GRE",
+   "make": "ENFM",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_MF1_0-150": {
+   "differentiator": "0-150",
+   "family": "GRE",
+   "make": "MF1",
+   "notes": "",
+   "unit": "GPM",
+   "unit_text": "GPM"
+  },
+  "GRE_MF1_0-200": {
+   "differentiator": "0-200",
+   "family": "GRE",
+   "make": "MF1",
+   "notes": "",
+   "unit": "GPM",
+   "unit_text": "GPM"
+  },
+  "GRE_MF1_0-500": {
+   "differentiator": "0-500",
+   "family": "GRE",
+   "make": "MF1",
+   "notes": "",
+   "unit": "GPM",
+   "unit_text": "GPM"
+  },
+  "GRE_MF1_0-600": {
+   "differentiator": "0-600",
+   "family": "GRE",
+   "make": "MF1",
+   "notes": "",
+   "unit": "GPM",
+   "unit_text": "GPM"
+  },
+  "GRE_MF1_0-800": {
+   "differentiator": "0-800",
+   "family": "GRE",
+   "make": "MF1",
+   "notes": "",
+   "unit": "GPM",
+   "unit_text": "GPM"
+  },
+  "GRE_MF2_0-500": {
+   "differentiator": "0-500",
+   "family": "GRE",
+   "make": "MF2",
+   "notes": "",
+   "unit": "GPM",
+   "unit_text": "GPM"
+  },
+  "GRE_MF2_0-600": {
+   "differentiator": "0-600",
+   "family": "GRE",
+   "make": "MF2",
+   "notes": "",
+   "unit": "GPM",
+   "unit_text": "GPM"
+  },
+  "GRE_NKS_0-3.5": {
+   "differentiator": "0-3.5",
+   "family": "GRE",
+   "make": "NKS",
+   "notes": "",
+   "unit": "MPa",
+   "unit_text": "MPa"
+  },
+  "GRE_NLP_0-100": {
+   "differentiator": "0-100",
+   "family": "GRE",
+   "make": "NLP",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "GRE_NLP_0-400": {
+   "differentiator": "0-400",
+   "family": "GRE",
+   "make": "NLP",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "GRE_NLP_0-600": {
+   "differentiator": "0-600",
+   "family": "GRE",
+   "make": "NLP",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "GRE_PSP_0-300": {
+   "differentiator": "0-300",
+   "family": "GRE",
+   "make": "PSP",
+   "notes": "",
+   "unit": null,
+   "unit_text": "A"
+  },
+  "GRE_STR_-20-120": {
+   "differentiator": "-20-120",
+   "family": "GRE",
+   "make": "STR",
+   "notes": "",
+   "unit": "°C",
+   "unit_text": "°C"
+  },
+  "GRE_TOZ_0-150": {
+   "differentiator": "0-150",
+   "family": "GRE",
+   "make": "TOZ",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_UNI_0-150": {
+   "differentiator": "0-150",
+   "family": "GRE",
+   "make": "UNI",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_UNI_0-300": {
+   "differentiator": "0-300",
+   "family": "GRE",
+   "make": "UNI",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_WIKA_0-100": {
+   "differentiator": "0-100",
+   "family": "GRE",
+   "make": "WIKA",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_WIKA_0-140": {
+   "differentiator": "0-140",
+   "family": "GRE",
+   "make": "WIKA",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_WIKA_0-160": {
+   "differentiator": "0-160",
+   "family": "GRE",
+   "make": "WIKA",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_WIKA_0-300R": {
+   "differentiator": "0-300R",
+   "family": "GRE",
+   "make": "WIKA",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_WISE_0-200": {
+   "differentiator": "0-200",
+   "family": "GRE",
+   "make": "WISE",
+   "notes": "",
+   "unit": "psi",
+   "unit_text": "psi"
+  },
+  "GRE_WISE_0-50": {
+   "differentiator": "0-50",
+   "family": "GRE",
+   "make": "WISE",
+   "notes": "",
+   "unit": "°C",
+   "unit_text": "°C"
+  },
+  "OCR_AIT_BOR": {
+   "differentiator": "BOR",
+   "family": "OCR",
+   "make": "AIT",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_AIT_PPB": {
+   "differentiator": "PPB",
+   "family": "OCR",
+   "make": "AIT",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_AIT_PPB2": {
+   "differentiator": "PPB2",
+   "family": "OCR",
+   "make": "AIT",
+   "notes": "In Seeq as \"Boron\" - needs to be O3.",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_AIT_PPB3": {
+   "differentiator": "PPB3",
+   "family": "OCR",
+   "make": "AIT",
+   "notes": "In Seeq as \"Boron\" - needs to be O3. Also only grabbing one of the values in Seeq (not clear which one).",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_GTA_CHL": {
+   "differentiator": "CHL",
+   "family": "OCR",
+   "make": "GTA",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_INL_\"H20": {
+   "differentiator": "\"H20",
+   "family": "OCR",
+   "make": "INL",
+   "notes": "F28 subfab inlet pressure",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_LCP_PH": {
+   "differentiator": "PH",
+   "family": "OCR",
+   "make": "LCP",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_VFD_ABB550": {
+   "differentiator": "ABB550",
+   "family": "OCR",
+   "make": "VFD",
+   "notes": "VFD Model Name",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_VFD_ABB580": {
+   "differentiator": "ABB580",
+   "family": "OCR",
+   "make": "VFD",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_VFD_PF700": {
+   "differentiator": "PF700",
+   "family": "OCR",
+   "make": "VFD",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "OCR_VFN_AIR": {
+   "differentiator": "AIR",
+   "family": "OCR",
+   "make": "VFN",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_FLT_PSSSA": {
+   "differentiator": "PSSSA",
+   "family": "TLR",
+   "make": "FLT",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_FLT_PSSSB": {
+   "differentiator": "PSSSB",
+   "family": "TLR",
+   "make": "FLT",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TNK_(UNKNOWN)": {
+   "differentiator": "(UNKNOWN)",
+   "family": "TLR",
+   "make": "TNK",
+   "notes": "Need to find differentiator type",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TNK_ASC": {
+   "differentiator": "ASC",
+   "family": "TLR",
+   "make": "TNK",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TNK_DDS": {
+   "differentiator": "DDS",
+   "family": "TLR",
+   "make": "TNK",
+   "notes": "DDS Tank Level",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TNK_LCP": {
+   "differentiator": "LCP",
+   "family": "TLR",
+   "make": "TNK",
+   "notes": "LCP Tank Level",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TNK_NASO": {
+   "differentiator": "NASO",
+   "family": "TLR",
+   "make": "TNK",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TNK_PCDA": {
+   "differentiator": "PCDA",
+   "family": "TLR",
+   "make": "TNK",
+   "notes": " Tank Level",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TNK_PCDB": {
+   "differentiator": "PCDB",
+   "family": "TLR",
+   "make": "TNK",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TNK_POLY": {
+   "differentiator": "POLY",
+   "family": "TLR",
+   "make": "TNK",
+   "notes": "",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TOT_ASC": {
+   "differentiator": "ASC",
+   "family": "TLR",
+   "make": "TOT",
+   "notes": "Antiscalant Tote Level",
+   "unit": null,
+   "unit_text": null
+  },
+  "TLR_TOT_BSF": {
+   "differentiator": "BSF",
+   "family": "TLR",
+   "make": "TOT",
+   "notes": "Bisulfate Tote Level",
+   "unit": null,
+   "unit_text": null
+  }
+ },
+ "schema": "project-gauge-ai/catalog/1",
+ "source": "Orbit_AI_Model_Validation.xlsx (CVID key) and reviewed unit hints from the Windows studio"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "from": "0.3.0",
+    "installed": true,
+    "idempotent": true,
+    "config_sdk_spool_preserved": true,
+    "backed_up": true,
+    "scope": "actual supplied source bytes installed in temporary directories; no hardware or systemd deployment"
+  },
+  {
+    "from": "0.3.0 plus model fix 0.3.1",
+    "installed": true,
+    "idempotent": true,
+    "config_sdk_spool_preserved": true,
+    "backed_up": true,
+    "scope": "actual supplied source bytes installed in temporary directories; no hardware or systemd deployment"
+  },
+  {
+    "from": "0.4.0",
+    "installed": true,
+    "idempotent": true,
+    "config_sdk_spool_preserved": true,
+    "backed_up": true,
+    "scope": "actual supplied source bytes installed in temporary directories; no hardware or systemd deployment"
+  }
+]

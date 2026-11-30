@@ -1,0 +1,5 @@
+{
+  "python38_grammar_files": 101,
+  "bash_syntax_files": 41,
+  "scope": "syntax only; not native CPython3.8 or ARM64 execution"
+}

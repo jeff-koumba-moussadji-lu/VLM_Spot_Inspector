@@ -1,0 +1,4 @@
+asset_id_or_action,instrument,count,low,high,unit,quantities,fields,note
+EXAMPLE-PI101-1-00RA,dial,1,0,160,psi,,,EXAMPLE row: one analog gauge 0-160 psi. Replace or delete the EXAMPLE rows.
+EXAMPLE-OCR102-1-00RA,display,,,,,,Dew Point:°C:-110:20 | Pressure:psig:0:250,EXAMPLE row: a display; only the listed values are reported
+EXAMPLE-TI103-*,none,,,,,,,EXAMPLE row: every inspection starting with EXAMPLE-TI103- has no instrument (thermal stop)

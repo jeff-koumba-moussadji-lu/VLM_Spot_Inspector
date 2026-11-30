@@ -1,0 +1,699 @@
+{
+  "schema": "project-gauge-ai/pilot-manifest/1",
+  "version": "1.5.0",
+  "files": {
+    "CHECK.sh": {
+      "before": [
+        "2aeb752212c8338bbcdb06385904e04ddfbff9edf96fbc34fdff96a80dce59b6"
+      ],
+      "after": "2aeb752212c8338bbcdb06385904e04ddfbff9edf96fbc34fdff96a80dce59b6",
+      "mode": 448
+    },
+    "CHECK_ORBIT.sh": {
+      "before": [
+        "d593c00e997ae58523d283d278e0be53313794f30e5464ff289d807f20f62b80"
+      ],
+      "after": "d593c00e997ae58523d283d278e0be53313794f30e5464ff289d807f20f62b80",
+      "mode": 448
+    },
+    "CHECK_PIPELINE.sh": {
+      "before": [
+        "d0b8783852b1045fdddb0c34758c3e76b4442563de986e0a441432b12e105763"
+      ],
+      "after": "d0b8783852b1045fdddb0c34758c3e76b4442563de986e0a441432b12e105763",
+      "mode": 448
+    },
+    "CHECK_SDK.sh": {
+      "before": [
+        "286dbad92b1fcf3a54dfa1d24644ca89789b964e2fd0c40c35da26efef215d08"
+      ],
+      "after": "286dbad92b1fcf3a54dfa1d24644ca89789b964e2fd0c40c35da26efef215d08",
+      "mode": 448
+    },
+    "CLI.sh": {
+      "before": [
+        "dfc36cb2c33753815e2c3678b0f41dfc8ac7907e307aa449026b14119f7ddfb7"
+      ],
+      "after": "dfc36cb2c33753815e2c3678b0f41dfc8ac7907e307aa449026b14119f7ddfb7",
+      "mode": 448
+    },
+    "DASHBOARD.sh": {
+      "before": [
+        "476b44b53db5b39c58981d753a313633bc239c566d878e0b6c756b3a0443e93f"
+      ],
+      "after": "476b44b53db5b39c58981d753a313633bc239c566d878e0b6c756b3a0443e93f",
+      "mode": 448
+    },
+    "DIAGNOSE_MODEL.sh": {
+      "before": [
+        "783ef542c7485940336b39e556bce36135bbb4be40eafcfd16f28b1b83c04f90",
+        null
+      ],
+      "after": "783ef542c7485940336b39e556bce36135bbb4be40eafcfd16f28b1b83c04f90",
+      "mode": 448
+    },
+    "EXPORT_ORBIT_PROOF.sh": {
+      "before": [
+        null,
+        "7852f185e857658312ba468f990c8fa574f2611326805d22c96b557222b18454"
+      ],
+      "after": "7852f185e857658312ba468f990c8fa574f2611326805d22c96b557222b18454",
+      "mode": 448
+    },
+    "EXPORT_RESULTS.sh": {
+      "before": [
+        "07d20018e7bb6e3def997f87c6238aff8ca63e679b7b66c164ee9080c5b4522f"
+      ],
+      "after": "07d20018e7bb6e3def997f87c6238aff8ca63e679b7b66c164ee9080c5b4522f",
+      "mode": 448
+    },
+    "INSTALL_BUNDLED_SDK.py": {
+      "before": [
+        "9d221f3fe6ff6a66f01ac203742deddeae233d022aed2994e25cb99f536c2fed"
+      ],
+      "after": "9d221f3fe6ff6a66f01ac203742deddeae233d022aed2994e25cb99f536c2fed",
+      "mode": 384
+    },
+    "INSTALL_BUNDLED_SDK.sh": {
+      "before": [
+        "c65ffb08a9b46dabff28a99c81eebce8d0006008b2da0be5d07015f20ab52238"
+      ],
+      "after": "c65ffb08a9b46dabff28a99c81eebce8d0006008b2da0be5d07015f20ab52238",
+      "mode": 448
+    },
+    "NOTICE.txt": {
+      "before": [
+        "4131e75d1015c7efa7f4d096d7d9d0ada36a9b20b17623d4e55b8b3f61925c22",
+        "9083fe2ea9c17d8e9fcf4dffcc4789f2bc9a0505c2edd760c68135fd52108140"
+      ],
+      "after": "9083fe2ea9c17d8e9fcf4dffcc4789f2bc9a0505c2edd760c68135fd52108140",
+      "mode": 384
+    },
+    "PILOT_ACCEPTANCE.sh": {
+      "before": [
+        null,
+        "c74b1467aff8907cbb99cf2ac33101a9560b89b2b8d064688b76b790d51e691d"
+      ],
+      "after": "c74b1467aff8907cbb99cf2ac33101a9560b89b2b8d064688b76b790d51e691d",
+      "mode": 448
+    },
+    "PILOT_CONFIGURE.sh": {
+      "before": [
+        null,
+        "dd4bf665c2ca091181ca6d0f0ab562179fb5496ed40f4ec73f17f936e5784204",
+        "599e427f46064b498f7eb6c3ebbe63bfa856fc946022b6fafc2975a1305b9883",
+        "cb668a55c6068ef8df76064cfe905cdd58aa98ceb11728cf893927dc8c6cc0fe",
+        "fc228dcf686603c9d624948863643cc173eb89eab7f722020e9819ada4003754"
+      ],
+      "after": "fc228dcf686603c9d624948863643cc173eb89eab7f722020e9819ada4003754",
+      "mode": 448
+    },
+    "PILOT_RECONCILE.sh": {
+      "before": [
+        null,
+        "88788b44b156ea608f8cd1c66706dd9b95624efd58f75fdcc192ca3e5f20fe98"
+      ],
+      "after": "88788b44b156ea608f8cd1c66706dd9b95624efd58f75fdcc192ca3e5f20fe98",
+      "mode": 448
+    },
+    "PILOT_START.sh": {
+      "before": [
+        null,
+        "7a210cd7dda6cccaf081941d0fd0e2cfd1fe56cab7a9ab82701759710f50d8f8",
+        "bded1de238e53fcbe3d79bc764d161f40cc42e32ea545423c9d5cab2c17a204f",
+        "146545acaebfa23fc7865c9577c2e9c926e21eeec2e93bd0f706e4055dbdba58",
+        "b59098430c7fcd326a1df39a4bf039a5f4ffdd5e29ef59ba748672922ed4037f"
+      ],
+      "after": "b59098430c7fcd326a1df39a4bf039a5f4ffdd5e29ef59ba748672922ed4037f",
+      "mode": 448
+    },
+    "PILOT_STATUS.sh": {
+      "before": [
+        null,
+        "63bb494c666276aa9414578d7465c177c79265c9929d2a60ebda113a5ae2550e",
+        "52a714ed52388af73c2f29cf2b8e0795c8b0edf711f86dbc5392e231b65ca1e1",
+        "da29287c211664f456239105482da5d578a8c4c2bf34f7b4d5bfc1509affe028",
+        "328dfd8a25185f74166665a6e2b1545ddc974103069a8bb32f291bfb49660bdc"
+      ],
+      "after": "328dfd8a25185f74166665a6e2b1545ddc974103069a8bb32f291bfb49660bdc",
+      "mode": 448
+    },
+    "PILOT_STOP.sh": {
+      "before": [
+        null,
+        "578ec0276f543675d2f31b5b8e880c055895b2cd37f9433ae0b0d5179c59a9fc",
+        "7ae0dbc1eb176f7ef3d5d14b4c5d96754d97b8925e8638f4876af33dba9431cc"
+      ],
+      "after": "7ae0dbc1eb176f7ef3d5d14b4c5d96754d97b8925e8638f4876af33dba9431cc",
+      "mode": 448
+    },
+    "PREPARE_PILOT.sh": {
+      "before": [
+        null,
+        "1854d3cac1c99d93a12a3ed9e500587c2a3bcaab2444dc6f379d13595ca14850",
+        "52a5fb52d0f86be687dc3a221f72b5b77f99bf6da7aebde6401989ae7df4e01e",
+        "d12b4c982b3f58c054c21efaa4daa3d329b4e31569c33f03482518d20193f117",
+        "300b6091e8ecb19f3fd3161cab91053fe82714e4555e48ed102af20fcf70820b"
+      ],
+      "after": "300b6091e8ecb19f3fd3161cab91053fe82714e4555e48ed102af20fcf70820b",
+      "mode": 448
+    },
+    "README.md": {
+      "before": [
+        "9e487552a251338b3f5cda3ac98ac02286e383233a31b76b38b2cce5c63a57af",
+        "20519f9dce557276277b922695165625415104535aeb267e6a9347bced574fd8",
+        "66dbc737953fc1eb7fbfac8abd1ffff333060583fa05905c871ace72c0786dec",
+        "52d4dcf904714a754f14b01c5b07017bde393ce59c3e170b522a21ac52ef9495",
+        "7d2926d08e18d04efd6b3c363b2fa1e68fcccfb3815206c65e467f0547985284",
+        "9637c1ceebb1e9ed4972f55023bd60f426ff9b6dabbd2d0816b92327f4c87b7d",
+        "90fc0a08392f8bcf8007bd45165daf230ee1c120e2be8c50589d5e6864d08270",
+        "1cc84dab20ddaff5ace3ee761588737d64817e6fb2bbc80b9deb11493edf9aee"
+      ],
+      "after": "c08aebbb7912b79b3bcc061dd3bd078c6fc8075e04aef6b176315ee6407803ea",
+      "mode": 384
+    },
+    "RECOVER_MISSION.sh": {
+      "before": [
+        "faf316516abb48a05b2babfac6f775a8b31a86de4e30a5afb04e9f04d454b8ce"
+      ],
+      "after": "faf316516abb48a05b2babfac6f775a8b31a86de4e30a5afb04e9f04d454b8ce",
+      "mode": 448
+    },
+    "RESULTS.sh": {
+      "before": [
+        "fea8db4da615bfc5101adcfb2f798c05fadfb678250cf3efdaab7cf37464e9aa"
+      ],
+      "after": "fea8db4da615bfc5101adcfb2f798c05fadfb678250cf3efdaab7cf37464e9aa",
+      "mode": 448
+    },
+    "REVIEW_BINDINGS.sh": {
+      "before": [
+        "519e6a05d564c8b455acf24daef9f5bc33c54ea855341df107e80363bd0469cc"
+      ],
+      "after": "519e6a05d564c8b455acf24daef9f5bc33c54ea855341df107e80363bd0469cc",
+      "mode": 448
+    },
+    "SETUP.sh": {
+      "before": [
+        "6597c056da5d547b3a4f89ac46d848e092bfc59da8862fb5097338c95e05c7e7"
+      ],
+      "after": "6597c056da5d547b3a4f89ac46d848e092bfc59da8862fb5097338c95e05c7e7",
+      "mode": 448
+    },
+    "START.sh": {
+      "before": [
+        "68a1b4a527ac8ed377712a2439a1514115a9b59941282726f776f6d71a157b63"
+      ],
+      "after": "68a1b4a527ac8ed377712a2439a1514115a9b59941282726f776f6d71a157b63",
+      "mode": 448
+    },
+    "START_HERE.md": {
+      "before": [
+        "24769a6a9546bb516c7ce675f2aa1c350a131d36aa45f8cfa1c94f03b74081ee",
+        "ac764be888f75c3b54ce8ae5a1b19e2cd761f03ad953ce44b845003b65f4fc29",
+        "a040027f6cf9f637d00eca532603099693cb420b7f7c3f027355765082eae51c",
+        "efecff4e02738ff4d878468c4d752aa54f80b3a30fec02dc00664295a7bd97de",
+        "869ec34db5acf6699189988c432aa11ad6ff2460965ff3f435109057ee13720d",
+        "1cc84dab20ddaff5ace3ee761588737d64817e6fb2bbc80b9deb11493edf9aee"
+      ],
+      "after": "c08aebbb7912b79b3bcc061dd3bd078c6fc8075e04aef6b176315ee6407803ea",
+      "mode": 384
+    },
+    "START_MODEL.sh": {
+      "before": [
+        "8ce2a53cc0d6132f2426d9c85d35ebbdf4021a84f9644b1d6166afb670ec1dc0"
+      ],
+      "after": "8ce2a53cc0d6132f2426d9c85d35ebbdf4021a84f9644b1d6166afb670ec1dc0",
+      "mode": 448
+    },
+    "START_MODEL_BACKGROUND.sh": {
+      "before": [
+        "444b843a78f38f842091fcd4f15b084f837ecf93d42658a4289094960510b393"
+      ],
+      "after": "444b843a78f38f842091fcd4f15b084f837ecf93d42658a4289094960510b393",
+      "mode": 448
+    },
+    "START_PIPELINE.sh": {
+      "before": [
+        "903bd6f542fb084d8eb9557f186bb947bb3437c00b327419f32be19bab543ff3"
+      ],
+      "after": "903bd6f542fb084d8eb9557f186bb947bb3437c00b327419f32be19bab543ff3",
+      "mode": 448
+    },
+    "STATUS.sh": {
+      "before": [
+        "a614a77bdcac3e1e0233ac709d27dffd0bb35ce6de3028ae41c36f7154c12977"
+      ],
+      "after": "a614a77bdcac3e1e0233ac709d27dffd0bb35ce6de3028ae41c36f7154c12977",
+      "mode": 448
+    },
+    "STOP.sh": {
+      "before": [
+        "fa80a41530254d14b583874d53a439f90c04a9be7d08c66d699456ab837fd989"
+      ],
+      "after": "fa80a41530254d14b583874d53a439f90c04a9be7d08c66d699456ab837fd989",
+      "mode": 448
+    },
+    "STOP_MODEL.sh": {
+      "before": [
+        "82c8979b220206f5981ad5d7bb577d042fcbe2cafe56503caf03f5522e016a67"
+      ],
+      "after": "82c8979b220206f5981ad5d7bb577d042fcbe2cafe56503caf03f5522e016a67",
+      "mode": 448
+    },
+    "TEST.sh": {
+      "before": [
+        "162d9ed45791c0dea4a17b726c993f6af3a5c63d91896ee43128942f44e2cf8c"
+      ],
+      "after": "162d9ed45791c0dea4a17b726c993f6af3a5c63d91896ee43128942f44e2cf8c",
+      "mode": 448
+    },
+    "TRY_ONE_IMAGE.sh": {
+      "before": [
+        "ccc8d106ac16c5413c0b64b1fcfde82006e456a32613c2d7f823416adf0339c3",
+        null
+      ],
+      "after": "ccc8d106ac16c5413c0b64b1fcfde82006e456a32613c2d7f823416adf0339c3",
+      "mode": 448
+    },
+    "VERIFY_ORBIT.sh": {
+      "before": [
+        "72d81e1de815dacc49f4b9402fbac695069c0bfb250236cd663b1760fbc52e28"
+      ],
+      "after": "72d81e1de815dacc49f4b9402fbac695069c0bfb250236cd663b1760fbc52e28",
+      "mode": 448
+    },
+    "VERIFY_ORBIT_PROOF.sh": {
+      "before": [
+        null,
+        "66eae34c8a92a1e722f4f0d8a18e6a764141b56a0f679ce9e34d1a01c1836964"
+      ],
+      "after": "66eae34c8a92a1e722f4f0d8a18e6a764141b56a0f679ce9e34d1a01c1836964",
+      "mode": 448
+    },
+    "_common.sh": {
+      "before": [
+        "7a6347dc154396e1224d04e081302240432bad0fc233d6e3060cd0de54fac3b4"
+      ],
+      "after": "7a6347dc154396e1224d04e081302240432bad0fc233d6e3060cd0de54fac3b4",
+      "mode": 448
+    },
+    "examples/bindings.example.json": {
+      "before": [
+        "08971539e20c589c041aa586401d8a4c10362e498bb1969de84dc22218b767b2"
+      ],
+      "after": "08971539e20c589c041aa586401d8a4c10362e498bb1969de84dc22218b767b2",
+      "mode": 384
+    },
+    "examples/transport_fixture.png": {
+      "before": [
+        "7f74252b6c4105cd80e5892043ffbb3950727f1da7e65d6dc3a7589e7af97888"
+      ],
+      "after": "7f74252b6c4105cd80e5892043ffbb3950727f1da7e65d6dc3a7589e7af97888",
+      "mode": 384
+    },
+    "mission_inspection/__init__.py": {
+      "before": [
+        "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb",
+        "e364931a8afff672985ee99f795e6d8b20ff33c55d71d757ec211ec6689b3c19",
+        "2c12b8ea17aeb6f9f72a6b02aca218bbc4508a46df9e365a8f6c45ad769e0b34",
+        "7080f58cb9c2fef8f8f0680c37a61bd4503726c43de73366087991604f131616",
+        "45a00d19b46ee5efaf7a1c17235f907b68203cf7ecd5341a663d3bd8975b2e4e",
+        "2c6550c83b1689f7400a8eeacedc1bf115961ddb3513bb90f99a83f12023cb0e",
+        "abcff90b47fef261d635bea6330d36ce560f9c419706abce98fdf3d0213064a3",
+        "329013e6180da079d3b46d57443fc657f03b42b1d553abc98c64b0ffca8c180e",
+        "3259b81af99bffac90c7051bbf62ac73e0491572cf83d1f556dda257bc17ac0e",
+        "bae7f854db53340f777cc86802eafd61a7f368a2459dccd8f87d524824ae4554",
+        "0be0ff596ad59010e64260292dc9b4b16361d82808af059f73cfec079bef53e4",
+        "f148686045c7b3539a8bb056fc4c419aec169d123ec8c1bfbb57d0017322cc74",
+        "06a388e72e3aa351b54560bd6c5d433cbf9833af251983e666dd699fa159159b",
+        "aa39e02a68dcc0a9f573f070028b9575a8be4db9ee299a39e846ea45d20bc5a2"
+      ],
+      "after": "5fda537861c8619b433a67dbf699e7d8312a599300c9a3e5a9d170121b2e4af9",
+      "mode": 384
+    },
+    "mission_inspection/__main__.py": {
+      "before": [
+        "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+      ],
+      "after": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "mode": 384
+    },
+    "mission_inspection/binding_review.py": {
+      "before": [
+        "0a9811ead7842cb29d74e97caedc6c49b0844d31f8a593ae96151257501b537c"
+      ],
+      "after": "0a9811ead7842cb29d74e97caedc6c49b0844d31f8a593ae96151257501b537c",
+      "mode": 384
+    },
+    "mission_inspection/cli.py": {
+      "before": [
+        "237a81c3768add339b9145d537dcbdd29d8e8b31d9ab8aafef588c5eb8503c7a",
+        "11f545707916866ad60fbaf985e19fd201eeb46ca7f4e4cced68dfd0d89d43b5",
+        "ee181c8787a33558e87bf3e38b6a46cd6c82926d5751c5d5670ba5ef2270fc55",
+        "1bd7bd19089e1d67c2119a9395fe8fdd72d82307d61cc8d105df0ae7c4e53199",
+        "a8adacd82f6edc5f0eed55ebb60305ba2f42ffda80bb92b7204f9f600dd0a6dc",
+        "334025218cfca6e9d278884cd9984b83bcdce93d0c631117e0746a1be5a735ae"
+      ],
+      "after": "741f38f8e7b6e1d6f6dc6c90f4212d5a66a6a2ca586ba91c775b3dd770ce49b1",
+      "mode": 384
+    },
+    "mission_inspection/collector.py": {
+      "before": [
+        "54a0404cebe733eaa857fc1478b933a36f4ac54ee81b26e9d5cf97fb2e778c16",
+        "ade04323bc5ce570dd30d1debd2fcd51f71b343272ec1d9580c1432989e3a029",
+        "966ac42d417aa8dd99cd20d849c2549ccff0bf923614ab71ce5b9bf609610d9d",
+        "79fc8b5ea5703c71ac36b58ae3edf45f58518c9c84cdfcb36112b1505b1756b1"
+      ],
+      "after": "404381bc958754e7a5ae8cc18235579c24a97c7a43c08745fe262b9cbdc54543",
+      "mode": 384
+    },
+    "mission_inspection/credentials.py": {
+      "before": [
+        null,
+        "07e236326c7544cbf24d2249227239d4ada22cc1a4f5ad089780e14992f66cac"
+      ],
+      "after": "07e236326c7544cbf24d2249227239d4ada22cc1a4f5ad089780e14992f66cac",
+      "mode": 384
+    },
+    "mission_inspection/daq_files.py": {
+      "before": [
+        "7add17daee3a1cf08bc7fc522bb0bd2a7bde062c6d56ad6c519f10b5b6f6f8f2",
+        "0d1cd6ddb4ceab409dcf59557a77acebd087869d45d29cc0614dda858efbd68f"
+      ],
+      "after": "0d1cd6ddb4ceab409dcf59557a77acebd087869d45d29cc0614dda858efbd68f",
+      "mode": 384
+    },
+    "mission_inspection/daq_history.py": {
+      "before": [
+        "780fbedb1030be4fba39ef2d029099db8371be9015dd330b6a491fb93a9591d4"
+      ],
+      "after": "780fbedb1030be4fba39ef2d029099db8371be9015dd330b6a491fb93a9591d4",
+      "mode": 384
+    },
+    "mission_inspection/daq_publish.py": {
+      "before": [
+        "e8aa62f6d24070dcf36a84e7959d9df3594810441d69fccf898a621c9bf3eec4",
+        "1f7253c75fb2351166adff33324303dc924bf52e73c05890d55d0ac9b0730ad3",
+        "41bc31cd8b3d180874c60c7e7ab08a26e7e3d9dcf4176cb41e4cbd786094b372",
+        "f28666a5542509ee2c658a3ebcced49ab8ff232c59fea48578a2dd99fab150eb",
+        "202b6b85fa784b2c5c3810d78d7fb42ae1ec9b5a39ba1576d49259df088cd0ba",
+        "6e26daae4dac01a520060e1f3e2075876855667af59f2846fde0d7ed491fcf6f"
+      ],
+      "after": "468c2a3d9fa5bb803d093116a4f3353f79192be6da717921414eca9199f9098f",
+      "mode": 384
+    },
+    "mission_inspection/daq_readback.py": {
+      "before": [
+        null,
+        "c0ef165d2fa4ee2f7167535841f0198fe9597e19057227f290a1ad550a35d94d"
+      ],
+      "after": "0384b27d98a5706f4562b85c31c714b913758625dd8ad42e4694fbe11a5715b8",
+      "mode": 384
+    },
+    "mission_inspection/dashboard.py": {
+      "before": [
+        "cd8faa0d6b637746552c1f1b4c11f5b8cedce6caf2577d0ac451f2a95e4a5d23"
+      ],
+      "after": "cd8faa0d6b637746552c1f1b4c11f5b8cedce6caf2577d0ac451f2a95e4a5d23",
+      "mode": 384
+    },
+    "mission_inspection/evaluate.py": {
+      "before": [
+        "ea2b92f99f6535b0274ef9865d19a43fc53168f187943128abaf76761176cd09"
+      ],
+      "after": "ea2b92f99f6535b0274ef9865d19a43fc53168f187943128abaf76761176cd09",
+      "mode": 384
+    },
+    "mission_inspection/gauge_adapter.py": {
+      "before": [
+        null,
+        "aedce3e9b2bd7b8d6a5490a64957e35733defc3112ade6fb71e0a17feb12ca2c",
+        "ea4d770a254954085c91b5f54342d3afbdf8bf2fe3824f0afe0019ef0454faa8"
+      ],
+      "after": "ea4d770a254954085c91b5f54342d3afbdf8bf2fe3824f0afe0019ef0454faa8",
+      "mode": 384
+    },
+    "mission_inspection/gauge_registry.py": {
+      "before": [
+        null,
+        "2db5bdfae8d29b4951ef843bbd953da39f96cab62606d0ad7e98c242764a281f",
+        "fad10c9a2748d54b10268e120c8dabde7e47211730fa603864990c47b9396c43"
+      ],
+      "after": "fad10c9a2748d54b10268e120c8dabde7e47211730fa603864990c47b9396c43",
+      "mode": 384
+    },
+    "mission_inspection/gauge_setup.py": {
+      "before": [
+        null,
+        "89a30842c2146ec0fea31ef02b7613c1c5ebdde812d6ea6d6ce2193ad091af0c",
+        "eeb89329e171be3be8ea41a106485624cd8475e412e494b87fec635e9fc9160b"
+      ],
+      "after": "a12e37f9312e446fddc141021284a2a7de8742dfe6ae5c29bd07a6a913a830d5",
+      "mode": 384
+    },
+    "mission_inspection/gauge_trial.py": {
+      "before": [
+        null,
+        "f4cee6c9befd0891453a3508e449a0db50dd5db9ccd83357aa2280bb8320f34b",
+        "5990a8d4a44827f10fdd13727d729ad215dbb86ea8f371a8492edbc06649799c"
+      ],
+      "after": "5990a8d4a44827f10fdd13727d729ad215dbb86ea8f371a8492edbc06649799c",
+      "mode": 384
+    },
+    "mission_inspection/general_reader.py": {
+      "before": [
+        "261ae78e715ec139e82818411f22235cb5b1ecba34a8a4252704e45d368a91dc",
+        "17d25da2c09fba0fd3c1acaab95c3058018a20293bcc11bb243a9d6aed5bcdcb"
+      ],
+      "after": "17d25da2c09fba0fd3c1acaab95c3058018a20293bcc11bb243a9d6aed5bcdcb",
+      "mode": 384
+    },
+    "mission_inspection/key_results.py": {
+      "before": [
+        null,
+        "15ca330ae569ffb2d5d5449d0482455da269b69afa0e8a631bfacef047c642b2"
+      ],
+      "after": "c67fd080a81ffe3a3989a6893e17dae02199910ef5dbf436a78cad3809dde2cd",
+      "mode": 384
+    },
+    "mission_inspection/legacy_bridge.py": {
+      "before": [
+        "85e39dbc0204a1006bd36029db49f1d469b55e21c1a521835bfab7d79887b12d",
+        "c4695211e1d6aeb87008109a0bf0d1b01698311675679160ed208f73cc689974",
+        "56a1f42e086d738d58c504e2ced722476c4975e8e22bda2e18ef822ec251bdd5",
+        "b499b0ad6243ad1fb99858896e54e0fa036bf3b25ed5a8f7c330a3f77e155468",
+        "1ef0952e06a59c6ea79804806c2c6412182e865593bbdfef6413ff374232c9de",
+        "7c60775d957c6c2a5cceb58514e9d531139639dfdfbdfe53398f43f076623729"
+      ],
+      "after": "c44495b74433902541c94ea070016f3f7e7d62f066e2c49b466220ace0284bd1",
+      "mode": 384
+    },
+    "mission_inspection/live_service.py": {
+      "before": [
+        null,
+        "f59fc31c233d713672029bcd92255fbc7eaf34e051ec8b362431162e16faf426"
+      ],
+      "after": "9137fa371632aab0f8cc0ef83855421d535da415e61e620fde6402ffcf40b18e",
+      "mode": 384
+    },
+    "mission_inspection/live_test.py": {
+      "before": [
+        null,
+        "36d459bcd009764a8f89a1ee1a747956ec769afeb25cef9171190076ee55d482"
+      ],
+      "after": "c6c614773e938fbef158faa1f904aa60c8780405fa28a2163d65928e2be51d42",
+      "mode": 384
+    },
+    "mission_inspection/model_background.py": {
+      "before": [
+        "86d6cdb069ad9eaf8b3439e3431b552cd5ee53b679c75e8321190b9e6ffc8cb8"
+      ],
+      "after": "86d6cdb069ad9eaf8b3439e3431b552cd5ee53b679c75e8321190b9e6ffc8cb8",
+      "mode": 384
+    },
+    "mission_inspection/model_diagnostics.py": {
+      "before": [
+        "9bf501c4729297fa69275745c3ba82e749679624f16e7e23f58eb13217ed5d97",
+        "e03cd218a88f93df0afbcb12382916e87806b6aa8240fa4d2c0429698fb065e2",
+        null
+      ],
+      "after": "9bf501c4729297fa69275745c3ba82e749679624f16e7e23f58eb13217ed5d97",
+      "mode": 384
+    },
+    "mission_inspection/model_service.py": {
+      "before": [
+        "4357f3fe34e7a14d428f69fa1920d7839e0f2ce8d5bedd762e96f2e8da1d167e",
+        "987a744a2b2dce5d3e86f6df3083dcadb86e6c3ce97f2f48a6383292ae07a5ad",
+        "9a3f9934db9917bc30ca1dd0efb3538650263ca93ee8e1377158bf44786659e7",
+        "fd5755b0f06642325d5b778f8e6e10fc5213fc1b5a7be28f6bd35d1b095225e4",
+        "fea8438851e1c54c645104a3abd6a87fc66d37a3f1d897e99f0790d01ea272ce",
+        "ea8307cab6a5d6236d90a1c5017939b4a9f368270a79bc7a2786122a7958f77f",
+        "991280d0685ca81ebf4ac0a86d75e4c5972fe7ab3fb3aeab52b1e080a3a82716",
+        "b4bfabfdd86b6f7586bb9cf18ba13b948a7b21fb5dab20e6e0141b4fad1d952f"
+      ],
+      "after": "b4bfabfdd86b6f7586bb9cf18ba13b948a7b21fb5dab20e6e0141b4fad1d952f",
+      "mode": 384
+    },
+    "mission_inspection/operations.py": {
+      "before": [
+        "ba754dd3ac8825b7c92c3635e86b31900731677278c2d3d80a084987a96bada8",
+        "7d59de8916aea22af35354790fa2cfe98ba2d1aaec99ae5de5914c910e32df91",
+        "8f0a9257ee701d9186eb52e21730865bfb134b85635db8d3b1e748ff0753f4e7",
+        "c18eb2b1849c831070187ce7d8f9d6e7aa05b27ce06c7abc1e6f5a3c9e8dd5d0",
+        "fa1f36ae0d98895650d41bd6140d3f45c67a147646a849c87c31fc7b21667d0d",
+        "df1e57d99d2bc8d550a1743e0ae1210d5b4ba41ad5afdf68217fad51994eb465"
+      ],
+      "after": "0d2c0b49fb5a0d6c08aa85c1e82f5747b00d9990f262d739be008c5d5fa180c9",
+      "mode": 384
+    },
+    "mission_inspection/orbit.py": {
+      "before": [
+        "75b2936ae597c4f0598cfee67895bd662d87926375936dd8d69154e0d04c2921"
+      ],
+      "after": "75b2936ae597c4f0598cfee67895bd662d87926375936dd8d69154e0d04c2921",
+      "mode": 384
+    },
+    "mission_inspection/orbit_monitor.py": {
+      "before": [
+        null,
+        "1a76e400f4a5be1cf1e079dde80e717c059961fef3f8b3ee1b98290a3864b4a0"
+      ],
+      "after": "1a76e400f4a5be1cf1e079dde80e717c059961fef3f8b3ee1b98290a3864b4a0",
+      "mode": 384
+    },
+    "mission_inspection/orbit_probe.py": {
+      "before": [
+        "6a5aa2e00be3d00d9a93ac17b7b2fe473e5cfc8286a5af8fd6b6595e59210a44"
+      ],
+      "after": "6a5aa2e00be3d00d9a93ac17b7b2fe473e5cfc8286a5af8fd6b6595e59210a44",
+      "mode": 384
+    },
+    "mission_inspection/orbit_proof.py": {
+      "before": [
+        null,
+        "06f4b078665aeae0549e31ad775d4447b2c3b7a9d9f993a3f2c1853be18ba1f3"
+      ],
+      "after": "06f4b078665aeae0549e31ad775d4447b2c3b7a9d9f993a3f2c1853be18ba1f3",
+      "mode": 384
+    },
+    "mission_inspection/orbit_verify.py": {
+      "before": [
+        "c268f2a804a9a731ec87afc108d0866f7cfe71502fd1e534dcd7d1a684236126",
+        "2b0da0a58db70c7df701ac11714cb6a99d9016b7d02adc0efbae8e5e6adce278"
+      ],
+      "after": "3324f121503f83a64be4e3e8997a76fc55466589c93d68843d5426ba0d3e4309",
+      "mode": 384
+    },
+    "mission_inspection/pilot.py": {
+      "before": [
+        null,
+        "ad1864866aeef7ed1dba618bf69db857b076fe07220bcf9af4d151939be84693",
+        "7b16ac461203947eec80e2162631ccc1e606d5747fe8bd4258135483e888c83d"
+      ],
+      "after": "7b16ac461203947eec80e2162631ccc1e606d5747fe8bd4258135483e888c83d",
+      "mode": 384
+    },
+    "mission_inspection/pilot_acceptance.py": {
+      "before": [
+        null,
+        "20c6d785096f9f71368d37978a19021f495742bfd597da434b394ba4e9f864d0",
+        "780d4cb23f51d3189781de30dbf5af97f9ba2d4df57c353be9131ac9cb6b89c5"
+      ],
+      "after": "780d4cb23f51d3189781de30dbf5af97f9ba2d4df57c353be9131ac9cb6b89c5",
+      "mode": 384
+    },
+    "mission_inspection/pilot_reconcile.py": {
+      "before": [
+        null,
+        "cc05bfb4f3555df3fdf5fdc48cd8dbc30fd23aa18fe66452158b30459fbed549"
+      ],
+      "after": "cc05bfb4f3555df3fdf5fdc48cd8dbc30fd23aa18fe66452158b30459fbed549",
+      "mode": 384
+    },
+    "mission_inspection/reader_v2.py": {
+      "before": [
+        "e4fac78f604eaab65fabdfc5a74357e208a7340c7740b628cb4e0f96083fa2a5"
+      ],
+      "after": "e4fac78f604eaab65fabdfc5a74357e208a7340c7740b628cb4e0f96083fa2a5",
+      "mode": 384
+    },
+    "mission_inspection/replay.py": {
+      "before": [
+        "1c49ef0ed07d4d485d5947a6303d27cce5f43d719ccfb873f35369a3a986aabd"
+      ],
+      "after": "1c49ef0ed07d4d485d5947a6303d27cce5f43d719ccfb873f35369a3a986aabd",
+      "mode": 384
+    },
+    "mission_inspection/result_status.py": {
+      "before": [
+        "4e964d226de1b81b20c97ceeada3dc624b73e1ab45c45e0bf71c92cc0028ac21",
+        "17f86f6c64b27b2b2d93bdbd2e030ba476b28be73f9dafa58c6288a3217e2776"
+      ],
+      "after": "17f86f6c64b27b2b2d93bdbd2e030ba476b28be73f9dafa58c6288a3217e2776",
+      "mode": 384
+    },
+    "mission_inspection/services.py": {
+      "before": [
+        "c36c0c9e18e19592381528e60c61c6ce72d3106e56f8b33b54bd1c3009724b77",
+        "b62181936020d08c3e73b7183b7660518664decb4ceb5a4bd83eb4217c066873",
+        "0fbb6ef0bd80fe0d7c3b7a21dac6a1bf2769a3a3d9c3514b2f9eafc80974c86b"
+      ],
+      "after": "d4846ba619f92313fabeea8b096e94d0975931dc3149b660d6a5346581f8770c",
+      "mode": 384
+    },
+    "mission_inspection/single_image_trial.py": {
+      "before": [
+        "a8946467cd6abb52c668a612cb5dde18fe5e229cc7a0235b0d4a2dd619de583a",
+        null
+      ],
+      "after": "a8946467cd6abb52c668a612cb5dde18fe5e229cc7a0235b0d4a2dd619de583a",
+      "mode": 384
+    },
+    "mission_inspection/storage_health.py": {
+      "before": [
+        null,
+        "1b5451eb60d94e1c584fe3bcbe1ea4a915215c7cd8a77a866bd586bf2645b088"
+      ],
+      "after": "1b5451eb60d94e1c584fe3bcbe1ea4a915215c7cd8a77a866bd586bf2645b088",
+      "mode": 384
+    },
+    "mission_inspection/store.py": {
+      "before": [
+        "95c34a83bbc54016aa41efc6c487301c9d54537a2e91c59593cb2eb254f509e2",
+        "36aacb080220140550392d0831456d6095b69e27920cf5ae5a38c5caf2d0b7d9",
+        "9b5025773cf35a43dfcae4feca9dc73c0c3ac3f06b9051165835610974453c13"
+      ],
+      "after": "16d7ceed85ad60147eac82e7f5b20f7e3f15231efc734a131d961205f4edd45c",
+      "mode": 384
+    },
+    "mission_inspection/unattended.py": {
+      "before": [
+        null,
+        "7b65f35b738fe3155f8207df54d8f8ccc064a2f9159443b29cec64843bbdedab"
+      ],
+      "after": "7b65f35b738fe3155f8207df54d8f8ccc064a2f9159443b29cec64843bbdedab",
+      "mode": 384
+    },
+    "mission_inspection/util.py": {
+      "before": [
+        "b86e066cd5085319cd6e911300b2da79e92f3335b5b8293f2c07e8421298db7c"
+      ],
+      "after": "b86e066cd5085319cd6e911300b2da79e92f3335b5b8293f2c07e8421298db7c",
+      "mode": 384
+    },
+    "mission_inspection/worker.py": {
+      "before": [
+        "95dfb8c32f6b729cfe76556e3b9db2d7b117e807ac904993fe5ada02d7629991",
+        "0d7409411abbdf54360eb74d3cb3760d64c97f7ce923bd5df9e147f759bb3ffa",
+        "aa3eddeb8856817eef5ff3ef99f21e4f269664eaf15d15736f0f380872890105",
+        "bf06766400a70dc847dd484b8f958e6996b73fb966d884ad08ab7f9a5e1603a6",
+        "7acf073ac745478ce34d6e05c930dbaa4a28aaa1beaf66b29c6be1e3f6b95160",
+        "98aec0ec729af879bbfd35748a8106b5dbef052683776060fd1bed1169bfde0e",
+        "758ebcbc1827079f8f54eb1ceedbd081ed80502f78a1b3a25602d7fa7eeb1818"
+      ],
+      "after": "345cfa34588daf924cb4c2f8bf19c765d7680ae9cca2ec59ba4e32c5dab0c58a",
+      "mode": 384
+    }
+  }
+}
