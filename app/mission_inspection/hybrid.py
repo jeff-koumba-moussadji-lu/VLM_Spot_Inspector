@@ -20,7 +20,7 @@ from pathlib import Path
 from .gauge_adapter import MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS, _number, build_row, plain
 from .util import atomic_bytes, atomic_json, clean_error, confined, read_json
 
-VERSION = '1.6.5'
+VERSION = '1.6.6'
 SCHEMA = 'project-gauge-ai/hybrid-reading/1'
 CLASSICAL_BUDGET = 90.0
 MODEL_ONLY = ('level', 'tote', 'rotameter', 'lamp', 'scene')
@@ -629,6 +629,11 @@ class Hybrid(object):
                 hint.update(tags)
             if problems:
                 hint['tag_problems'] = problems
+        companions = [c for c in (context.get('companions') or []) if isinstance(c, str)]
+        if companions and not (tags and tags.get('family')):
+            # a thermal or acoustic inspection: the PTZ photo is its context picture (1.6.6). Only an explicit
+            # Orbit tag (type=...) on the inspection can still ask for a reading.
+            hint = dict(hint, family='none', source='companion', companions=companions[:3])
         if hint.get('unit'):
             hint['unit'] = self._unit(hint['unit'])
         return hint
@@ -1100,8 +1105,15 @@ class Hybrid(object):
                       'reasons': ['Capture is not a decodable image within the size limits'], 'timings': {}}
         elif hint.get('family') == 'none':
             # the asset table says this stop photographs no instrument: nothing is read and the model is not started
-            why = ('asset table' + (': ' + hint['table_note'] if hint.get('table_note') else '')
-                   if hint.get('source') == 'asset_table' else 'the inspection name marks a thermal-camera stop')
+            if hint.get('source') == 'companion':
+                why = 'a %s inspection by another extension at this stop' % (
+                    'thermal' if any('ir' in c.lower() or 'thermal' in c.lower() for c in hint.get('companions') or [])
+                    else 'acoustic')
+            elif hint.get('source') == 'asset_table':
+                why = 'asset table' + (': ' + hint['table_note'] if hint.get('table_note') else '')
+            else:
+                why = ('the inspection name marks an acoustic stop' if self.hints._ISA_AI.search(capture.get('action_name') or '')
+                       else 'the inspection name marks a thermal-camera stop')
             result = {'instrument': 'none', 'status': 'unreadable', 'value': None, 'unit': None, 'readings': [],
                       'confidence': 0.0, 'timings': {}, 'reasons': ['No instrument at this inspection (%s)' % why]}
         else:

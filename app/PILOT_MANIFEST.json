@@ -1,6 +1,6 @@
 {
   "schema": "project-gauge-ai/pilot-manifest/1",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "files": {
     "CHECK.sh": {
       "before": [
@@ -333,9 +333,10 @@
         "501d2bcf44ccb11d1f4ef1307b06894dc417c933504848b6fc9932a26b3f6ecb",
         "89a67b5d9f92755353e1900251824bff96c728fd653983676723de6a96479319",
         "5fe7ab7c3c925c6f1d47fa17f07fcbd92f1ff58fd50e0765b4f6fe8c7dabb8a8",
-        "b44ef67eece63057bd13b264592133662fd0e282f98fe0c5a768e2c649f91197"
+        "b44ef67eece63057bd13b264592133662fd0e282f98fe0c5a768e2c649f91197",
+        "2c4b4748435664bc0a68225ab318ce2104ade58fce6a198a65869c5c29b242d2"
       ],
-      "after": "2c4b4748435664bc0a68225ab318ce2104ade58fce6a198a65869c5c29b242d2",
+      "after": "8d95de7615fc294a53b85a831f67bc9a3829d3aa247b23b821df159c256d1694",
       "mode": 384
     },
     "mission_inspection/__main__.py": {
@@ -386,9 +387,10 @@
     "mission_inspection/daq_files.py": {
       "before": [
         "7add17daee3a1cf08bc7fc522bb0bd2a7bde062c6d56ad6c519f10b5b6f6f8f2",
-        "0d1cd6ddb4ceab409dcf59557a77acebd087869d45d29cc0614dda858efbd68f"
+        "0d1cd6ddb4ceab409dcf59557a77acebd087869d45d29cc0614dda858efbd68f",
+        "34e0c2593a99d8d59122e2aaae1d5eb1beebdd801dbd798f7297d21e66a7200d"
       ],
-      "after": "34e0c2593a99d8d59122e2aaae1d5eb1beebdd801dbd798f7297d21e66a7200d",
+      "after": "a95ca30163b967dde76f598066900926f53a800b0696b63fceb88db1513c6e5e",
       "mode": 384
     },
     "mission_inspection/daq_history.py": {
@@ -549,9 +551,10 @@
         "8f0a9257ee701d9186eb52e21730865bfb134b85635db8d3b1e748ff0753f4e7",
         "c18eb2b1849c831070187ce7d8f9d6e7aa05b27ce06c7abc1e6f5a3c9e8dd5d0",
         "fa1f36ae0d98895650d41bd6140d3f45c67a147646a849c87c31fc7b21667d0d",
-        "df1e57d99d2bc8d550a1743e0ae1210d5b4ba41ad5afdf68217fad51994eb465"
+        "df1e57d99d2bc8d550a1743e0ae1210d5b4ba41ad5afdf68217fad51994eb465",
+        "0d2c0b49fb5a0d6c08aa85c1e82f5747b00d9990f262d739be008c5d5fa180c9"
       ],
-      "after": "0d2c0b49fb5a0d6c08aa85c1e82f5747b00d9990f262d739be008c5d5fa180c9",
+      "after": "a44aa231ad066cb7db40f838f74e807b7b8c6eb20258d80a20041d9d98cf9fec",
       "mode": 384
     },
     "mission_inspection/orbit.py": {
@@ -670,9 +673,10 @@
         "95c34a83bbc54016aa41efc6c487301c9d54537a2e91c59593cb2eb254f509e2",
         "36aacb080220140550392d0831456d6095b69e27920cf5ae5a38c5caf2d0b7d9",
         "9b5025773cf35a43dfcae4feca9dc73c0c3ac3f06b9051165835610974453c13",
-        "16d7ceed85ad60147eac82e7f5b20f7e3f15231efc734a131d961205f4edd45c"
+        "16d7ceed85ad60147eac82e7f5b20f7e3f15231efc734a131d961205f4edd45c",
+        "7fb138612159f08b47a2477eaf309caa41ecf145f6727388a94592190a3fd9d4"
       ],
-      "after": "7fb138612159f08b47a2477eaf309caa41ecf145f6727388a94592190a3fd9d4",
+      "after": "e30cb6edcad62119c10136d6caa46aa2993f46d5a470d87710b7dcedcbd77a2c",
       "mode": 384
     },
     "mission_inspection/unattended.py": {
@@ -699,9 +703,10 @@
         "7acf073ac745478ce34d6e05c930dbaa4a28aaa1beaf66b29c6be1e3f6b95160",
         "98aec0ec729af879bbfd35748a8106b5dbef052683776060fd1bed1169bfde0e",
         "758ebcbc1827079f8f54eb1ceedbd081ed80502f78a1b3a25602d7fa7eeb1818",
-        "345cfa34588daf924cb4c2f8bf19c765d7680ae9cca2ec59ba4e32c5dab0c58a"
+        "345cfa34588daf924cb4c2f8bf19c765d7680ae9cca2ec59ba4e32c5dab0c58a",
+        "00cca666186aa326434e5e13007852a93ef1ebbe9c5959f4678b95319e0babf2"
       ],
-      "after": "00cca666186aa326434e5e13007852a93ef1ebbe9c5959f4678b95319e0babf2",
+      "after": "8f457e4952771f553504e02b5ea257f77c595cdc5fb855d02800a137cae3638e",
       "mode": 384
     }
   }

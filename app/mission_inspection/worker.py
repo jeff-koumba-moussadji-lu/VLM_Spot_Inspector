@@ -200,6 +200,22 @@ def asset_context(store, job, wait=8.0, sleep=time.sleep):
     meta = job['metadata']
     context = {'group_name': meta.get('group_name'), 'channel': meta.get('channel'), 'asset_id': None,
                'custom_metadata': [], 'element_id': None, 'orbit_mission_id': None}
+    found = _asset_context(store, meta, context, wait, sleep)
+    # another extension's capture at the same stop (thermal, acoustic): the PTZ photo is only its context picture
+    channels = store.action_channels(meta.get('group_name'), meta.get('action_name')) \
+        if hasattr(store, 'action_channels') else []
+    found['companions'] = [c for c in channels if COMPANION.search(c)][:8]
+    return found
+
+
+# Channels of other inspection extensions. A stop that stores one of these is a thermal or acoustic inspection: its PTZ
+# photo is the context picture, not an instrument (248 of 248 such stops in 26 missions of 4 robots, 3-5 Dec 2026,
+# including 3 named OCR whose PTZ photo shows a wall, a whole skid or a cut-off drive).
+COMPANION = re.compile(r'^spot-cam-ir|thermal|acoustic|leakq|sorama', re.I)
+COMPANION_SETTLE = 20     # seconds a queued photo waits so the other captures of its stop are known
+
+
+def _asset_context(store, meta, context, wait, sleep):
     deadline = time.monotonic() + max(0.0, wait)
     while True:
         for record in store.action_metadata(meta.get('group_name'), meta.get('action_name')):
@@ -588,7 +604,7 @@ def work(store, args):
                     raise
             paused_for_memory = False
             status('ready', model_required=model_required)
-            job = store.claim(allowed, settle=5 if args.allow_live else 0)
+            job = store.claim(allowed, settle=COMPANION_SETTLE if args.allow_live else 0)
             if job is None:
                 if args.watch:
                     status('idle', returned_this_session=completed, attempted_this_session=attempted)

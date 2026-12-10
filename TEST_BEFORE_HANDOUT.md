@@ -1,4 +1,4 @@
-# Test before handing the package out (VLM_Spot_Inspector 1.6.5)
+# Test before handing the package out (VLM_Spot_Inspector 1.6.6)
 
 For the person preparing the rollout. About one working day with the test robots OC-RBT671-02-00, -07-00, -13-00
 and -16-00. Do the parts in order; each step says what you should see. If a step does not show it, stop there, run
@@ -6,7 +6,7 @@ and -16-00. Do the parts in order; each step says what you should see. If a step
 
 ## A. Make the package (NUC, about 30 minutes)
 
-1. Unzip `VLM_Spot_Inspector_1.6.5_TECHNICIAN.zip` on the NUC, for example into `~/rollout/`
+1. Unzip `VLM_Spot_Inspector_1.6.6_TECHNICIAN.zip` on the NUC, for example into `~/rollout/`
    (gives `~/rollout/VLM_Spot_Inspector`).
 2. ```
    cd ~/rollout/VLM_Spot_Inspector
@@ -19,7 +19,7 @@ and -16-00. Do the parts in order; each step says what you should see. If a step
      `OK  ... image id sha256:... is the one the pilot robot had (BASE_INFO.txt)` and
      `OK  ... all N layers complete, each with the checksum the image lists`;
    * `OK  the base is exactly the one exported from the OC19 pilot robot on 2 Dec (5 files)`;
-   * `PACKAGE OK`, then `PACKAGE READY: ~/rollout/VLM_Spot_Inspector_1.6.5_FULL.zip` (about 10.2 GB).
+   * `PACKAGE OK`, then `PACKAGE READY: ~/rollout/VLM_Spot_Inspector_1.6.6_FULL.zip` (about 10.2 GB).
 
    If it says `0 of the 5 files are the ones exported from the OC19 pilot`: that NUC folder is not the 2 Dec export.
    If it says `PROBLEM ... cut or damaged`: that file on the NUC is incomplete. Stop in both cases and tell me.
@@ -28,7 +28,7 @@ and -16-00. Do the parts in order; each step says what you should see. If a step
 ## B. The zip on a technician's Windows laptop (about 45 minutes)
 
 3. Get the FULL zip (10.2 GB) to a Windows laptop: OneDrive; or over the network, from PowerShell on the laptop:
-   `scp <nuc user>@<nuc address>:rollout/VLM_Spot_Inspector_1.6.5_FULL.zip C:\Spot\`; or a USB drive formatted
+   `scp <nuc user>@<nuc address>:rollout/VLM_Spot_Inspector_1.6.6_FULL.zip C:\Spot\`; or a USB drive formatted
    exFAT or NTFS (a FAT32 drive cannot hold it). Then right-click > **Extract All** to a normal folder such as
    `C:\Spot\` (not inside OneDrive).
    If Extract All refuses the zip, try 7-Zip and tell me which worked.

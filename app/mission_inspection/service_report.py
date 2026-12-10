@@ -163,6 +163,10 @@ def result_lines(store, limit):
         if job['state'] == 'done' and job.get('result'):
             row = job['result'].get('result') or {}
             seconds = (row.get('timings') or {}).get('total_seconds')
+            if row.get('instrument') == 'none':
+                lines.append('  %s  %-26s %-10s %s' % (when, name, 'SKIPPED', ('; '.join(row.get('reasons') or [])
+                                                                             or 'No instrument at this inspection')[:70]))
+                continue
             lines.append('  %s  %-26s %-10s %s%s' % (when, name, WORDS.get(row.get('status'), '?'), _fields(row),
                                                     '   (%.0f s)' % seconds if isinstance(seconds, (int, float)) else ''))
         else:

@@ -38,6 +38,7 @@ _ISA_TAGS = [(r'(?:^|-)PI(?!VFN)(?=\d|[A-Z0-9%]*-CDM)', 'dial'), (r'(?:^|-)TI(?=
              (r'(?:^|-)AI(?=\d)', 'none'),   # acoustic-imager stop (OC19-2 OFA, 2026-12-10)
              (r'(?:^|-)OCR(?=\d)', 'display'), (r'(?:^|-)FI(?=\d)', 'rotameter'), (r'(?:^|-)LI(?=\d)', 'level'),
              (r'(?:^|-)CG[ALF](?=\d)', 'display'), (r'\bLIGHTS? STATUS\b', 'lamp')]
+_ISA_AI = re.compile(r'(?:^|-)AI(?=\d)')
 NOT_INSPECTIONS = re.compile(r'^(interrupt mission|resume mission|waiting-for-entities|mission (start|end|paused))', re.I)
 BODY_CAMERAS = ('frontleft_fisheye_image', 'frontright_fisheye_image', 'left_fisheye_image', 'right_fisheye_image',
                 'back_fisheye_image', 'hand_color_image')

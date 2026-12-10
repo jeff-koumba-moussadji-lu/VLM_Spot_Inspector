@@ -1,3 +1,27 @@
+# VLM_Spot_Inspector 1.6.6 — release notes (2026-12-10)
+
+Checked on 26 missions of 4 robots (OC-RBT671-02-00 OC20-2 BCP, 07-00 OC19-2 OFA, 13-00 OC23 F42 PSSS UPW, OC19-1
+IWS/UPW; 3-5 Dec): 618 inspections, 465 with a PTZ photo.
+* **Thermal and acoustic stops are skipped everywhere, not only where the table says so.** A stop at which another
+  extension stores a thermal (`spot-cam-ir-raw`, `thermal-inspection_...`) or acoustic (`Acoustic...`, LeakQ,
+  Sorama) capture is that extension's inspection: its PTZ photo is the context picture. That held for all 248 such
+  stops, including 3 named `OCR` (OCPB1A-OCR266-2-79RA, OCR420-1/2-70RA) whose PTZ photo shows a wall, a whole skid
+  or a cut-off drive. The worker looks for the other captures of the same action (`Store.action_channels`); a queued
+  photo waits 20 s so they are known. Only an explicit Orbit tag (`type=...`) on the inspection still asks for a
+  reading.
+* **Nothing is written to Orbit for a stop without an instrument** (asset table `none`, `TI`/`AI` names, thermal or
+  acoustic stops): no card, no result file (before, a "No instrument" result was stored on the robot). RESULTS and
+  STATUS list them as `SKIPPED` with the reason.
+* Result offline (1.6.6, no model, as on a shared Core I/O): 152 acoustic stops have no PTZ photo and are not
+  downloaded; 254 PTZ photos skipped (248 thermal/acoustic, 6 by the table) in 0.1 s each; 211 instruments read:
+  89 READ, 46 REVIEW, 76 NO READING. The NO READINGs: 36 drive keypads photographed too far, blurred or behind
+  glare (re-record closer), 16 rotameters and 9 level gauges (need the model, which a shared Core I/O cannot load),
+  15 dials (scale or pointer not found).
+* Includes 1.6.5. Tests: `tests/test_v166.py` (6); version test updated. Suite: 664 passed, the same 5 baseline
+  failures.
+
+---
+
 # VLM_Spot_Inspector 1.6.5 — release notes (2026-12-10)
 
 From OC-RBT671-07-00 on 1.6.4: `Mission_inspection_each` (9 Dec 22:29 UTC), the four OC19-2 OFA missions of 10 Dec

@@ -1,4 +1,4 @@
-# VLM_Spot_Inspector V1 (build 1.6.5)
+# VLM_Spot_Inspector V1 (build 1.6.6)
 
 Reads gauges, displays and other instruments in Spot Autowalk inspection photos **on the robot's Core I/O**
 (classical computer vision + a local Qwen3-VL model) and stores every value on the same inspection in Orbit:
@@ -7,7 +7,7 @@ background and the results reach Orbit a few minutes later.
 
 ## One package: everything is inside
 
-Technicians get **one zip**, `VLM_Spot_Inspector_1.6.5_FULL.zip` (about 10.2 GB). Unzipped, it is one folder,
+Technicians get **one zip**, `VLM_Spot_Inspector_1.6.6_FULL.zip` (about 10.2 GB). Unzipped, it is one folder,
 `VLM_Spot_Inspector`, and nothing else is needed:
 
 | Inside `VLM_Spot_Inspector` | |

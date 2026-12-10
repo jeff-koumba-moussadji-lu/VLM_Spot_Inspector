@@ -300,6 +300,11 @@ def publish_watch(store, args):
                     if job['mode'] != 'live' or job['metadata'].get('provenance') != 'live_daq_store':
                         store.publication_disposition(ident, 'ineligible', 'Original live DAQ provenance is required')
                         continue
+                    row = (job.get('result') or {}).get('result') or {}
+                    if row.get('instrument') == 'none':
+                        # no instrument at this stop (asset table, name, thermal/acoustic stop): nothing goes to Orbit
+                        store.publication_disposition(ident, 'ineligible', 'No instrument at this inspection')
+                        continue
                     prior = receipts(store, ident)
                     if prior.get('state') == 'stored_on_robot':
                         store.publication_disposition(ident, 'stored_on_robot')

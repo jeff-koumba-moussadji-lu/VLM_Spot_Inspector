@@ -108,8 +108,9 @@ class FilePoller:
                 'data_id': MessageToDict(ident, preserving_proto_field_name=True), 'reason': meta})
             new = False
         elif not _instrument(ident):
-            native.store.record(source_key, 'skipped_not_instrument_camera', {'channel': ident.channel,
-                                                                              'action_name': ident.action_id.action_name})
+            native.store.record(source_key, 'skipped_not_instrument_camera', {
+                'channel': ident.channel, 'action_name': ident.action_id.action_name,
+                'group_name': ident.action_id.group_name})
             new = False
         else:
             _, new = native.store.enqueue(source_key, data, meta, mode='live')

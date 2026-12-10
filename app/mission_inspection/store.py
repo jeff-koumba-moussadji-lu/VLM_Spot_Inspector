@@ -126,6 +126,30 @@ class Store:
             db.execute('INSERT OR IGNORE INTO records VALUES (?,?,?,?)',
                        (key, kind, encode(metadata), time.time()))
 
+    def action_channels(self, group_name, action_name, scan=4000):
+        """Channels of every other capture the robot stored for one action (any record kind: metadata, skipped
+        images of other cameras, non-image files), e.g. a thermal or acoustic capture beside the PTZ photo."""
+        if not group_name or not action_name:
+            return []
+        with self.connection() as db:
+            rows = db.execute('SELECT metadata FROM records ORDER BY created DESC LIMIT ?', (int(scan),)).fetchall()
+        found = []
+        for (text,) in rows:
+            try:
+                meta = json.loads(text)
+            except ValueError:
+                continue
+            if not isinstance(meta, dict):
+                continue
+            ident = meta.get('data_id') if isinstance(meta.get('data_id'), dict) else {}
+            action = ident.get('action_id') if isinstance(ident.get('action_id'), dict) else {}
+            group = meta.get('group_name') or action.get('group_name')
+            name = meta.get('action_name') or action.get('action_name')
+            channel = meta.get('channel') or ident.get('channel')
+            if group == group_name and name == action_name and isinstance(channel, str) and channel not in found:
+                found.append(channel)
+        return found
+
     def action_metadata(self, group_name, action_name, limit=50, scan=4000):
         """Metadata records the mission stored for one action (newest first), as dictionaries."""
         if not group_name or not action_name:
