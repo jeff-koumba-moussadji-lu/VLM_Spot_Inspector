@@ -28,7 +28,30 @@ git checkout dev
 | `windows/` | `*.cmd` (double-click) → `ps/*.ps1` (PowerShell 5.1+; built-in `ssh`, `scp`, `tar`). `ps/_robot.ps1` is shared. |
 | `linux/` | `*.sh`; `_robot.sh` is shared. Same commands as Windows. |
 | `sites/` | Asset-table template, OC19 example, `TAGS.md` (Orbit metadata tags). |
-| `developer/` | This guide, release notes, `refresh_checksums.py`, the offline bench, older reference docs. |
+| `developer/` | This guide, release notes, `refresh_checksums.py`, `make_release.sh`, install tests, the offline bench, older reference docs. |
+| `app/gauge_reader/keypad.py` | Drive keypad screens (1.6.2): rows read one by one, speed and frequency checked against motor physics. |
+| `tools/base_expected.sha256` | Checksums of the base exported from the OC19 pilot robot on 2 Dec 2026 (pinned). |
+| `tools/check_base_files.py` | Opens the base files: Docker image layer by layer (as `docker load`), GGUF headers and lengths. |
+| `PACKAGE_FILES.sha256` | Written by `developer/make_release.sh`: every file of the package with its checksum (not in git). |
+
+`INSTALL_ALL` (Windows/Linux) chains CONFIGURE → login key → CHECK → INSTALL_BASE → INSTALL → ASSET_TABLE → STATUS
+with the Core I/O password typed once. The password goes to the Core I/O on the SSH input only, never on a
+command line; `tools/with_password.sh` makes every `sudo` of that one run answer from it, and no file holds it.
+The base copy (`send_base` in `linux/_robot.sh`, `Send-Base` in `windows/ps/_robot.ps1`) uploads `SHA256SUMS` to
+`gauge-ai/base_upload`, asks `coreio_tools.sh base-needs` which files the robot still lacks (models by checksum, the
+image from the state `verify-base` wrote to `gauge-ai/base_status.txt`), checks each needed file on the computer, and
+sends it with `sftp put`, or `reput` when a shorter copy is already there, so a dropped link resumes. A file split as
+`<file>.part00, .part01 ...` is sent in parts and joined by `install-base`. `install-base` checks every uploaded file,
+deletes a damaged one (the next run copies it again), accepts files the robot already has, loads the image, places the
+models. Without sftp on the Core I/O the copy falls back to scp (no resume).
+`coreio_tools.sh check-extension` (and `unpack-kit`) refuses a robot where the web-portal Spot Extension of this
+reader is installed, since both would run a container named `spot-gauge-ai`.
+
+**Packages.** `bash developer/make_release.sh <out>` builds `VLM_Spot_Inspector_<version>_TECHNICIAN.zip` from the
+files in git and writes `PACKAGE_FILES.sha256` into it (Windows has no Python, so CHECK_PACKAGE compares
+checksums from that list). On the NUC, `linux/MAKE_PACKAGE.sh <base> --zip` puts the base inside, opens it
+(`tools/check_base_files.py`), writes `BASE_CHECKED.txt`, runs CHECK_PACKAGE and writes the FULL zip (stored, image in
+parts under 4 GB). Package tests: `developer/install_tests/` (test H: base inside the package).
 
 The scripts in `windows/` and `linux/` run on the technician's computer. They never run the reader. They
 reach the Core I/O over SSH (port 22 on the payload network, 20022 through the robot), upload

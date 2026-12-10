@@ -135,7 +135,8 @@ class Poller:
                 # already read by the live service; the step's plain PTZ photo carries the card
                 self.store.record(key, 'live_service_output_ignored', meta)
             elif kind == 'image' and self.skip_snapshots and not is_inspection(meta.get('action_name'), meta.get('channel')):
-                # body-camera snapshots stored when a mission pauses, resumes or waits are not inspections
+                # body-camera snapshots stored when a mission pauses, resumes or waits are not inspections, and
+                # images from other cameras/extensions (acoustic, thermal) are not instruments
                 self.store.record(key, 'skipped_not_inspection', meta)
             elif kind == 'image':
                 _, new = self.store.enqueue(key, data, meta, mode='live')

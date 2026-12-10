@@ -39,6 +39,7 @@ MARGIN = 0.3 * GIB
 HEARTBEAT = 20              # a request older than this many seconds is no longer a request
 IDLE_STOP = 45              # seconds the model stays loaded after the last request
 MEMORY_WAIT = 45            # seconds a photo waits for free memory before it goes on without the model
+NO_ROOM_RECHECK = 1800      # after two photos in a row gave up waiting, later ones skip the wait this long, unless memory is free
 MAX_TOKENS = 512
 LARGE_EXTRA = 2.0 * GIB    # 4B only with this much more headroom: Spot's own feature service grows during missions
 LOG_DIR_NAME = 'model-logs'
@@ -308,6 +309,14 @@ class Client(object):
         models = installed(self.model_root)
         if not models:
             raise Unavailable('No model files are installed under %s' % self.model_root)
+        no_room = _read(self.dir / 'no_room.json') or {}
+        if (isinstance(no_room.get('at'), (int, float)) and self.clock() - no_room['at'] < NO_ROOM_RECHECK
+                and int(no_room.get('count') or 0) >= 2):
+            free = self.memory()
+            if not choose(free, models):
+                # On a Core I/O shared with other extensions the model often never fits: read without it at once
+                raise Unavailable('Not enough free memory for the model on this Core I/O (%.1f GiB free); '
+                                  'checked again within %d min' % (free / float(GIB), NO_ROOM_RECHECK // 60))
         state = _read(self.dir / 'state.json') or {}
         if state.get('state') in ('ready', 'starting') and state.get('model') in models:
             self.model = state['model']             # reuse the model that is already loaded
@@ -320,6 +329,10 @@ class Client(object):
             state = _read(self.dir / 'state.json') or {}
             fresh = self.clock() - state.get('at', 0) < 5 and state.get('model') in (None, self.model)
             if state.get('state') == 'ready' and state.get('model') == self.model:
+                try:
+                    (self.dir / 'no_room.json').unlink()
+                except OSError:
+                    pass
                 return self.model
             if state.get('state') == 'failed' and fresh and state.get('detail'):
                 self.release()
@@ -332,6 +345,13 @@ class Client(object):
                     blocked_since = self.clock() if blocked_since is None else blocked_since
                     if self.clock() - blocked_since >= MEMORY_WAIT:
                         self.release()
+                        try:
+                            old = _read(self.dir / 'no_room.json') or {}
+                            recent = isinstance(old.get('at'), (int, float)) and self.clock() - old['at'] < NO_ROOM_RECHECK
+                            count = (int(old.get('count') or 0) if recent else 0) + 1
+                            _write(self.dir / 'no_room.json', {'at': self.clock(), 'free': self.memory(), 'count': count})
+                        except OSError:
+                            pass
                         raise Unavailable(str(state.get('detail') or 'Not enough free memory for the model')[:160])
             else:
                 blocked_since = None

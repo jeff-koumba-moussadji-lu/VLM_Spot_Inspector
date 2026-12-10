@@ -4,6 +4,15 @@ import json
 from .util import encode, sha
 
 
+def _instrument(ident):
+    """Only instrument-camera images are queued (gauge_reader.hints.INSTRUMENT_CHANNELS)."""
+    try:
+        from gauge_reader.hints import is_inspection
+    except ImportError:
+        return True
+    return is_inspection(ident.action_id.action_name, ident.channel)
+
+
 def _prefix(serial, epoch):
     return 'daq_file_channel:' + sha(encode([serial, epoch]).encode()) + ':'
 
@@ -98,6 +107,10 @@ class FilePoller:
             native.store.record(source_key, 'non_image_daq_file', {
                 'data_id': MessageToDict(ident, preserving_proto_field_name=True), 'reason': meta})
             new = False
+        elif not _instrument(ident):
+            native.store.record(source_key, 'skipped_not_instrument_camera', {'channel': ident.channel,
+                                                                              'action_name': ident.action_id.action_name})
+            new = False
         else:
             _, new = native.store.enqueue(source_key, data, meta, mode='live')
         # Either a durable image or an explicit non-image disposition exists before checkpointing.
@@ -161,6 +174,9 @@ class FileDiscoveryPoller:
             full_id = MessageToDict(ident, preserving_proto_field_name=True)
             if ident.channel.startswith('project-gauge-ai/'):
                 self.store.record(source_key, 'derived_output_ignored', {'data_id': full_id})
+            elif not _instrument(ident):
+                # acoustic, thermal and other extensions' files: not downloaded, never read
+                self.store.record(source_key, 'skipped_not_instrument_camera', {'data_id': full_id})
             else:
                 target = native.factory(captures_from_id=capture_id if inclusive else capture_id - 1,
                                         include_data=True, include_large=True, order_descending=False)

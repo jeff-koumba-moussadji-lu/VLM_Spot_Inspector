@@ -250,9 +250,9 @@ class Version(unittest.TestCase):
     def test_version_is_1_4_0(self):
         import mission_inspection
         from mission_inspection import hybrid
-        self.assertEqual(hybrid.VERSION, '1.5.0')
-        self.assertEqual(mission_inspection.__version__, '1.5.0')
-        self.assertEqual((ROOT / 'VERSION').read_text().strip(), '1.5.0')
+        self.assertEqual(hybrid.VERSION, '1.6.4')
+        self.assertEqual(mission_inspection.__version__, '1.6.4')
+        self.assertEqual((ROOT / 'VERSION').read_text().strip(), '1.6.4')
 
 
 if __name__ == '__main__':

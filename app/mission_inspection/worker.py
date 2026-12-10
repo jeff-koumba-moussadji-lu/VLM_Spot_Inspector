@@ -88,6 +88,11 @@ def resolve_element(job, mapping):
 
 READERS = ('legacy', 'general', 'auto', 'gauge')
 SOFT_FAILURE_LIMIT = 3
+# The worker starts a photo only with this much memory free: the 1.5 GiB guard + the reader's own peak (0.37-0.41 GiB
+# measured on 2026-12-09 photos) + a margin. On a Core I/O shared with other extensions free memory drops to 0.9-1.1
+# GiB while the robot walks and is 2.2-2.5 GiB at rest (OC-RBT671-07-00, 2026-12-09/10), so photos wait during the
+# walk and are read when the robot is at rest instead of being stopped by the guard half-way.
+START_HEADROOM_GIB = 2.1
 
 
 def gauge_entry(job, registry):
@@ -520,6 +525,7 @@ def work(store, args):
     generation_pinned = (not gauge) and (getattr(args, 'model_state_root', None) is not None or
                                          getattr(args, 'expected_model_run', None) is not None)
     completed, attempted, soft_failures = 0, 0, 0
+    paused_for_memory = False
     inference_lock = source / 'state/inference.lock'
     if gauge and not (source / 'state').is_dir():
         inference_lock = store.root / 'gauge-inference.lock'
@@ -553,9 +559,12 @@ def work(store, args):
                     continue
                 return
             # A disabled/pressured model never prevents the separate collector from queuing data.
-            if memory().get('MemAvailable', 0) < 2 * GIB:
-                status('paused', reason='Less than 2 GiB start headroom')
-                print('Worker paused: less than 2 GiB available before starting an image.', flush=True)
+            if memory().get('MemAvailable', 0) < START_HEADROOM_GIB * GIB:
+                status('paused', reason='Waiting for %.1f GiB free (other extensions busy)' % START_HEADROOM_GIB)
+                if not paused_for_memory:
+                    print('Worker waiting: less than %.1f GiB available before starting an image.'
+                          % START_HEADROOM_GIB, flush=True)
+                paused_for_memory = True
                 if args.watch:
                     time.sleep(5)
                     continue
@@ -577,6 +586,7 @@ def work(store, args):
                         time.sleep(5)
                         continue
                     raise
+            paused_for_memory = False
             status('ready', model_required=model_required)
             job = store.claim(allowed, settle=5 if args.allow_live else 0)
             if job is None:
@@ -701,9 +711,9 @@ def work(store, args):
                 soft_failures = 0
                 print_result(job, answer)
                 if memory().get('MemAvailable', 0) < int(1.5 * GIB):
-                    store.set('worker_halt', {'reason': 'Post-result RAM guard; returned result preserved'})
-                    status('halted', reason='Post-result RAM guard; returned result preserved')
-                    return
+                    # other extensions are using the memory: the result is kept, the next photo waits for room
+                    store.event('post_result_memory_low', {'job': job['id']})
+                    status('paused', reason='Post-result RAM guard; returned result preserved')
             except BaseException as error:
                 # A request could already be at the model. Never automatically resubmit it.
                 detail = clean_error(error)
@@ -721,7 +731,17 @@ def work(store, args):
                     except (ValueError, TypeError):
                         answer = None
                     store.finish(job['id'], 'blocked', answer, detail)
-                soft_failures += 1
+                guard_stop = 'ram guard' in detail.lower()
+                if not guard_stop:
+                    # a memory-guard stop is the Core I/O being busy, not a reader fault: it never halts the worker
+                    soft_failures += 1
+                if guard_stop and gauge:
+                    store.event('gauge_reader_interrupted', {'job': job['id'], 'error': detail,
+                                                             'consecutive_failures': soft_failures,
+                                                             'image_retried': 'when memory allows'})
+                    status('paused', reason=detail, job=job['id'])
+                    time.sleep(30 if args.watch else 0)
+                    continue
                 if (gauge and isinstance(error, (RuntimeError, TimeoutError, OSError, ValueError))
                         and soft_failures < SOFT_FAILURE_LIMIT):
                     # Deadline or memory guard during a CPU-only read: the image stays blocked and is

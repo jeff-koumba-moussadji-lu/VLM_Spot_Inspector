@@ -1,3 +1,166 @@
+# VLM_Spot_Inspector 1.6.5 — release notes (2026-12-10)
+
+From OC-RBT671-07-00 on 1.6.4: `Mission_inspection_each` (9 Dec 22:29 UTC), the four OC19-2 OFA missions of 10 Dec
+(Dryer 1, Compressor 2 and 3, HX 4), the overnight memory log and the queue (`support_..._20261210_064129.txt`).
+* **Photos stopped by the memory guard are really read again.** 1.6.4 never retried them: the failed attempt's
+  diagnostic was stored as the job's result, and only jobs without a result were retried (the late-retry fix of
+  1.6.4 could therefore never run; its tests used a job without a result). The queue held 187 such photos after one
+  attempt. Now a guard stop is retried, with no attempt limit, whenever 2.1 GiB are free, for 48 h after the photo was
+  taken; at the first start of 1.6.5 the guard-stopped photos of the last 48 h are queued again. Deadline stops and
+  interrupted reads keep their limits (2 at once, 6 in all). The retry scans every blocked photo, not only the
+  newest 500 jobs (`Store.jobs_in_state`).
+* **A guard stop is not a reader fault.** It no longer counts towards the 3 failures that stop the worker (the
+  session restarted after 3 guard stops in a row), and low memory after a result no longer halts the worker.
+* **The worker starts a photo only with 2.1 GiB free** (was 2.0): the 1.5 GiB guard (unchanged) + the reader's own
+  peak (0.37-0.42 GiB, measured on these photos) + a margin. Memory log of 07-00: 0.9-1.1 GiB at the lowest while
+  the robot walks, 2.2-2.5 GiB at rest. Photos wait during the walk and are read at rest; results reach the same run
+  in Orbit later (late records are fetched, proven 23 Nov).
+* **Only Spot CAM PTZ photos are read** (`gauge_reader.hints.INSTRUMENT_CHANNELS`). Acoustic stops store two images on
+  other channels (`Acoustic-streaming-service_Soundsurface`, `Acoustic_measurements`) and 1.6.4 read both as displays
+  ("42004 Hz", "dBZ SPL"; 102 images in the four OFA missions, 50-140 s each), which also used the Core I/O's quiet
+  time; thermal images (`spot-cam-ir-raw`, `thermal-inspection_...`) were queued as unsupported files. Other channels
+  are recorded as `skipped_not_instrument_camera` and never downloaded or read. `AI<n>` stops (acoustic) are `none`
+  by name too.
+* **SUPPORT never asks for the Core I/O password.** On 10 Dec a sudo prompt inside the captured output put typed text
+  into the support file. SUPPORT (Linux, Windows) no longer opens a terminal and passes `NO_PROMPT=1`; `coreio.sh
+  logs` uses `sudo -n`; Docker checks that need sudo are skipped with a note.
+* Offline on the dryer mission's 6 dials the robot never reached: 4 read, 2 unreadable (the RB captures).
+* Tests: `tests/test_v165.py` (11); two older tests changed to the new rules (`test_v1_hybrid` guard retry,
+  `test_worker` post-result memory). Suite: 658 passed, the same 5 baseline failures.
+
+---
+
+# VLM_Spot_Inspector 1.6.4 — release notes (2026-12-09)
+
+From the first install of 1.6.3 on OC-RBT671-07-00 (9 Dec, Windows, rear port) and its two missions
+`Mission_inspection_each` 18:42 and 19:41 UTC (22 PTZ inspections each):
+* **Late retries now run on a Core I/O shared with other extensions.** The robot posted results for only 7 and 6 of the
+  22 inspections; the others were stopped while the Core I/O was busy and waited for a late retry that needed 3.0 GiB
+  free, which this Core I/O never has (2.5 GiB at idle: hazard_detection 1.8 GiB, the Core I/O web server 0.75 GiB).
+  `LATE_RETRY_MEMORY` = 2.0 GiB, the worker's own start headroom; the 1.5 GiB memory guard during a reading is
+  unchanged. Photos already set aside on a robot are read again (up to 6 attempts in all) once it is quiet.
+* **Keypad reader for rows that only list quantities.** `VFD*` and `HVAC*` list `speed;frequency;current` without
+  fields, so 1.6.3 never used the keypad reader on 07-00's drives. Such rows now get the usual drive fields
+  (Speed rpm 0-3600, Frequency Hz 0-60 one decimal, Current A 0-400 one decimal) (`hybrid.keypad_specs`).
+* No more `tar: ... time stamp ... in the future` lines during the install (`tar -m`).
+* Offline, the 44 photos of those two missions with 1.6.4: every inspection gets a reading (READ or REVIEW, NO READING
+  for the rotameters, the lamps of the transfer switch and some dials); where the robot did post a result, 1.6.4 gives
+  the same. Known wrong READ, not fixed: press_200_01 (19:41 mission) 7.13 psi, the gauge cut off at the bottom of
+  the photo and its inner bar scale taken as psi (about 104 psi in the other mission).
+* Tests: `tests/test_v162.py` class V164.
+
+---
+
+# VLM_Spot_Inspector 1.6.3 — release notes (2026-12-09)
+
+* **No table question for technicians.** `sites/DEFAULT` names the package's asset table; INSTALL_ALL (Linux and
+  Windows) puts it on every robot without asking and prints `Asset table: sites/<name>/assets.csv (the package's
+  table)`. Without `sites/DEFAULT` the old choice is asked. CHECK_PACKAGE checks that `sites/DEFAULT` names a real
+  table. Install test I.
+* **One table for every site: `sites/ALL_SITES/assets.csv`** (was `sites/OC_TEST_ROBOTS_2026-12-05`, same 787 rows):
+  OCPB1A, OCBC1, OC33, FB1A, SS6, F28, D1X3A, the keypad fields of 86 drive screens and 24 patterns. It contains every
+  row of assets_3 (OC19, now `developer/tables/assets_3_OC19_2026-12-04.csv`) and of the 22 Nov table unchanged. The
+  re-record list and the Orbit tags list moved with it. `sites/EXAMPLE_OC19` removed (subset).
+* **`developer/merge_tables.py`**: merges other tables into ALL_SITES; stops and lists every asset listed differently
+  in two tables (conflict), fills values missing in one table, warns when a pattern covers an exact row of another
+  type; writes only with `--write`, keeping `<file>.before_merge`.
+* Reader identical to 1.6.2 (only the version string).
+
+---
+
+# VLM_Spot_Inspector 1.6.2 — release notes (2026-12-07)
+
+## What 1.6.2 is
+* 1.6.1 plus a reader for drive keypad screens. Dials, flow tubes, levels, lamps and other displays read as in 1.6.1.
+* **Drive keypads** (`gauge_reader/keypad.py`), used when the asset table lists the screen's speed in rpm and frequency
+  in Hz (e.g. `sites/OC_TEST_ROBOTS_2026-12-05`): the lit LCD is found and straightened, its big rows are found and
+  each split at the units column; each number is read 6 times (3 views x 2 crops, digit-only recogniser), each unit
+  with the full recogniser. READ only when checked: speed and frequency must agree with an AC motor (rpm / Hz =
+  60, 30, 20 or 15 less at most 3.5 % slip, or both 0); current only on such a screen, 5 of 6 reads alike with a
+  recogniser probability of at least 0.7, with the listed decimals, and 0 on a stopped drive; every value inside
+  its listed range. A frequency missing its decimal point gets the listed decimals only when the motor check then
+  holds. Everything else: REVIEW with its values. A fully confirmed screen does not wait for the model; a partly
+  confirmed one goes to the model with these values. About 0.5 s per screen on a PC.
+* **Each display value keeps its own status** (`gauge_adapter._display_row`): a screen with speed and frequency
+  confirmed and current not is REVIEW, and Orbit receives speed and frequency as READ, current as REVIEW.
+* **480 V from the danger sign** is now REVIEW in every value, also inside a photo already REVIEW for another
+  reason (before, the value could stay accepted inside a REVIEW photo).
+* Results, 465 photos of OC-RBT671-02/07/13/16 (5 Dec), no model: displays READ 6 -> 21, NO READING 48 -> 39;
+  dials, flow tubes, levels unchanged. On the 53 keypad screens read by eye (156 values): READ and right 17 -> 67.
+  One value is disputed: FB1A-OCR243-4-80RA current, 50.2 A read 6 times of 6, 50.3 in the reference made by eye;
+  the photo is too blurred at that digit to decide. Details: `developer/mission_review_2026-12-05/README.md`.
+* Tests: `tests/test_v162.py` (19 cases).
+
+---
+
+# VLM_Spot_Inspector 1.6.1 — release notes (2026-12-07)
+
+## What 1.6.1 is
+* 1.6.0 with one installer fix; reading is unchanged (same reader code as 1.6.0).
+* **ROLLBACK keeps its target when the same version is installed again.** 1.6.0 kept one previous version and
+  replaced it at every install: a second run of INSTALL_ALL (for example after a run stopped at the libraries step)
+  put the copy being reinstalled into `previous` and lost the older version (1.4.2 on the pilot robot).
+  `service/coreio.sh` `keep_previous` now keeps the installed version only when it differs from the new one; the
+  same version again leaves `previous` as it is (message `Installing 1.6.1 again; ROLLBACK still goes back to ...`).
+  An installed copy without a VERSION file (an install cut short) never replaces `previous` either. A robot with
+  nothing older keeps a copy as before. Tests: `tests/test_v161.py` (6 cases).
+
+---
+
+# VLM_Spot_Inspector 1.6.0 — release notes (2026-12-05)
+
+## What 1.6.0 is
+* 1.5.0 plus one reader change and the technician installer. Reading itself is unchanged (no change to how a
+  dial, display or other instrument is read). Not included: the two-ring dial change of `dev` (1.5.1), never run on a robot.
+* **Photos are no longer dropped when the Core I/O is busy.** On a Core I/O that also runs other extensions
+  (hazard_detection, network-daq, SensorPointing, wifi_mission_mapper ...), a reading can be stopped by the memory
+  guard (less than 1.5 GiB free) or by its time limit while the robot walks. 1.5.0 tried such a photo twice and then
+  gave up: no Key Results for it (4 Dec, OC-RBT671-07-00: 12 of 22 inspections). 1.6.0 reads it again later, at least
+  10 minutes after its last attempt and only when 3 GiB are free (usually once the mission is over), up to 6 attempts
+  in total (`service.py`: `LATE_RETRY_LIMIT`, `LATE_RETRY_AFTER`, `LATE_RETRY_MEMORY`). Its Key Results then reach
+  Orbit late. Photos cut off by a power loss keep the old rule (2 attempts).
+* **No 45 s wait per photo for a model that cannot fit.** With less than about 4.4 GiB free the model cannot start.
+  After two photos in a row waited for it in vain, later photos skip the wait for 30 minutes (then it checks
+  again; `vlm.py`: `NO_ROOM_RECHECK`, file `no_room.json`). Readings get through faster on a busy Core I/O.
+* **Memory log**: the reader writes one line a minute (UTC time, free GiB, load) to
+  `/data/home/spot/autowalk-ai-data/memory.csv` (kept under about 4 MB).
+* CHECK lists the other containers with their memory and CPU. SUPPORT adds a MEMORY section: memory now,
+  containers, lowest and average free memory per hour over 48 h, photos not read yet by reason.
+* **Displays: no wrong value READ** (review of the 5 Dec missions of OC-RBT671-02/07/13/16, 465 photos):
+  * a screen reading that is only a mains voltage (480 V ...) is REVIEW: it was the danger sign next to the
+    drive keypad on 3 photos;
+  * when the asset table lists a screen's fields, a value is no longer called missing because OCR garbled its
+    label ("AUTOR 2930 rpm"); the listed fields decide;
+  * "Vlts" (Allen-Bradley keypads) is read as V.
+* **Site table `sites/OC_TEST_ROBOTS_2026-12-05/assets.csv`**: assets_3 plus the fields of every drive keypad
+  (Speed rpm, Frequency Hz, Current A, with ranges and decimals; % SP / A / mA on six OCR266 screens;
+  Allen-Bradley Amps / Bus VDC / Out Vlts) and 22 new rows. Numbers on signs or the keypad's status line are left
+  out, and each value is named. `RERECORD_2026-12-05.csv` lists 47 inspections whose photo cannot be read
+  (wrong aim, out of focus, dark screen, instrument too small).
+* Never lowered: the 1.5 GiB memory guard. On a shared Core I/O the reader is the one that waits, so the other
+  extensions are never pushed out of memory.
+* Installer: `INSTALL_ALL` (one command, password typed once, Windows and Linux), Spot's rear ethernet port as
+  choice 1, base copy that resumes and only sends missing files, base files in parts accepted.
+* **One package.** The technicians get one zip (`VLM_Spot_Inspector_1.6.0_FULL.zip`) with everything inside: scripts,
+  the base (`VLM_Spot_Inspector_BASE/`), site tables, the re-record list, README and `TEST_BEFORE_HANDOUT.md`.
+  `linux/MAKE_PACKAGE.sh` builds it on the NUC from the base exported from the OC19 pilot robot. INSTALL_ALL and
+  INSTALL_BASE use the base inside the package by default.
+* **CHECK_PACKAGE** (Windows and Linux, no robot needed): every kit file against `PACKAGE_FILES.sha256`; every base
+  file (whole or in parts) against `SHA256SUMS` and against the checksums of the 2 Dec pilot export
+  (`tools/base_expected.sha256`); OneDrive online-only and empty files; the site tables; ssh/scp/sftp. Ends with
+  `PACKAGE OK`, `PACKAGE OK FOR UPDATES ONLY` (no base inside) or `PACKAGE NOT READY`.
+* **Base files opened, not only compared** (`tools/check_base_files.py`, run by MAKE_PACKAGE and
+  `CHECK_PACKAGE.sh --deep`): the whole gzip stream of the Docker image; manifest, image tag and config; every layer
+  against the image's own `rootfs.diff_ids` (what `docker load` checks); the image id against `BASE_INFO.txt`
+  written on the pilot robot; each GGUF model header and length. A file cut before its checksum list was written is
+  found. The result is recorded in `VLM_Spot_Inspector_BASE/BASE_CHECKED.txt`.
+* **One folder, several robots.** Every robot is 10.0.0.3 on the rear port: the shared SSH connection is closed
+  before each install connects (Linux), a dead link is noticed in about a minute (`ServerAliveInterval`), and Enter
+  at `Use the saved robot` on another robot stops at once with `... is not the saved robot ...` instead of
+  "password not accepted".
+
+---
+
 # VLM_Spot_Inspector 1.5.0 — release notes (2026-11-29)
 
 > Repository layout since V1: one folder for both editions (`windows/`, `linux/`, shared `app/`); technicians

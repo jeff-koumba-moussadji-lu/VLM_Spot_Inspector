@@ -1,0 +1,77 @@
+
+######## H1. INSTALL_ALL, Enter at the base question: the base inside the package is used
+==== 3/6 Base: Docker image and model files
+  MISSING  image inspection-qwen:xavier-r35.4.1-coreio2
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+BASE: 5 item(s) MISSING
+Copying what the Core I/O still needs (up to 9.4 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
+If it stops, run INSTALL_ALL again: the copy continues where it stopped.
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: checking it on this computer ...
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: copying 600 MB
+Progress meter enabled
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: on the Core I/O (600 MB)
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: checking it on this computer ...
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: copying 40 MB
+Progress meter enabled
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: on the Core I/O (40 MB)
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: checking it on this computer ...
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: copying 40 MB
+Progress meter enabled
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: on the Core I/O (40 MB)
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: checking it on this computer ...
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: copying 40 MB
+Progress meter enabled
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: on the Core I/O (40 MB)
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: checking it on this computer ...
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: copying 40 MB
+Progress meter enabled
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: on the Core I/O (40 MB)
+== 1/4 checking the uploaded files against SHA256SUMS (a few minutes)
+  OK       image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz
+  OK       models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  OK       models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+  OK       models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
+  OK       models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+== 2/4 Docker image
+  loading inspection-qwen:xavier-r35.4.1-coreio2 (10 to 25 minutes) ...
+Loaded image: inspection-qwen:xavier-r35.4.1-coreio2
+== 3/4 model files -> /data/home/spot/vlm-trial/models
+  4 model file(s) placed
+== 4/4 check
+  OK       image inspection-qwen:xavier-r35.4.1-coreio2 (sha256:fakeimageid)
+  OK       model 4b: files match /data/home/spot/vlm-trial/models/4b/SHA256SUMS
+  OK       model 2b: files match /data/home/spot/vlm-trial/models/2b/SHA256SUMS
+BASE: OK
+Uploaded copy removed (/data/home/spot/gauge-ai/base_upload). INSTALL_BASE: DONE
+
+==== 4/6 Program and boot service
+exit=1
+image loaded: yes
+/data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: OK
+/data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: OK
+/data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: OK
+/data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: OK
+base_upload removed
+
+######## H2. robot without base, INSTALL_BASE with no folder given: the base inside the package is used
+  OK       image inspection-qwen:xavier-r35.4.1-coreio2 (sha256:fakeimageid)
+  OK       model 4b: files match /data/home/spot/vlm-trial/models/4b/SHA256SUMS
+  OK       model 2b: files match /data/home/spot/vlm-trial/models/2b/SHA256SUMS
+BASE: OK
+Uploaded copy removed (/data/home/spot/gauge-ai/base_upload). INSTALL_BASE: DONE
+Next:  bash linux/INSTALL.sh
+exit=0
+image loaded: yes
+/data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: OK
+/data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: OK
+/data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: OK
+/data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: OK
+base_upload removed
+
+######## H3. same with the base folder renamed away: INSTALL_BASE stops and says what to give
+BASE: 5 item(s) MISSING
+STOPPED: this package has no VLM_Spot_Inspector_BASE folder inside (with SHA256SUMS, image/, models/). Use the full package, or give the base folder:  bash linux/INSTALL_BASE.sh <folder>
+exit=2

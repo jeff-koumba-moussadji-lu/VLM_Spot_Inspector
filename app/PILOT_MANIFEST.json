@@ -1,6 +1,6 @@
 {
   "schema": "project-gauge-ai/pilot-manifest/1",
-  "version": "1.5.0",
+  "version": "1.6.5",
   "files": {
     "CHECK.sh": {
       "before": [
@@ -327,9 +327,15 @@
         "0be0ff596ad59010e64260292dc9b4b16361d82808af059f73cfec079bef53e4",
         "f148686045c7b3539a8bb056fc4c419aec169d123ec8c1bfbb57d0017322cc74",
         "06a388e72e3aa351b54560bd6c5d433cbf9833af251983e666dd699fa159159b",
-        "aa39e02a68dcc0a9f573f070028b9575a8be4db9ee299a39e846ea45d20bc5a2"
+        "aa39e02a68dcc0a9f573f070028b9575a8be4db9ee299a39e846ea45d20bc5a2",
+        "5fda537861c8619b433a67dbf699e7d8312a599300c9a3e5a9d170121b2e4af9",
+        "f048c80bc12be019fc3e112b8b34d7ad95584e06fab47823d342ebac154d6170",
+        "501d2bcf44ccb11d1f4ef1307b06894dc417c933504848b6fc9932a26b3f6ecb",
+        "89a67b5d9f92755353e1900251824bff96c728fd653983676723de6a96479319",
+        "5fe7ab7c3c925c6f1d47fa17f07fcbd92f1ff58fd50e0765b4f6fe8c7dabb8a8",
+        "b44ef67eece63057bd13b264592133662fd0e282f98fe0c5a768e2c649f91197"
       ],
-      "after": "5fda537861c8619b433a67dbf699e7d8312a599300c9a3e5a9d170121b2e4af9",
+      "after": "2c4b4748435664bc0a68225ab318ce2104ade58fce6a198a65869c5c29b242d2",
       "mode": 384
     },
     "mission_inspection/__main__.py": {
@@ -363,9 +369,10 @@
         "54a0404cebe733eaa857fc1478b933a36f4ac54ee81b26e9d5cf97fb2e778c16",
         "ade04323bc5ce570dd30d1debd2fcd51f71b343272ec1d9580c1432989e3a029",
         "966ac42d417aa8dd99cd20d849c2549ccff0bf923614ab71ce5b9bf609610d9d",
-        "79fc8b5ea5703c71ac36b58ae3edf45f58518c9c84cdfcb36112b1505b1756b1"
+        "79fc8b5ea5703c71ac36b58ae3edf45f58518c9c84cdfcb36112b1505b1756b1",
+        "404381bc958754e7a5ae8cc18235579c24a97c7a43c08745fe262b9cbdc54543"
       ],
-      "after": "404381bc958754e7a5ae8cc18235579c24a97c7a43c08745fe262b9cbdc54543",
+      "after": "8075a40ea73c356ee902204ab58299ea88af3dcc252054f5a89d46dd90127884",
       "mode": 384
     },
     "mission_inspection/credentials.py": {
@@ -381,7 +388,7 @@
         "7add17daee3a1cf08bc7fc522bb0bd2a7bde062c6d56ad6c519f10b5b6f6f8f2",
         "0d1cd6ddb4ceab409dcf59557a77acebd087869d45d29cc0614dda858efbd68f"
       ],
-      "after": "0d1cd6ddb4ceab409dcf59557a77acebd087869d45d29cc0614dda858efbd68f",
+      "after": "34e0c2593a99d8d59122e2aaae1d5eb1beebdd801dbd798f7297d21e66a7200d",
       "mode": 384
     },
     "mission_inspection/daq_history.py": {
@@ -431,7 +438,7 @@
         "aedce3e9b2bd7b8d6a5490a64957e35733defc3112ade6fb71e0a17feb12ca2c",
         "ea4d770a254954085c91b5f54342d3afbdf8bf2fe3824f0afe0019ef0454faa8"
       ],
-      "after": "ea4d770a254954085c91b5f54342d3afbdf8bf2fe3824f0afe0019ef0454faa8",
+      "after": "86ddac6e5cfca28d78990c665d6f37811c5b850aa7db3d0e7e9bb2b4d1d63db0",
       "mode": 384
     },
     "mission_inspection/gauge_registry.py": {
@@ -662,9 +669,10 @@
       "before": [
         "95c34a83bbc54016aa41efc6c487301c9d54537a2e91c59593cb2eb254f509e2",
         "36aacb080220140550392d0831456d6095b69e27920cf5ae5a38c5caf2d0b7d9",
-        "9b5025773cf35a43dfcae4feca9dc73c0c3ac3f06b9051165835610974453c13"
+        "9b5025773cf35a43dfcae4feca9dc73c0c3ac3f06b9051165835610974453c13",
+        "16d7ceed85ad60147eac82e7f5b20f7e3f15231efc734a131d961205f4edd45c"
       ],
-      "after": "16d7ceed85ad60147eac82e7f5b20f7e3f15231efc734a131d961205f4edd45c",
+      "after": "7fb138612159f08b47a2477eaf309caa41ecf145f6727388a94592190a3fd9d4",
       "mode": 384
     },
     "mission_inspection/unattended.py": {
@@ -690,9 +698,10 @@
         "bf06766400a70dc847dd484b8f958e6996b73fb966d884ad08ab7f9a5e1603a6",
         "7acf073ac745478ce34d6e05c930dbaa4a28aaa1beaf66b29c6be1e3f6b95160",
         "98aec0ec729af879bbfd35748a8106b5dbef052683776060fd1bed1169bfde0e",
-        "758ebcbc1827079f8f54eb1ceedbd081ed80502f78a1b3a25602d7fa7eeb1818"
+        "758ebcbc1827079f8f54eb1ceedbd081ed80502f78a1b3a25602d7fa7eeb1818",
+        "345cfa34588daf924cb4c2f8bf19c765d7680ae9cca2ec59ba4e32c5dab0c58a"
       ],
-      "after": "345cfa34588daf924cb4c2f8bf19c765d7680ae9cca2ec59ba4e32c5dab0c58a",
+      "after": "00cca666186aa326434e5e13007852a93ef1ebbe9c5959f4678b95319e0babf2",
       "mode": 384
     }
   }

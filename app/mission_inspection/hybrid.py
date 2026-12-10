@@ -20,7 +20,7 @@ from pathlib import Path
 from .gauge_adapter import MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS, _number, build_row, plain
 from .util import atomic_bytes, atomic_json, clean_error, confined, read_json
 
-VERSION = '1.5.0'
+VERSION = '1.6.5'
 SCHEMA = 'project-gauge-ai/hybrid-reading/1'
 CLASSICAL_BUDGET = 90.0
 MODEL_ONLY = ('level', 'tote', 'rotameter', 'lamp', 'scene')
@@ -106,6 +106,25 @@ _QUANTITY_NAMES = ('Temperature', 'Pressure', 'Dew Point', 'Humidity', 'Flow', '
 
 
 _SIGN_WORDS = re.compile(r'danger|shock|hazard|warning|caution|isolate|energi[sz]ed|arc ?flash|before ?opening|wait ?\d', re.I)
+
+
+_MAINS_VOLTS = (110, 115, 120, 208, 220, 230, 240, 277, 380, 400, 415, 440, 460, 480, 575, 600, 690)
+
+
+def _mains_only(fields):
+    """True when every number left on a 'display' is a mains voltage (480 V ...): on drive cabinets that is the
+    danger sign next to the keypad, not the screen (5 Dec missions: 3 photos read '480 V' as the display)."""
+    seen = []
+    for f in fields:
+        value = f.get('value') if f.get('value') is not None else f.get('candidate_value')
+        try:
+            value = float(value)
+        except (TypeError, ValueError):
+            return False
+        if str(f.get('unit') or '').upper() not in ('V', 'VAC') or round(value) not in _MAINS_VOLTS:
+            return False
+        seen.append(value)
+    return bool(seen)
 
 
 def _sign_text(label):
@@ -201,9 +220,16 @@ def check_display_fields(row, hint):
         seen[key] = f
         kept.append(f)
     fields = kept
+    if _mains_only(fields):
+        # every value, not only the photo: an accepted 480 V inside a REVIEW photo still went to Orbit as READ (1.6.2)
+        demote(row, 'Only a mains voltage was read (%s): usually the danger sign next to the keypad, not the screen'
+               % ', '.join('%g V' % float(f.get('value') or f.get('candidate_value')) for f in fields))
     missing = []
     taken = set()
-    for quantity in hint.get('quantities') or []:
+    # Fields a person listed (asset table, Orbit tags) are matched by check_expected, by name and unit; this older
+    # check matches quantity words in recognised labels and would call a value missing when OCR garbled its label
+    # ("AUTOR 2930 rpm" on drive keypads, 5 Dec missions).
+    for quantity in (hint.get('quantities') or []) if not hint.get('fields') else []:
         words = _QUANTITY_WORDS.get(quantity, (quantity[:4],))
         match = next((i for i, f in enumerate(fields) if i not in taken and f.get('label')
                       and str(f['label']).lower().startswith(words)), None)
@@ -479,6 +505,23 @@ def check_expected(row, hint):
     return notes
 
 
+# values of a drive keypad when the asset table only names its quantities (e.g. VFD*, HVAC*: speed;frequency;current)
+KEYPAD_DEFAULTS = {'speed': {'name': 'Speed', 'unit': 'rpm', 'lo': 0, 'hi': 3600},
+                   'frequency': {'name': 'Frequency', 'unit': 'Hz', 'lo': 0, 'hi': 60, 'decimals': 1},
+                   'current': {'name': 'Current', 'unit': 'A', 'lo': 0, 'hi': 400, 'decimals': 1}}
+
+
+def keypad_specs(hint):
+    """The values the keypad reader checks: the fields the asset table lists, or, for a row that only lists the
+    quantities speed and frequency (and current), the usual drive screen (1.6.4)."""
+    if hint.get('fields'):
+        return hint['fields']
+    quantities = [q for q in (hint.get('quantities') or []) if q in KEYPAD_DEFAULTS]
+    if 'speed' in quantities and 'frequency' in quantities:
+        return [dict(KEYPAD_DEFAULTS[q]) for q in ('speed', 'frequency', 'current') if q in quantities]
+    return []
+
+
 def withhold(row, reason):
     """REVIEW, and none of its numbers is reported to the data platform: the photo shows another kind of
     instrument than the record says (a sign beside the gauge), so its numbers are not readings of it (1.4.0)."""
@@ -534,8 +577,9 @@ class Hybrid(object):
         import cv2
         import numpy
         import gauge_reader
-        from gauge_reader import card, display, guided, hints, ocr, reader, router, scale
+        from gauge_reader import card, display, guided, hints, keypad, ocr, reader, router, scale
         self.cv2, self.np = cv2, numpy
+        self.keypad = keypad
         self.card, self.display, self.guided, self.hints = card, display, guided, hints
         self.ocr, self.reader, self.router, self.scale = ocr, reader, router, scale
         cv2.setNumThreads(2)
@@ -606,11 +650,34 @@ class Hybrid(object):
                     result = other
         elif family == 'display':
             result = self.router.read_instrument(image, instrument='display', template=template, threads=2)
+            result = self._keypad(image, hint, result)
         elif family in MODEL_ONLY:
             result = {'instrument': family, 'status': 'unreadable', 'value': None, 'unit': None, 'readings': [],
                       'confidence': 0.0, 'reasons': [], 'timings': {}}
         else:
             result = self.router.read_instrument(image, template=template, threads=2, budget_seconds=CLASSICAL_BUDGET)
+        return result
+
+    def _keypad(self, image, hint, result):
+        """Drive keypad screens listed with speed (rpm) and frequency (Hz): the row-by-row keypad reader, whose
+        values are confirmed by motor physics (1.6.2). Its result replaces the generic one when it is confirmed, or
+        when the generic one is not accepted and the keypad reader found at least as many of the listed values."""
+        specs = keypad_specs(hint)
+        if not self.keypad.applies(specs):
+            return result
+        kp = self.keypad.read(image, specs, self.ocr, threads=2)
+        if not kp or kp.get('error'):
+            if kp:
+                result.setdefault('reasons', []).append('Keypad reader skipped (%s)' % kp['error'][:80])
+            return result
+        listed = {str(s.get('unit') or '').lower() for s in specs}
+        generic = [f for f in result.get('fields') or [] if str(f.get('unit') or '').lower() in listed]
+        if kp['status'] == 'ok' or (result.get('status') != 'ok' and len(kp['fields']) >= len(generic)):
+            kp['generic'] = {'status': result.get('status'),
+                             'fields': [{k: f.get(k) for k in ('text', 'unit')} for f in result.get('fields') or []]}
+            return kp
+        result['keypad'] = {'status': kp['status'], 'fields': [{k: f.get(k) for k in ('text', 'unit', 'status')}
+                                                               for f in kp['fields']]}
         return result
 
     def _row(self, result, hint, commissioned):
@@ -677,6 +744,8 @@ class Hybrid(object):
         if instrument == 'none':
             return None
         if instrument == 'display':
+            if row.get('status') == 'ok' and result.get('version') == 'keypad-1':
+                return None             # speed and frequency confirmed by motor physics: nothing for the model to add
             return 'display'
         if instrument in MODEL_ONLY:
             return instrument

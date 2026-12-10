@@ -160,8 +160,9 @@ class CircuitTests(unittest.TestCase):
         args=SimpleNamespace(enable_inference=True,strategy='fast',legacy_root=str(self.source),bindings=None,
                              allow_live=False,limit=36,watch=False,timeout=240)
         answer={'ok':True,'result':{'status':'needs_review','candidate_value':None},'worker_wall_seconds':1}
-        with patch('mission_inspection.worker.memory',side_effect=[{'MemAvailable':4*1024**3},{'MemAvailable':1024}]), \
+        with patch('mission_inspection.worker.memory',side_effect=[{'MemAvailable':4*1024**3},{'MemAvailable':1024},{'MemAvailable':1024}]), \
              patch('mission_inspection.worker.run_child',return_value=answer):
             work(self.store,args)
         self.assertEqual(self.store.jobs()[0]['state'],'done')
-        self.assertIsNotNone(self.store.get('worker_halt'))
+        # 1.6.5: low memory after a result is other extensions working; the worker waits, it does not halt
+        self.assertIsNone(self.store.get('worker_halt'))

@@ -299,6 +299,40 @@ class ModelBroker(unittest.TestCase):
         client.release()
         self.assertIsNone(json.loads((self.dir / 'request.json').read_text())['model'])
 
+    def test_on_a_busy_core_io_later_photos_do_not_wait_for_a_model_that_cannot_fit(self):
+        self.free[0] = 3.3 * GIB                               # Core I/O shared with other extensions
+        self.broker.tick()
+        waited = []
+
+        def sleep(seconds):
+            waited.append(seconds)
+            self.now[0] += seconds
+            self.broker.tick()
+        client = vlm.Client(self.dir, model_root=str(self.models), clock=lambda: self.now[0], sleep=sleep, memory=lambda: self.free[0])
+        for _ in range(2):                                     # two photos in a row wait and find no room
+            with self.assertRaises(vlm.Unavailable):
+                client.acquire(self.now[0] + 200)
+        first = sum(waited)
+        self.assertGreaterEqual(first, 2 * vlm.MEMORY_WAIT)
+        with self.assertRaisesRegex(vlm.Unavailable, 'checked again'):
+            client.acquire(self.now[0] + 200)                  # the next one does not wait at all
+        self.assertEqual(sum(waited), first)
+        self.now[0] += vlm.NO_ROOM_RECHECK + 1                 # after 30 min it checks again (waits once more)
+        self.broker.tick()
+        with self.assertRaises(vlm.Unavailable):
+            client.acquire(self.now[0] + 200)
+        self.assertGreater(sum(waited), first)
+        self.free[0] = 8.0 * GIB                               # memory is free: no skip, the model is requested
+        self.broker.tick()
+        self.assertNotIn('checked again', str(self._acquire_message(client)))
+
+    def _acquire_message(self, client):
+        try:
+            client.acquire(self.now[0] + 5)
+        except vlm.Unavailable as error:
+            return error
+        return None
+
     def test_a_photo_waits_briefly_for_memory_then_goes_on_without_the_model(self):
         self.free[0] = 3.0 * GIB                               # as during a mission: not enough for any model
         self.broker.tick()
@@ -522,6 +556,42 @@ class UnattendedService(unittest.TestCase):
         self.store.finish(ident, 'blocked', None, 'Whole-attempt deadline exceeded; returned diagnostics preserved')
         self.assertEqual(service.requeue_soft(self.store), [])
 
+    def block(self, ident, error='Host RAM guard crossed; client stopped; server cancellation UNCONFIRMED'):
+        self.store.claim(['live'])
+        self.store.finish(ident, 'blocked', None, error)
+
+    def test_a_photo_stopped_by_a_busy_core_io_is_read_again_later_when_memory_is_free(self):
+        # 1.6.5: a memory-guard stop is retried whenever the Core I/O has room, with no attempt limit
+        ident = self.enqueue()
+        self.block(ident)
+        busy, quiet = (lambda: 1.0), (lambda: 3.5)
+        self.assertEqual(service.requeue_soft(self.store, available=busy), [])          # robot walking
+        self.assertEqual(service.requeue_soft(self.store, available=quiet), [ident])    # at rest
+        for _ in range(service.LATE_RETRY_LIMIT + 2):
+            self.block(ident)
+            self.assertEqual(service.requeue_soft(self.store, available=quiet), [ident])
+        self.assertEqual(self.store.job(ident)['state'], 'queued')
+
+    def test_late_attempts_stop_at_the_limit(self):
+        ident = self.enqueue()
+        for _ in range(service.LATE_RETRY_LIMIT):
+            self.block(ident, 'Whole-attempt deadline exceeded; returned diagnostics preserved')
+            later = self.store.job(ident)['updated'] + 700
+            service.requeue_soft(self.store, clock=lambda: later, available=lambda: 8.0)
+        self.assertEqual(self.store.job(ident)['state'], 'blocked')
+        self.assertEqual(self.store.job(ident)['attempts'], service.LATE_RETRY_LIMIT)
+
+    def test_other_errors_and_power_cuts_are_not_retried_late(self):
+        ident = self.enqueue()
+        self.block(ident, 'Reader error: something else')
+        self.assertEqual(service.requeue_soft(self.store, clock=lambda: 1e12, available=lambda: 8.0), [])
+
+    def test_memory_log_lines(self):
+        service.log_memory(self.root, clock=lambda: 0, available=lambda: 3.31)
+        service.log_memory(self.root, clock=lambda: 60, available=lambda: 1.2)
+        lines = (self.root / 'memory.csv').read_text().splitlines()
+        self.assertEqual([l.split(',')[:2] for l in lines], [['1970-01-01T00:00:00Z', '3.31'], ['1970-01-01T00:01:00Z', '1.20']])
+
     def test_a_clean_queue_is_left_alone(self):
         ident = self.enqueue()
         summary = service.auto_recover(self.store)
@@ -647,3 +717,41 @@ class WorkerContext(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class MissionReview20261205(unittest.TestCase):
+    """Findings of the 5 Dec review of the OC-RBT671-02/07/13/16 missions."""
+
+    def test_a_lone_mains_voltage_is_not_read(self):
+        from mission_inspection import hybrid
+        row = {'instrument': 'display', 'reader': 'display_text', 'status': 'ok', 'value': 480.0, 'unit': 'V',
+               'readings': [{'value': 480.0, 'unit': 'V', 'label': 'Display value 1', 'text': '480'}], 'reasons': []}
+        hybrid.check_display_fields(row, {})
+        self.assertEqual(row['status'], 'needs_review')
+        self.assertIsNone(row['value'])
+        self.assertIn('mains voltage', row['reasons'][0])
+
+    def test_a_drive_screen_with_voltage_and_other_values_is_still_read(self):
+        from mission_inspection import hybrid
+        row = {'instrument': 'display', 'reader': 'display_text', 'status': 'ok', 'value': 18.39, 'unit': 'A',
+               'readings': [{'value': 18.39, 'unit': 'A', 'label': 'Amps', 'text': '18.39'},
+                            {'value': 480.0, 'unit': 'V', 'label': 'Out Vlts', 'text': '480'}], 'reasons': []}
+        hybrid.check_display_fields(row, {})
+        self.assertEqual(row['status'], 'ok')
+
+    def test_vlts_is_volts(self):
+        from gauge_reader import display
+        self.assertEqual(display.unit_of('Vlts', attached=True), 'V')
+
+    def test_listed_fields_are_not_called_missing_because_of_a_garbled_label(self):
+        from mission_inspection import hybrid
+        row = {'instrument': 'display', 'reader': 'display_text', 'status': 'ok', 'value': 2930.0, 'unit': 'rpm',
+               'readings': [{'value': 2930.0, 'unit': 'rpm', 'label': 'AUTOR', 'text': '2930'},
+                            {'value': 49.4, 'unit': 'Hz', 'label': 'AUTOR', 'text': '49.4'},
+                            {'value': 66.5, 'unit': 'A', 'label': None, 'text': '66.5'}], 'reasons': []}
+        hint = {'quantities': ['speed', 'frequency', 'current'],
+                'fields': [{'name': 'Speed', 'unit': 'rpm', 'lo': 0.0, 'hi': 3600.0},
+                           {'name': 'Frequency', 'unit': 'Hz', 'lo': 0.0, 'hi': 60.0, 'decimals': 1},
+                           {'name': 'Current', 'unit': 'A', 'lo': 0.0, 'hi': 400.0, 'decimals': 1}]}
+        self.assertEqual(hybrid.check_display_fields(row, hint), [])
+        self.assertEqual(row['status'], 'ok')

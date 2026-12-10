@@ -1,0 +1,48 @@
+robot,mission,inspection,instrument,reader result,problem
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-1-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-11-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-12-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-14-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-15-00RA,display,unreadable,screen dark (backlight off) or behind a bag
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-16-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-6-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-7-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-8-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Chiller PMP VFD,OCBC1-OCR111-9-00RA,display,unreadable,out of focus
+OC-RBT671-02-00,OC20-2 - BCP - Condenser FAN VFD,OCBC1-OCR114-9-15RA,display,needs_review,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Condenser PMP VFD,OCBC1-OCR114-12-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Condenser PMP VFD,OCBC1-OCR114-13-00RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - Condenser PMP VFD,OCBC1-OCR114-8-00RA,display,needs_review,out of focus; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-02-00,OC20-2 - BCP - HRW PMP,OCBC1-PI117-4-00RA,dial,unreadable,gauge seen edge-on
+OC-RBT671-02-00,OC20-2 - BCP - HRW PMP VFD,OCBC1-OCR117-2-00RA,display,needs_review,instrument small in the photo: zoom in when re-recording
+OC-RBT671-02-00,OC20-2 - BCP - SHW PMP VFD,OCBC1-OCR116-1-00RA,display,needs_review,screen dark (backlight off) or behind a bag
+OC-RBT671-02-00,OC20-2 - BCP - SHW PMP VFD,OCBC1-OCR116-2-00RA,display,unreadable,screen dark (backlight off) or behind a bag
+OC-RBT671-02-00,OC20-2 - BCP - SHW Trim PMP VFD,OCBC1-OCR116-1-20RA,display,needs_review,screen dark (backlight off) or behind a bag
+OC-RBT671-07-00,OC19-2 - OFA - Compressor (Mission 2),OCPB1A-OCR118-1-20RA,display,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-07-00,OC19-2 - OFA - Compressor (Mission 2),OCPB1A-OCR118-2-20RA,display,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-07-00,OC19-2 - OFA - Dryer (Mission 1),OCPB1A-PI212-1-30RB,dial,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-07-00,OC19-2 - OFA - Dryer (Mission 1),OCPB1A-PI212-3-30RA,dial,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-07-00,OC19-2 - OFA - Dryer (Mission 1),OCPB1A-PI212-4-30RB,dial,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-07-00,OC19-2 - OFA - Dryer (Mission 1),OCPB1A-PI212-5-30RB,dial,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-07-00,OC19-2 - OFA - Dryer (Mission 1),OCPB1A-PI212-6-30RA,dial,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-07-00,OC19-2 - OFA - Dryer (Mission 1),OCPB1A-PI212-7-30RB,dial,needs_review,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-07-00,OC19-2 - OFA - Dryer (Mission 1),OCPB1A-PI212-9-30RB,dial,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-13-00,OC23 F42 PSSS - UPW - Polish (Mission 2),FB1A-PI243-6-80RA,dial,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-13-00,OC23 F42 PSSS - UPW - Polish (Mission 2),FB1A-PI243-7-80RA,dial,unreadable,out of focus; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-13-00,OC23 F42 PSSS - UPW - VP (Mission 1),FB1A-PI243-2B-10RA,dial,unreadable,out of focus
+OC-RBT671-13-00,OC23 F42 PSSS - UPW - VP (Mission 1),FB1A-PI243-2B-40RA,dial,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-13-00,OC23 F42 PSSS - UPW - VP (Mission 1),FB1A-PI243-2B-40RB,dial,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-13-00,OC23 F42 PSSS - UPW - VP (Mission 1),FB1A-PI243-3B-10RA,dial,unreadable,out of focus
+OC-RBT671-13-00,OC23 F42 PSSS - UPW - VP (Mission 1),FB1A-PI243-3B-40RA,dial,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-16-00,OC19-1 - IWS - HF Press A,OCPB1A-OCR266-1-79-SEPRA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-16-00,OC19-1 - IWS - HF Press A,OCPB1A-OCR266-2-65RA,display,unreadable,instrument small in the photo: zoom in when re-recording
+OC-RBT671-16-00,OC19-1 - IWS - HF Press A,OCPB1A-OCR266-2-79RA,display,unreadable,"wrong aim: whole cabinet, screen too small"
+OC-RBT671-16-00,OC19-1 - UPW - PUMP,OCPB1A-OCR420-1-70RA,display,unreadable,wrong aim: no instrument in the photo; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-16-00,OC19-1 - UPW - PUMP,OCPB1A-OCR420-2-70RA,display,unreadable,out of focus; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-16-00,OC19-1_-_UPW_-_MMF,OCPB1A-OCR241-5-74RA,display,unreadable,screen dark (backlight off) or behind a bag
+OC-RBT671-16-00,OC19-1_-_UPW_-_MMF,OCPB1A-OCR241-6-05RA,display,unreadable,out of focus
+OC-RBT671-16-00,OC19-1_-_UPW_-_RO,OCPB1A-OCR242-1-30RA,display,unreadable,out of focus
+OC-RBT671-16-00,OC19-1_-_UPW_-_RO,OCPB1A-OCR242-2-30RA,display,unreadable,out of focus
+OC-RBT671-16-00,OC19-1_-_UPW_-_RO,OCPB1A-OCR242-3-30RA,display,unreadable,out of focus; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-16-00,OC19-1_-_UPW_-_RO,OCPB1A-OCR242-4-30RA,display,unreadable,out of focus; robot reported STATUS_ALIGNMENT_FAILED (camera did not reach the recorded view)
+OC-RBT671-16-00,OC19-1_-_UPW_-_RO,OCPB1A-OCR242-5-30RA,display,unreadable,out of focus

@@ -32,6 +32,17 @@ PAYLOAD_CREDENTIAL = Path('/opt/payload_credentials/payload_guid_and_secret')
 SERVICES = ('collector', 'publisher', 'worker')
 STALE_POLL = 180            # seconds without a successful robot poll before a session is renewed
 RETRY_LIMIT = 2             # attempts for a photo whose reading was cut off by a power loss
+# A photo stopped only because the Core I/O was busy (memory guard, deadline: other extensions working while the
+# robot walks) is not dropped after RETRY_LIMIT attempts: it is read again later, when the Core I/O is quieter
+# (usually once the mission is over), up to LATE_RETRY_LIMIT attempts in total.
+LATE_RETRY_LIMIT = 6
+LATE_RETRY_AFTER = 600      # seconds since its last attempt
+LATE_RETRY_MEMORY = 2.1     # GiB free for a retry = the worker's start headroom (worker.START_HEADROOM_GIB)
+# A photo stopped by the memory guard (other extensions using the Core I/O while the robot walks) is read again,
+# without an attempt limit, whenever the Core I/O has the room, for GUARD_RETRY_HOURS after it was taken. 1.6.4 never
+# retried these at all: the failed attempt's diagnostic was stored as the job's result, and only jobs without a
+# result were retried (OC-RBT671-07-00, 2026-12-10: 187 photos left blocked after one attempt).
+GUARD_RETRY_HOURS = 48
 BACKOFF = (10, 20, 40, 80, 120)
 
 
@@ -104,15 +115,12 @@ def auto_recover(store):
     summary = {'interrupted': 0, 'requeued': [], 'left_blocked': [], 'halt_cleared': None}
     with lock(store.root / 'worker.lock'):
         summary['interrupted'] = store.recover_interrupted()
-        for job in store.jobs(100000):
-            if job['state'] != 'blocked' or job.get('result') is not None:
+        for job in store.jobs_in_state('blocked'):
+            kind = soft_kind(job)
+            if kind is None or not _instrument_job(job):
                 continue
-            error = job.get('error') or ''
-            interrupted = ('Previous worker exited' in error or 'deadline' in error.lower()
-                           or 'guard' in error.lower() or 'memory' in error.lower())
-            if not interrupted:
-                continue
-            if int(job.get('attempts') or 0) < RETRY_LIMIT:
+            recent = time.time() - float(job.get('created') or 0) <= GUARD_RETRY_HOURS * 3600
+            if (kind == 'guard' and recent) or int(job.get('attempts') or 0) < RETRY_LIMIT:
                 store.retry(job['id'])
                 summary['requeued'].append(job['id'])
             else:
@@ -126,18 +134,94 @@ def auto_recover(store):
     return summary
 
 
-def requeue_soft(store):
-    """Photos set aside by a deadline or the memory guard get their second (last) attempt."""
-    again = []
-    for job in store.jobs(500):
-        error = (job.get('error') or '').lower()
-        if (job['state'] == 'blocked' and job.get('result') is None and int(job.get('attempts') or 0) < RETRY_LIMIT
-                and ('deadline' in error or 'guard' in error or 'memory' in error)):
+def memory_available_gib(path='/proc/meminfo'):
+    try:
+        for line in Path(path).read_text().splitlines():
+            if line.startswith('MemAvailable:'):
+                return int(line.split()[1]) / 1048576.0
+    except (OSError, ValueError, IndexError):
+        pass
+    return 0.0
+
+
+MEMORY_LOG_MAX = 2 * 1024 * 1024
+
+
+def log_memory(root, clock=time.time, available=memory_available_gib):
+    """Appends 'UTC time,free GiB,load' to memory.csv in the data folder (kept under about 4 MB)."""
+    path = Path(root) / 'memory.csv'
+    try:
+        if path.exists() and path.stat().st_size > MEMORY_LOG_MAX:
+            os.replace(str(path), str(path) + '.1')
+        load = os.getloadavg()[0] if hasattr(os, 'getloadavg') else 0.0
+        with open(str(path), 'a') as stream:
+            stream.write('%s,%.2f,%.2f\n' % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(clock())), available(), load))
+    except OSError:
+        pass
+
+
+def _instrument_job(job):
+    """False for queued images from other cameras/extensions (acoustic, thermal); queued before 1.6.5."""
+    meta = job.get('metadata') or {}
+    try:
+        from gauge_reader.hints import is_inspection
+    except ImportError:
+        return True
+    return is_inspection(meta.get('action_name'), meta.get('channel'))
+
+
+def soft_kind(job):
+    """'guard' or 'deadline' for a photo stopped only because the Core I/O was busy, 'interrupted' for one cut off by
+    a stopped worker or a power loss, else None. Such a job has no reading: at most the failed attempt's diagnostic."""
+    if job.get('state') != 'blocked':
+        return None
+    result = job.get('result')
+    if isinstance(result, dict) and result.get('ok'):
+        return None
+    error = (job.get('error') or '').lower()
+    if 'guard' in error or 'memory' in error:
+        return 'guard'
+    if 'deadline' in error:
+        return 'deadline'
+    if 'previous worker exited' in error or 'requested process shutdown' in error:
+        return 'interrupted'
+    return None
+
+
+def requeue_soft(store, clock=time.time, available=memory_available_gib):
+    """Photos set aside by the memory guard are read again whenever LATE_RETRY_MEMORY GiB are free (no attempt limit,
+    for GUARD_RETRY_HOURS). Photos set aside by a deadline get a second attempt at once and later attempts (up to
+    LATE_RETRY_LIMIT) when LATE_RETRY_AFTER seconds have passed and LATE_RETRY_MEMORY GiB are free."""
+    again, late, free = [], [], None
+    for job in store.jobs_in_state('blocked'):
+        kind = soft_kind(job)
+        if kind is None or not _instrument_job(job):
+            continue
+        attempts = int(job.get('attempts') or 0)
+        if kind == 'guard':
+            if clock() - float(job.get('created') or 0) > GUARD_RETRY_HOURS * 3600:
+                continue
+            if free is None:
+                free = available()
+            if free >= LATE_RETRY_MEMORY:
+                store.retry(job['id'])
+                late.append(job['id'])
+        elif attempts < RETRY_LIMIT:
             store.retry(job['id'])
             again.append(job['id'])
+        elif attempts < LATE_RETRY_LIMIT and clock() - float(job.get('updated') or 0) >= LATE_RETRY_AFTER:
+            if free is None:
+                free = available()
+            if free >= LATE_RETRY_MEMORY:
+                store.retry(job['id'])
+                late.append(job['id'])
     if again:
         store.event('automatic_retry', {'jobs': again, 'at': utcnow()})
-    return again
+    if late:
+        store.event('late_retry', {'jobs': late, 'memory_available_gib': round(free, 2), 'at': utcnow()})
+        print('LATE RETRY: %d photo(s) stopped earlier by a busy Core I/O are read again (%.1f GiB free)'
+              % (len(late), free), flush=True)
+    return again + late
 
 
 def session(store, cfg, credential_fd, poll=5.0, clock=time.time, sleep=time.sleep):
@@ -170,9 +254,13 @@ def session(store, cfg, credential_fd, poll=5.0, clock=time.time, sleep=time.sle
         del credentials
         started = clock()
         last_retry = started
+        last_memory = 0.0
         write_status(root, 'session', 'running', since=started)
         while not stop['flag']:
             sleep(poll)
+            if clock() - last_memory >= 60:
+                last_memory = clock()
+                log_memory(root, clock)
             if clock() - last_retry > 120:
                 last_retry = clock()
                 requeue_soft(store)

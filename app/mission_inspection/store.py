@@ -252,6 +252,13 @@ class Store:
         out['result'] = json.loads(out['result']) if out['result'] else None
         return out
 
+    def jobs_in_state(self, state, limit=5000):
+        """Every job in one state (oldest first), not only the newest N of all jobs."""
+        with self.connection() as db:
+            ids = [r[0] for r in db.execute('SELECT id FROM jobs WHERE state=? ORDER BY created LIMIT ?',
+                                            (state, int(limit)))]
+        return [self.job(i) for i in ids]
+
     def jobs(self, limit=200):
         with self.connection() as db:
             ids = [r[0] for r in db.execute('SELECT id FROM jobs ORDER BY created DESC LIMIT ?', (int(limit),))]

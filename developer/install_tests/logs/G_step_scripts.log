@@ -1,0 +1,129 @@
+
+######## CONFIGURE (option 1, rear port)
+How is this computer connected to the robot?
+  1) Cable in Spot's rear ethernet port (robot 10.0.0.3; this computer needs a 10.0.0.x address, see README)
+  2) The robot's own Wi-Fi (robot 192.168.80.3)
+  3) The robot is on the site network (you type its IP)
+  4) The robot's payload network (Core I/O 192.168.50.5, like the NUC)
+Saved /tmp/kits/G/robot.conf
+Robot: steps-test  Core I/O: spot@10.0.0.3 port 20022
+Testing the connection (the Core I/O password of user 'spot' may be asked) ...
+Warning: Permanently added '[10.0.0.3]:20022' (ED25519) to the list of known hosts.
+CONNECTED to vm
+Key installed for spot@10.0.0.3 (sudo will still ask the password once per install).
+Next:  bash linux/CHECK.sh
+exit=0
+# written by CONFIGURE.sh 2026-12-09T16:27:52Z; no passwords are stored
+ROBOT_NAME='steps-test'
+SITE='OC-TEST'
+COREIO_USER=spot
+COREIO_HOST='10.0.0.3'
+COREIO_PORT=20022
+
+######## CHECK
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+  OK       robot API 192.168.50.3:443 reachable from the Core I/O
+  INFO     no kit installed yet
+  INFO     no asset table (optional)
+
+PREFLIGHT: 7 item(s) MISSING (see above)
+exit=0
+
+######## INSTALL_BASE with the split base
+Robot: steps-test  Core I/O: spot@10.0.0.3 port 20022
+== Is the base already on the Core I/O?
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+  MISSING  image inspection-qwen:xavier-r35.4.1-coreio2
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+BASE: 5 item(s) MISSING
+== Copying what the Core I/O still needs (up to 10 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
+   If it stops, run this again: the copy continues where it stopped.
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: checking it on this computer ...
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz.part00: copying 250 MB
+Progress meter enabled
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz.part00: on the Core I/O (250 MB)
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz.part01: copying 250 MB
+Progress meter enabled
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz.part01: on the Core I/O (250 MB)
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz.part02: copying 100 MB
+Progress meter enabled
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz.part02: on the Core I/O (100 MB)
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: checking it on this computer ...
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: copying 40 MB
+Progress meter enabled
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: on the Core I/O (40 MB)
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: checking it on this computer ...
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: copying 40 MB
+Progress meter enabled
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: on the Core I/O (40 MB)
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: checking it on this computer ...
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: copying 40 MB
+Progress meter enabled
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: on the Core I/O (40 MB)
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: checking it on this computer ...
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: copying 40 MB
+Progress meter enabled
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: on the Core I/O (40 MB)
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+== 1/4 checking the uploaded files against SHA256SUMS (a few minutes)
+  joining inspection-qwen_xavier-r35.4.1-coreio2.tar.gz from 3 parts
+  OK       image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz
+  OK       models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  OK       models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+  OK       models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
+  OK       models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+== 2/4 Docker image
+  loading inspection-qwen:xavier-r35.4.1-coreio2 (10 to 25 minutes) ...
+Loaded image: inspection-qwen:xavier-r35.4.1-coreio2
+== 3/4 model files -> /data/home/spot/vlm-trial/models
+  4 model file(s) placed
+== 4/4 check
+  OK       image inspection-qwen:xavier-r35.4.1-coreio2 (sha256:fakeimageid)
+  OK       model 4b: files match /data/home/spot/vlm-trial/models/4b/SHA256SUMS
+  OK       model 2b: files match /data/home/spot/vlm-trial/models/2b/SHA256SUMS
+BASE: OK
+Uploaded copy removed (/data/home/spot/gauge-ai/base_upload). INSTALL_BASE: DONE
+Next:  bash linux/INSTALL.sh
+exit=0
+image loaded: yes
+/data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: OK
+/data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: OK
+/data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: OK
+/data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: OK
+base_upload removed
+
+######## INSTALL_BASE again (nothing to do)
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+BASE: OK
+Base already installed. Nothing to do. Next:  bash linux/INSTALL.sh
+
+######## INSTALL (stops at the ARM64 library step on x86)
+Copying the kit to the Core I/O ...
+Kit unpacked: 1.6.3
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+STOPPED: /data is not a mounted volume on this machine; is this the Core I/O?
+
+######## ASSET_TABLE
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+bash: /data/home/spot/gauge-ai/app/service/coreio.sh: No such file or directory
+Asset table in place: 787 rows (previous kept as assets.csv.previous)
+
+######## STATUS
+Robot: steps-test  Core I/O: spot@10.0.0.3 port 20022
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+bash: /data/home/spot/gauge-ai/app/service/coreio.sh: No such file or directory
+
+######## EXPORT_BASE
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Removed the export copy on the Core I/O.
+EXPORT_BASE: DONE. Upload the whole folder /tmp/exp_g to OneDrive (keep the folder structure).
+
+######## SUPPORT
+exit=0
+support_steps-test_20261209_082904.txt

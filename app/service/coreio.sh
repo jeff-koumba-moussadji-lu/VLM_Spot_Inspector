@@ -34,8 +34,28 @@ boot_args() {
     "$PY" -m mission_inspection.service --kit "$APP" --data "$DATA" --config "$CONFIG" --user spot
 }
 
+# "$HOME_DIR/previous" is the version ROLLBACK goes back to. Installing the SAME version again (a second run, or a run
+# after a stop) must not put the copy being reinstalled there and lose the older one, so only a different version is
+# kept, and an installed copy without a VERSION file (unfinished) never replaces it. Installing a different version
+# keeps the one installed now.
+keep_previous() {
+  local incoming="$1" now new back
+  [[ -d "$APP" ]] || return 0
+  now=$(tr -d '[:space:]' < "$APP/VERSION" 2>/dev/null || true)
+  new=$(tr -d '[:space:]' < "$incoming/VERSION" 2>/dev/null || true)
+  if [[ -d "$HOME_DIR/previous" && ( -z "$now" || "$now" == "$new" ) ]]; then
+    back=$(tr -d '[:space:]' < "$HOME_DIR/previous/VERSION" 2>/dev/null || true)
+    rm -rf "$APP"
+    if [[ -z "$now" ]]; then say "The installed copy has no version (an unfinished install?); it is replaced. ROLLBACK still goes back to ${back:-?} ($HOME_DIR/previous)"
+    else say "Installing ${new} again; ROLLBACK still goes back to ${back:-?} ($HOME_DIR/previous)"; fi
+  else
+    rm -rf "$HOME_DIR/previous"; mv "$APP" "$HOME_DIR/previous"
+    say "Previous version ${now:-?} kept at $HOME_DIR/previous ($(date -u +%Y%m%dT%H%M%SZ)); ROLLBACK goes back to it"
+  fi
+}
+
 cmd_install() {
-  local incoming="$HOME_DIR/incoming/app" stamp image root
+  local incoming="$HOME_DIR/incoming/app" image root
   [[ -d "$incoming/mission_inspection" ]] || die "No new kit under $incoming (run INSTALL.sh from the NUC)"
   findmnt -n /data >/dev/null || die '/data is not a mounted volume on this machine; is this the Core I/O?'
   "$PY" -c 'import sys; assert sys.version_info[:2] >= (3, 8), sys.version' || die 'Python 3.8 or newer is required'
@@ -51,11 +71,7 @@ cmd_install() {
     [[ -f "$old/STOP.sh" ]] && ( cd "$old" && bash STOP.sh >/dev/null 2>&1 ) || true
   done
   say '== 3/6 put the new version in place'
-  if [[ -d "$APP" ]]; then
-    stamp=$(date -u +%Y%m%dT%H%M%SZ)
-    rm -rf "$HOME_DIR/previous"; mv "$APP" "$HOME_DIR/previous"
-    say "Previous version kept at $HOME_DIR/previous ($stamp)"
-  fi
+  keep_previous "$incoming"
   mv "$incoming" "$APP"; rmdir "$HOME_DIR/incoming" 2>/dev/null || true
   mkdir -p "$HOME_DIR/config" "$DATA"; chmod 700 "$HOME_DIR/config"
   say '== 4/6 libraries bundled with the kit (no internet needed)'
@@ -90,7 +106,9 @@ cmd_start()   { sudo docker start "$NAME" >/dev/null && say 'Started. It will al
 cmd_stop()    { sudo docker stop --time 60 "$NAME" >/dev/null && sudo docker rm -f "$MODEL_NAME" >/dev/null 2>&1 || true
                 say 'Stopped. It stays off (also after a reboot) until START is run. Photos and results are kept.'; }
 cmd_restart() { sudo docker restart --time 60 "$NAME" >/dev/null && say 'Restarted.'; }
-cmd_logs()    { sudo docker logs --tail 40 "$NAME" 2>&1 || true; tail -n 40 "$DATA/logs/service-session.log" 2>/dev/null || true; }
+cmd_logs()    {   # never asks for a password (1.6.5): a prompt inside SUPPORT's captured output can echo what is typed
+  sudo -n docker logs --tail 40 "$NAME" 2>&1 || say "(container log skipped: it needs sudo; the service log follows)"
+  tail -n 40 "$DATA/logs/service-session.log" 2>/dev/null || true; }
 cmd_status()  { py -m mission_inspection.service_report status --data "$DATA" --config "$CONFIG"
                 if sudo -n true 2>/dev/null; then
                   say "Boot service container: $(sudo docker inspect -f '{{.State.Status}} (restart policy {{.HostConfig.RestartPolicy.Name}})' "$NAME" 2>/dev/null || echo 'not installed')"

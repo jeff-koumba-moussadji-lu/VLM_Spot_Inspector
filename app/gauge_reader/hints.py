@@ -35,11 +35,17 @@ _ACTION_TAGS = [(r'(?<![A-Z])OCR[A-Z]{2,}', 'display'), (r'(?<![A-Z])PIVFN', 'ph
 # OCPB1A-LI241-1-10-42RA (level), F28-CGL113-RA.CHEMGUARD (gas monitor screen), FB1A-PI37%HCL-CDM-1RA (CDM gauge).
 # Measured on 762 PTZ inspections of 33 missions (2026-11-22 exports).
 _ISA_TAGS = [(r'(?:^|-)PI(?!VFN)(?=\d|[A-Z0-9%]*-CDM)', 'dial'), (r'(?:^|-)TI(?=\d)', 'none'),
+             (r'(?:^|-)AI(?=\d)', 'none'),   # acoustic-imager stop (OC19-2 OFA, 2026-12-10)
              (r'(?:^|-)OCR(?=\d)', 'display'), (r'(?:^|-)FI(?=\d)', 'rotameter'), (r'(?:^|-)LI(?=\d)', 'level'),
              (r'(?:^|-)CG[ALF](?=\d)', 'display'), (r'\bLIGHTS? STATUS\b', 'lamp')]
 NOT_INSPECTIONS = re.compile(r'^(interrupt mission|resume mission|waiting-for-entities|mission (start|end|paused))', re.I)
 BODY_CAMERAS = ('frontleft_fisheye_image', 'frontright_fisheye_image', 'left_fisheye_image', 'right_fisheye_image',
                 'back_fisheye_image', 'hand_color_image')
+# Instrument photos come from the Spot CAM PTZ. Every other image channel belongs to another extension or camera
+# (acoustic imager 'Acoustic-streaming-service_Soundsurface' / 'Acoustic_measurements', thermal 'spot-cam-ir-raw',
+# 'thermal-inspection_...'): 1.6.4 read those as displays (OC19-2 OFA missions of 2026-12-10, 2 images per acoustic
+# stop, 60-140 s each on a busy Core I/O). 1.6.5 reads only these channels.
+INSTRUMENT_CHANNELS = ('spot-cam-ptz',)
 
 
 def catalog():
@@ -211,11 +217,12 @@ def _hints_before_isa(asset_id=None, action_name=None, custom=None):
 
 
 def is_inspection(action_name, channel):
-    """False for the body-camera snapshots the mission stores when it pauses, resumes or waits."""
+    """False for the body-camera snapshots the mission stores when it pauses, resumes or waits, and for any image
+    that is not from an instrument camera (INSTRUMENT_CHANNELS): acoustic, thermal and other extensions' images."""
     if isinstance(action_name, str) and NOT_INSPECTIONS.match(action_name.strip()):
         return False
-    if isinstance(channel, str) and channel.strip().lower() in BODY_CAMERAS:
-        return False
+    if isinstance(channel, str) and channel.strip():
+        return channel.strip().lower() in INSTRUMENT_CHANNELS
     return True
 
 

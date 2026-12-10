@@ -1,0 +1,108 @@
+
+######## E1. INSTALL_ALL must stop at step 2, before copying or changing anything
+==== 2/6 Checking the Core I/O (changes nothing)
+== Core I/O check (changes nothing) — vm 2026-12-05T18:36:18Z
+  MISSING  /data is not a mounted volume: is this the Core I/O?
+  MISSING  /data free: 22 GB (need 25 GB for the base)
+  OK       memory available now: 7.0 GiB (the reader starts the 2B model when about 4.4 GiB are free, the 4B at about 7.3 GiB; below that it reads without the model)
+  OK       python3 3.13.18
+  OK       docker command present
+  (sudo password may be asked once)
+  OK       sudo works
+  OK       Docker root /data/docker_scratch (survives power cycles)
+  OK       nvidia container runtime listed
+  OK       image inspection-qwen:xavier-r35.4.1-coreio2 (sha256:fakeimageid)
+  OK       payload credential present (/opt/payload_credentials/payload_guid_and_secret)
+  INFO     service container spot-gauge-ai: running
+  MISSING  spot-gauge-ai is run by the Spot Extension 'vlm_spot_inspector' (web-portal install): uninstall it first: open https://<robot IP>:21443 (robot admin account) -> Extensions -> trash icon on VLM_Spot_Inspector and on VLM_Spot_Inspector_BASE. The program, settings, results, model files and Docker image stay on the robot; then run this again.
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+  OK       robot API 192.168.50.3:443 reachable from the Core I/O
+  MISSING  Spot Extension in /data/.extensions/VLM_Spot_Inspector (web-portal install): uninstall it first: open https://<robot IP>:21443 (robot admin account) -> Extensions -> trash icon on VLM_Spot_Inspector and on VLM_Spot_Inspector_BASE. The program, settings, results, model files and Docker image stay on the robot; then run this again.
+  MISSING  Spot Extension in /data/.extensions/VLM_Spot_Inspector_BASE (web-portal install): uninstall it first: open https://<robot IP>:21443 (robot admin account) -> Extensions -> trash icon on VLM_Spot_Inspector and on VLM_Spot_Inspector_BASE. The program, settings, results, model files and Docker image stay on the robot; then run this again.
+  INFO     no kit installed yet
+  INFO     no asset table (optional)
+
+PREFLIGHT: 9 item(s) MISSING (see above)
+STOPPED: VLM_Spot_Inspector is installed on this robot as a Spot Extension (web-portal install: /data/.extensions/VLM_Spot_Inspector /data/.extensions/VLM_Spot_Inspector_BASE). The script install would start a second reader next to it, so uninstall it first: open https://<robot IP>:21443 (robot admin account) -> Extensions -> trash icon on VLM_Spot_Inspector and on VLM_Spot_Inspector_BASE. The program, settings, results, model files and Docker image stay on the robot; then run this again.
+
+STOPPED: see above
+container still there: yes; docker rm calls: 0
+
+######## E2. same robot after the extensions are uninstalled in the portal (only the container label was left)
+==== 2/6 Checking the Core I/O (changes nothing)
+== Core I/O check (changes nothing) — vm 2026-12-05T18:36:19Z
+  MISSING  /data is not a mounted volume: is this the Core I/O?
+  MISSING  /data free: 22 GB (need 25 GB for the base)
+  OK       memory available now: 7.0 GiB (the reader starts the 2B model when about 4.4 GiB are free, the 4B at about 7.3 GiB; below that it reads without the model)
+  OK       python3 3.13.18
+  OK       docker command present
+  (sudo password may be asked once)
+  OK       sudo works
+  OK       Docker root /data/docker_scratch (survives power cycles)
+  OK       nvidia container runtime listed
+  OK       image inspection-qwen:xavier-r35.4.1-coreio2 (sha256:fakeimageid)
+  OK       payload credential present (/opt/payload_credentials/payload_guid_and_secret)
+  INFO     service container spot-gauge-ai: running
+  MISSING  spot-gauge-ai is run by the Spot Extension 'vlm_spot_inspector' (web-portal install): uninstall it first: open https://<robot IP>:21443 (robot admin account) -> Extensions -> trash icon on VLM_Spot_Inspector and on VLM_Spot_Inspector_BASE. The program, settings, results, model files and Docker image stay on the robot; then run this again.
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+  OK       robot API 192.168.50.3:443 reachable from the Core I/O
+  INFO     no kit installed yet
+  INFO     no asset table (optional)
+
+PREFLIGHT: 7 item(s) MISSING (see above)
+STOPPED: VLM_Spot_Inspector is installed on this robot as a Spot Extension (web-portal install: docker compose project vlm_spot_inspector). The script install would start a second reader next to it, so uninstall it first: open https://<robot IP>:21443 (robot admin account) -> Extensions -> trash icon on VLM_Spot_Inspector and on VLM_Spot_Inspector_BASE. The program, settings, results, model files and Docker image stay on the robot; then run this again.
+
+STOPPED: see above
+
+######## E3. after the portal removed its container too
+No VLM_Spot_Inspector Spot Extension on this robot: OK
+==== 3/6 Base: Docker image and model files
+  OK       image inspection-qwen:xavier-r35.4.1-coreio2 (sha256:fakeimageid)
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
+  MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+BASE: 4 item(s) MISSING
+Copying what the Core I/O still needs (up to 9.4 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
+If it stops, run INSTALL_ALL again: the copy continues where it stopped.
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: already on the robot, not copied
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: checking it on this computer ...
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: copying 40 MB
+Progress meter enabled
+  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: on the Core I/O (40 MB)
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: checking it on this computer ...
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: copying 40 MB
+Progress meter enabled
+  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf: on the Core I/O (40 MB)
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: checking it on this computer ...
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: copying 40 MB
+Progress meter enabled
+  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf: on the Core I/O (40 MB)
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: checking it on this computer ...
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: copying 40 MB
+Progress meter enabled
+  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf: on the Core I/O (40 MB)
+== 1/4 checking the uploaded files against SHA256SUMS (a few minutes)
+  OK       image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz (image already loaded on this robot)
+  OK       models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+  OK       models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+  OK       models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
+  OK       models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+== 2/4 Docker image
+  inspection-qwen:xavier-r35.4.1-coreio2 already present: not loaded again
+== 3/4 model files -> /data/home/spot/vlm-trial/models
+  4 model file(s) placed
+== 4/4 check
+  OK       image inspection-qwen:xavier-r35.4.1-coreio2 (sha256:fakeimageid)
+  OK       model 4b: files match /data/home/spot/vlm-trial/models/4b/SHA256SUMS
+  OK       model 2b: files match /data/home/spot/vlm-trial/models/2b/SHA256SUMS
+BASE: OK
+Uploaded copy removed (/data/home/spot/gauge-ai/base_upload). INSTALL_BASE: DONE
+
+==== 4/6 Program and boot service

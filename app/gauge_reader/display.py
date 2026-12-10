@@ -20,7 +20,7 @@ _ONE_NUMBER = re.compile(r'^([^\d]*?)([-+\u2212]?\d+(?:[.,]\d+)?)([^\d]*)$')
 
 _UNITS = [
     (r'^(?:a|amps?|amp|arms)$', 'A'), (r'^(?:ma)$', 'mA'), (r'^(?:hz)$', 'Hz'), (r'^(?:rpm|r/min)$', 'rpm'),
-    (r'^(?:v|volts?)$', 'V'), (r'^(?:vdc|busvdc|dcv)$', 'VDC'), (r'^(?:vac|acv)$', 'VAC'), (r'^(?:mv)$', 'mV'),
+    (r'^(?:v|volts?|vlts)$', 'V'), (r'^(?:vdc|busvdc|dcv)$', 'VDC'), (r'^(?:vac|acv)$', 'VAC'), (r'^(?:mv)$', 'mV'),
     (r'^(?:w|watts?)$', 'W'), (r'^(?:kw)$', 'kW'), (r'^(?:kwh)$', 'kWh'), (r'^(?:%|percent)$', '%'),
     (r'^(?:°c|℃|degc|ºc|oc|c)$', '°C'), (r'^(?:°f|℉|degf|ºf|of|f)$', '°F'),
     (r'^(?:l/min|lpm|l/m|lmin)$', 'L/min'), (r'^(?:l/h|lph)$', 'L/h'), (r'^(?:lfpm|fpm)$', 'LFPM'),

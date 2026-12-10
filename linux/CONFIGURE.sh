@@ -4,15 +4,17 @@
 set -Eeuo pipefail
 KIT=$(cd -- "$(dirname -- "$0")/.." && pwd)
 echo "How is this computer connected to the robot?"
-echo "  1) On the robot's payload network (NUC on the Core I/O / Spot ethernet; Core I/O at 192.168.50.5, port 22)"
-echo "  2) On the robot's own Wi-Fi access point (robot at 192.168.80.3, Core I/O through port 20022)"
-echo "  3) Robot is on the site network (its IP on that network, Core I/O through port 20022)"
-read -r -p "Choice [1/2/3]: " choice
+echo "  1) Cable in Spot's rear ethernet port (robot 10.0.0.3; this computer needs a 10.0.0.x address, see README)"
+echo "  2) The robot's own Wi-Fi (robot 192.168.80.3)"
+echo "  3) The robot is on the site network (you type its IP)"
+echo "  4) The robot's payload network (Core I/O 192.168.50.5, like the NUC)"
+read -r -p "Choice [1-4]: " choice
 case "$choice" in
-  1) HOST=192.168.50.5; PORT=22;;
+  1) HOST=10.0.0.3; PORT=20022;;
   2) HOST=192.168.80.3; PORT=20022;;
   3) read -r -p "Robot IP address on the site network: " HOST; PORT=20022;;
-  *) echo "STOPPED: answer 1, 2 or 3"; exit 2;;
+  4) HOST=192.168.50.5; PORT=22;;
+  *) echo "STOPPED: answer 1, 2, 3 or 4"; exit 2;;
 esac
 read -r -p "Robot name (label for you, e.g. spot-siteA-01): " NAME
 read -r -p "Site name (label, e.g. OC19): " SITE

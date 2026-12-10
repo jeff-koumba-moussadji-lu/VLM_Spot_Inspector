@@ -55,13 +55,16 @@ def _display_row(result, commissioned):
     for field in result.get('fields') or []:
         if not _number(field.get('value')):
             continue
-        ok = status == 'ok'
+        # a reader that checks each value on its own (keypad, 1.6.2) gives each field its status
+        own = field.get('status') if field.get('status') in ('ok', 'needs_review') and status != 'unreadable' else status
+        ok = own == 'ok'
         fields.append({'field_id': 'field-%d' % (len(fields) + 1),
                        'label': field.get('label') or 'Display value %d' % (len(fields) + 1),
                        'role': 'primary' if not fields else 'secondary',
                        'value': float(field['value']) if ok else None,
                        'candidate_value': None if ok else float(field['value']),
-                       'unit': field.get('unit'), 'status': status, 'method': 'display_text',
+                       'unit': field.get('unit'), 'status': own,
+                       'method': 'keypad_rows' if result.get('version') == 'keypad-1' else 'display_text',
                        'text': field.get('text'), 'source': 'display', 'marks_evidence': 'recognised_text'})
     if not fields and status != 'unreadable':
         status = 'unreadable'

@@ -1,0 +1,791 @@
+{
+ "labels": {
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-1-74RA": [
+   [
+    2930,
+    "rpm"
+   ],
+   [
+    49.4,
+    "Hz"
+   ],
+   [
+    66.5,
+    "A"
+   ]
+  ],
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-2-74RA": [
+   [
+    2807,
+    "rpm"
+   ],
+   [
+    47.3,
+    "Hz"
+   ],
+   [
+    61.2,
+    "A"
+   ]
+  ],
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-4-74RA": [
+   [
+    2795,
+    "rpm"
+   ],
+   [
+    47.1,
+    "Hz"
+   ],
+   [
+    61.1,
+    "A"
+   ]
+  ],
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-6-74RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-7-74RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-8-74RA": [
+   [
+    2802,
+    "rpm"
+   ],
+   [
+    47.2,
+    "Hz"
+   ],
+   [
+    60.3,
+    "A"
+   ]
+  ],
+  "MAIN|OC19-1_-_UPW_-_RO|OCPB1A-OCR242-6-30RA": [
+   [
+    3058,
+    "rpm"
+   ],
+   [
+    51.5,
+    "Hz"
+   ],
+   [
+    61.1,
+    "A"
+   ]
+  ],
+  "MAIN|OC19-1_-_UPW_-_RO|OCPB1A-OCR242-7-30RA": [
+   [
+    2858,
+    "rpm"
+   ],
+   [
+    48.1,
+    "Hz"
+   ],
+   [
+    55.4,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-4-00RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-5-00RA": [
+   [
+    956,
+    "rpm"
+   ],
+   [
+    32.1,
+    "Hz"
+   ],
+   [
+    104.3,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-1-15RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-10-15RA": [
+   [
+    1274,
+    "rpm"
+   ],
+   [
+    42.7,
+    "Hz"
+   ],
+   [
+    80.2,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-13-15RA": [
+   [
+    1275,
+    "rpm"
+   ],
+   [
+    42.7,
+    "Hz"
+   ],
+   [
+    78.9,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-2-15RA": [
+   [
+    1267,
+    "rpm"
+   ],
+   [
+    42.4,
+    "Hz"
+   ],
+   [
+    78.2,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-4-15RA": [
+   [
+    1268,
+    "rpm"
+   ],
+   [
+    42.5,
+    "Hz"
+   ],
+   [
+    80.3,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-5-15RA": [
+   [
+    1270,
+    "rpm"
+   ],
+   [
+    42.5,
+    "Hz"
+   ],
+   [
+    80.7,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-7-15RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-11-00RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-2-00RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-3-00RA": [
+   [
+    916,
+    "rpm"
+   ],
+   [
+    46.1,
+    "Hz"
+   ],
+   [
+    173.2,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-4-00RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-5-00RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-7-00RA": [
+   [
+    922,
+    "rpm"
+   ],
+   [
+    46.4,
+    "Hz"
+   ],
+   [
+    165.1,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - HRW PMP VFD|OCBC1-OCR117-1-00RA": [
+   [
+    1060,
+    "rpm"
+   ],
+   [
+    35.5,
+    "Hz"
+   ],
+   [
+    82.5,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - HRW PMP VFD|OCBC1-OCR117-3-00RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - HRW PMP VFD|OCBC1-OCR117-4-00RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - HRW PMP VFD|OCBC1-OCR117-5-00RA": [
+   [
+    1054,
+    "rpm"
+   ],
+   [
+    35.3,
+    "Hz"
+   ],
+   [
+    98.2,
+    "A"
+   ]
+  ],
+  "OC-RBT671-02-00|OC20-2 - BCP - SHW PMP VFD|OCBC1-OCR116-3-00RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-07-00|OC19-2 - OFA - Compressor (Mission 2)|OCPB1A-OCR118-3-20RA": [
+   [
+    0,
+    "rpm"
+   ],
+   [
+    0.0,
+    "Hz"
+   ],
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - Polish (Mission 2)|FB1A-OCR243-1-80RA": [
+   [
+    2778,
+    "rpm"
+   ],
+   [
+    46.5,
+    "Hz"
+   ],
+   [
+    52.6,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - Polish (Mission 2)|FB1A-OCR243-2-80RA": [
+   [
+    2757,
+    "rpm"
+   ],
+   [
+    46.1,
+    "Hz"
+   ],
+   [
+    48.2,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - Polish (Mission 2)|FB1A-OCR243-3-80RA": [
+   [
+    2766,
+    "rpm"
+   ],
+   [
+    46.3,
+    "Hz"
+   ],
+   [
+    48.3,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - Polish (Mission 2)|FB1A-OCR243-4-80RA": [
+   [
+    2760,
+    "rpm"
+   ],
+   [
+    46.2,
+    "Hz"
+   ],
+   [
+    50.3,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - Polish (Mission 2)|FB1A-OCR243-6-80RA": [
+   [
+    2775,
+    "rpm"
+   ],
+   [
+    46.5,
+    "Hz"
+   ],
+   [
+    49.9,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - Polish (Mission 2)|FB1A-OCR243-7-80RA": [
+   [
+    2771,
+    "rpm"
+   ],
+   [
+    46.4,
+    "Hz"
+   ],
+   [
+    52.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - UF (Mission 3)|FB1A-OCR104-3-50RA": [
+   [
+    1427,
+    "rpm"
+   ],
+   [
+    48.0,
+    "Hz"
+   ],
+   [
+    5.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - UF (Mission 3)|FB1A-OCR104-4-50RA": [
+   [
+    1006,
+    "rpm"
+   ],
+   [
+    34.0,
+    "Hz"
+   ],
+   [
+    8.4,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - VP (Mission 1)|FB1A-OCR243-1A-10RA": [
+   [
+    918,
+    "rpm"
+   ],
+   [
+    30.9,
+    "Hz"
+   ],
+   [
+    25.5,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - VP (Mission 1)|FB1A-OCR243-1A-10RB": [
+   [
+    917,
+    "rpm"
+   ],
+   [
+    30.8,
+    "Hz"
+   ],
+   [
+    25.3,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - VP (Mission 1)|FB1A-OCR243-1B-10RA": [
+   [
+    922,
+    "rpm"
+   ],
+   [
+    31.0,
+    "Hz"
+   ],
+   [
+    25.2,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - VP (Mission 1)|FB1A-OCR243-2A-10RA": [
+   [
+    952,
+    "rpm"
+   ],
+   [
+    32.0,
+    "Hz"
+   ],
+   [
+    25.8,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - VP (Mission 1)|FB1A-OCR243-2B-10RA": [
+   [
+    961,
+    "rpm"
+   ],
+   [
+    32.3,
+    "Hz"
+   ],
+   [
+    26.4,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - VP (Mission 1)|FB1A-OCR243-3A-10RA": [
+   [
+    1013,
+    "rpm"
+   ],
+   [
+    34.0,
+    "Hz"
+   ],
+   [
+    27.7,
+    "A"
+   ]
+  ],
+  "OC-RBT671-13-00|OC23 F42 PSSS - UPW - VP (Mission 1)|FB1A-OCR243-3B-10RA": [
+   [
+    1004,
+    "rpm"
+   ],
+   [
+    33.7,
+    "Hz"
+   ],
+   [
+    27.0,
+    "A"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-1-65RA": [
+   [
+    1496,
+    "rpm"
+   ],
+   [
+    50.0,
+    "Hz"
+   ],
+   [
+    4.6,
+    "A"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-1-77RA": [
+   [
+    70.0,
+    "%"
+   ],
+   [
+    0.7,
+    "A"
+   ],
+   [
+    0.0,
+    "mA"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-1-78RA": [
+   [
+    0.0,
+    "%"
+   ],
+   [
+    0.0,
+    "A"
+   ],
+   [
+    0.0,
+    "mA"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-2-78RA": [
+   [
+    90.0,
+    "%"
+   ],
+   [
+    3.9,
+    "A"
+   ],
+   [
+    0.0,
+    "mA"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-2-79-SEPRA": [
+   [
+    0.0,
+    "%"
+   ],
+   [
+    0.0,
+    "A"
+   ],
+   [
+    0.0,
+    "mA"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-VFD266-1-76RA": [
+   [
+    70.0,
+    "%"
+   ],
+   [
+    1.0,
+    "A"
+   ],
+   [
+    0.0,
+    "mA"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - SCW |OCPB1A-OCR282-1-00RA": [
+   [
+    0.41,
+    null
+   ],
+   [
+    1.17,
+    "A"
+   ],
+   [
+    687.3,
+    "VDC"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - SCW |OCPB1A-OCR282-1-10RA": [
+   [
+    13.23,
+    "A"
+   ]
+  ],
+  "OC-RBT671-16-00|OC19-1 - IWS - SCW |OCPB1A-OCR282-2-10RA": [
+   [
+    18.39,
+    "A"
+   ],
+   [
+    667.59,
+    "VDC"
+   ],
+   [
+    274.22,
+    "V"
+   ]
+  ]
+ },
+ "unsure": [
+  "OC-RBT671-02-00|OC20-2 - BCP - SHW Trim PMP VFD|OCBC1-OCR116-2-20RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-11-15RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-12-15RA",
+  "OC-RBT671-16-00|OC19-1 - UPW - PUMP|OCPB1A-OCR420-2-70RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-3-15RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-6-15RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-1-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-10-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-10-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-13-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-9-00RA",
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-2-79-MXRA",
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1B-OCR266-2-95RA"
+ ],
+ "nothing": [
+  "OC-RBT671-02-00|OC20-2 - BCP - SHW Trim PMP VFD|OCBC1-OCR116-1-20RA",
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-3-74RA",
+  "OC-RBT671-07-00|OC19-2 - OFA - Compressor (Mission 2)|OCPB1A-OCR118-1-20RA",
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-5-74RA",
+  "MAIN|OC19-1_-_UPW_-_MMF|OCPB1A-OCR241-6-05RA",
+  "OC-RBT671-07-00|OC19-2 - OFA - Compressor (Mission 2)|OCPB1A-OCR118-2-20RA",
+  "MAIN|OC19-1_-_UPW_-_RO|OCPB1A-OCR242-1-30RA",
+  "MAIN|OC19-1_-_UPW_-_RO|OCPB1A-OCR242-2-30RA",
+  "MAIN|OC19-1_-_UPW_-_RO|OCPB1A-OCR242-3-30RA",
+  "MAIN|OC19-1_-_UPW_-_RO|OCPB1A-OCR242-4-30RA",
+  "MAIN|OC19-1_-_UPW_-_RO|OCPB1A-OCR242-5-30RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-2-00RA",
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-2-79RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-9-00RA",
+  "OC-RBT671-16-00|OC19-1 - UPW - PUMP|OCPB1A-OCR420-1-70RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-8-15RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-8-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - SHW PMP VFD|OCBC1-OCR116-1-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - SHW PMP VFD|OCBC1-OCR116-2-00RA"
+ ],
+ "small_not_judged": [
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-1-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-11-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-12-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-14-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-15-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-16-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-6-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-7-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Chiller PMP VFD|OCBC1-OCR111-8-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser FAN VFD|OCBC1-OCR114-9-15RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-12-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - Condenser PMP VFD|OCBC1-OCR114-13-00RA",
+  "OC-RBT671-02-00|OC20-2 - BCP - HRW PMP VFD|OCBC1-OCR117-2-00RA",
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-1-79-SEPRA",
+  "OC-RBT671-16-00|OC19-1 - IWS - HF Press A|OCPB1A-OCR266-2-65RA"
+ ]
+}

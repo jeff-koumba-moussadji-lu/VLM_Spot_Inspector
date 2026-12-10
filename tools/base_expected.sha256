@@ -1,0 +1,5 @@
+5c1005ae5e15715316435b1c37f2426e5c25b29ead98664937a8ed500ec802c2  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz
+f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82  models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae  models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d  models/4b/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf
+66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a  models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf

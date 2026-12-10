@@ -1,0 +1,18 @@
+
+######## I1. sites/DEFAULT present: no table question; answers are connection, names, base, password
+Asset table: sites/ALL_SITES/assets.csv (the package's table)
+==== 1/6 Connecting
+Robot: spot-I  Core I/O: spot@10.0.0.3 port 20022
+Connected; login key installed.
+
+==== 2/6 Checking the Core I/O (changes nothing)
+exit=1
+
+######## I2. sites/DEFAULT naming a missing folder: stops before connecting
+
+STOPPED: sites/DEFAULT names NO_SUCH_SITE, which has no assets.csv: use the full package again
+exit=1
+
+######## I3. CHECK_PACKAGE reports it
+  INFO     sites/DEFAULT was changed after the package was made (fine if someone edited the site table on purpose)
+  MISSING  sites/DEFAULT names NO_SUCH_SITE, which has no assets.csv
