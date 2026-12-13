@@ -1,3 +1,17 @@
+# VLM_Spot_Inspector 1.6.7 — release notes (2026-12-13)
+
+* **Dual-gauge panels: both gauges are found.** `guided.pick_rims` compares whole sets of similar-sized,
+  non-overlapping rims (most rims first, then summed rank). Before, the best single circle was taken first and the
+  others had to be 0.55 x its radius and outside it, so a large faint arc (the dryer dome) could hide the real
+  gauges: on 07-00 the dryer's dual panels (`OCPB1A-PI212-*-30RC`) gave only one value or none on 4 of 25 photos
+  (10-11 Dec). Offline with 1.6.7: 34 of 34 dual-panel photos of the four dryer runs read both gauges.
+* Cross-check (same gauges, two independent photos: close-up RA/RB vs wide RC, 45 pairs): mean difference 1.3 psi,
+  median 1.2, largest 4.5 psi on 0-200 psi gauges.
+* No other change in results on the 465 PTZ photos of 26 missions (4 robots): one more READ (that same panel).
+* Tests: `tests/test_v167.py` (3). Suite: 667 passed, the same 5 baseline failures.
+
+---
+
 # VLM_Spot_Inspector 1.6.6 — release notes (2026-12-10)
 
 Checked on 26 missions of 4 robots (OC-RBT671-02-00 OC20-2 BCP, 07-00 OC19-2 OFA, 13-00 OC23 F42 PSSS UPW, OC19-1

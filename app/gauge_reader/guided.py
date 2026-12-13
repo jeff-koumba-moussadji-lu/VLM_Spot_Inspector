@@ -43,20 +43,34 @@ def _shift(geometry, dx, dy):
 
 
 def pick_rims(gray, count):
-    """The ``count`` separate, similar-sized rims with the best support, left to right."""
+    """The ``count`` separate, similar-sized rims with the best support, left to right.
+
+    Sets are compared whole (1.6.7): the set that holds the most similar-sized, non-overlapping rims wins, then the
+    one with the best summed rank. Before, the best single circle was taken first and every other rim had to be at
+    least 0.55 x its radius and outside it, so a large faint arc (the dome of a dryer, OCPB1A-PI212-4-30RC, r 406 px)
+    hid both real gauges (r 181-182 px, support 0.91-0.93) and only one or none was read.
+    """
     h = gray.shape[0]
     rank = lambda c: c['support'] * min(1.0, c['r'] / (0.30 * h)) * (0.25 + 0.75 * c.get('visible', 1.0))
     circles = sorted(dial_mod.find_circles(gray), key=lambda c: -rank(c))
-    chosen = []
-    for c in circles:
-        if chosen and c['r'] < 0.55 * chosen[0]['r']:
-            continue
-        if any(math.hypot(c['cx'] - k['cx'], c['cy'] - k['cy']) < 0.9 * (c['r'] + k['r']) for k in chosen):
-            continue
-        chosen.append(c)
-        if len(chosen) == count:
-            break
-    return sorted(chosen, key=lambda c: c['cx'])
+
+    def apart(c, chosen):
+        return all(math.hypot(c['cx'] - k['cx'], c['cy'] - k['cy']) >= 0.9 * (c['r'] + k['r']) for k in chosen)
+
+    best, best_key = [], None
+    for anchor in circles[:12]:
+        chosen = [anchor]
+        for c in circles:
+            if len(chosen) == count:
+                break
+            if c is anchor or not 0.75 <= c['r'] / anchor['r'] <= 1.0 / 0.75:
+                continue
+            if apart(c, chosen):
+                chosen.append(c)
+        key = (len(chosen), sum(rank(c) for c in chosen))
+        if best_key is None or key > best_key:
+            best, best_key = chosen, key
+    return sorted(best, key=lambda c: c['cx'])
 
 
 def _plate_text(image, circle, line_ocr_fn):
