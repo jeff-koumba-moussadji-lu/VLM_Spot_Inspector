@@ -35,5 +35,43 @@ class PickRims(unittest.TestCase):
         self.assertEqual(len(rims), 1)
 
 
+
+class MemoryGate(unittest.TestCase):
+    def setUp(self):
+        from mission_inspection import worker
+        self.w = worker
+        self.gib = worker.GIB
+
+    def test_normal_robot_starts_at_2_1(self):
+        ok, level, gate = self.w.memory_gate(2.3 * self.gib, None, 0)
+        self.assertTrue(ok)
+        ok, level, gate = self.w.memory_gate(2.0 * self.gib, gate, 10)
+        self.assertFalse(ok)
+        self.assertEqual(level, 2.1)
+
+    def test_a_robot_that_never_reaches_2_1_reads_after_an_hour_at_1_95(self):
+        gate = None
+        for t in range(0, 3600, 60):
+            ok, level, gate = self.w.memory_gate(2.0 * self.gib, gate, t)
+            self.assertFalse(ok)
+        ok, level, gate = self.w.memory_gate(2.0 * self.gib, gate, 3600)
+        self.assertTrue(ok)
+        self.assertEqual(level, 1.95)
+        ok, level, gate = self.w.memory_gate(2.0 * self.gib, gate, 3700)      # stays at the lower level
+        self.assertTrue(ok)
+        ok, level, gate = self.w.memory_gate(1.8 * self.gib, gate, 3800)      # never below guard + reader
+        self.assertFalse(ok)
+        ok, level, gate = self.w.memory_gate(2.4 * self.gib, gate, 3900)      # back to normal once 2.1 is seen
+        self.assertEqual(gate, {'since': None, 'low': False})
+
+    def test_a_walk_shorter_than_an_hour_does_not_lower_the_level(self):
+        gate = None
+        for t in range(0, 3000, 60):
+            ok, level, gate = self.w.memory_gate(1.0 * self.gib, gate, t)
+        ok, level, gate = self.w.memory_gate(2.0 * self.gib, gate, 3000)
+        self.assertFalse(ok)
+        self.assertEqual(level, 2.1)
+
+
 if __name__ == '__main__':
     unittest.main()

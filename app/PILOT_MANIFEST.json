@@ -1,6 +1,6 @@
 {
   "schema": "project-gauge-ai/pilot-manifest/1",
-  "version": "1.6.7",
+  "version": "1.6.8",
   "files": {
     "CHECK.sh": {
       "before": [
@@ -335,9 +335,10 @@
         "5fe7ab7c3c925c6f1d47fa17f07fcbd92f1ff58fd50e0765b4f6fe8c7dabb8a8",
         "b44ef67eece63057bd13b264592133662fd0e282f98fe0c5a768e2c649f91197",
         "2c4b4748435664bc0a68225ab318ce2104ade58fce6a198a65869c5c29b242d2",
-        "8d95de7615fc294a53b85a831f67bc9a3829d3aa247b23b821df159c256d1694"
+        "8d95de7615fc294a53b85a831f67bc9a3829d3aa247b23b821df159c256d1694",
+        "a14739bdc167cbfb33f10410c9843a206626088f22b2874d9c09c86143f2a4e6"
       ],
-      "after": "a14739bdc167cbfb33f10410c9843a206626088f22b2874d9c09c86143f2a4e6",
+      "after": "3d1b8f19c3dfc4e9cc84bb6b05022b0704e28f5610232a29b070d76673b6f115",
       "mode": 384
     },
     "mission_inspection/__main__.py": {
@@ -705,9 +706,10 @@
         "98aec0ec729af879bbfd35748a8106b5dbef052683776060fd1bed1169bfde0e",
         "758ebcbc1827079f8f54eb1ceedbd081ed80502f78a1b3a25602d7fa7eeb1818",
         "345cfa34588daf924cb4c2f8bf19c765d7680ae9cca2ec59ba4e32c5dab0c58a",
-        "00cca666186aa326434e5e13007852a93ef1ebbe9c5959f4678b95319e0babf2"
+        "00cca666186aa326434e5e13007852a93ef1ebbe9c5959f4678b95319e0babf2",
+        "8f457e4952771f553504e02b5ea257f77c595cdc5fb855d02800a137cae3638e"
       ],
-      "after": "8f457e4952771f553504e02b5ea257f77c595cdc5fb855d02800a137cae3638e",
+      "after": "bb76020a640a20a41dbc1719c65c34e027c4987151bf01d21cfecea045a76f57",
       "mode": 384
     }
   }

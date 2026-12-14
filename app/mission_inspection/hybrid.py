@@ -20,7 +20,7 @@ from pathlib import Path
 from .gauge_adapter import MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS, _number, build_row, plain
 from .util import atomic_bytes, atomic_json, clean_error, confined, read_json
 
-VERSION = '1.6.7'
+VERSION = '1.6.8'
 SCHEMA = 'project-gauge-ai/hybrid-reading/1'
 CLASSICAL_BUDGET = 90.0
 MODEL_ONLY = ('level', 'tote', 'rotameter', 'lamp', 'scene')

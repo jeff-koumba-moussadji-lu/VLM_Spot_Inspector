@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VLM_Spot_Inspector 1.6.7 — helper that runs ON THE CORE I/O (uploaded by the Linux/Windows scripts).
+# VLM_Spot_Inspector 1.6.8 — helper that runs ON THE CORE I/O (uploaded by the Linux/Windows scripts).
 #   coreio_tools.sh preflight                 what is present / missing on this Core I/O (changes nothing)
 #   coreio_tools.sh install-base <folder>     load the Docker image and place the model files from an uploaded base folder
 #                                             (files the robot already has may be left out; split files *.partNN are joined)

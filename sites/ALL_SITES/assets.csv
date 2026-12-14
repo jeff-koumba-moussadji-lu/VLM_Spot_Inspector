@@ -109,16 +109,16 @@ FB1A-PI243-2A-10RA,dial,1,0,100,psi,,,
 FB1A-PI243-2A-40RA,dial,1,-100,150,kPa,,,"compound gauge, vacuum side negative; check unit on site"
 FB1A-PI243-2B-10RA,dial,1,0,100,psi,,,
 FB1A-PI243-2B-40RA,dial,1,-100,150,kPa,,,"compound gauge, vacuum side negative; check unit on site"
-FB1A-PI243-2B-40RB,dial,1,0,600,psi,,,
+FB1A-PI243-2B-40RB,dial,1,0,600,kPa,,,face: 0-600 kPa (large numbers) with an outer 0-85 psi ring; checked on the 3 Dec photos
 FB1A-PI243-2C-40RA,dial,1,-100,150,kPa,,,
-FB1A-PI243-2C-40RB,dial,1,0,600,psi,,,
+FB1A-PI243-2C-40RB,dial,1,0,600,kPa,,,face: 0-600 kPa (large numbers) with an outer 0-85 psi ring; checked on the 3 Dec photos
 FB1A-PI243-3A-10RA,dial,1,0,100,psi,,,
 FB1A-PI243-3A-40RA,dial,1,-100,150,kPa,,,
-FB1A-PI243-3A-40RB,dial,1,0,600,psi,,,
+FB1A-PI243-3A-40RB,dial,1,0,600,kPa,,,face: 0-600 kPa (large numbers) with an outer 0-85 psi ring; checked on the 3 Dec photos
 FB1A-PI243-3B-10RA,dial,1,0,100,psi,,,
 FB1A-PI243-3B-10RB,dial,1,0,100,psi,,,
-FB1A-PI243-3B-40RA,dial,1,0,600,psi,,,
-FB1A-PI243-3B-40RB,dial,1,0,600,psi,,,
+FB1A-PI243-3B-40RA,dial,1,-100,150,kPa,,,compound gauge like 3A-40RA (photo of 3 Dec blurred)
+FB1A-PI243-3B-40RB,dial,1,0,600,kPa,,,face: 0-600 kPa (large numbers) with an outer 0-85 psi ring; checked on the 3 Dec photos
 OC33-PI111-4-00RA,dial,1,0,200,psi,,,
 OC33-PI111-4-00RB,dial,1,0,200,psi,,,
 OC33-PI111-5-00RA,dial,1,0,200,psi,,,

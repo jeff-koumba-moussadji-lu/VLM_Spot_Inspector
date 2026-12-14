@@ -37,7 +37,8 @@ RETRY_LIMIT = 2             # attempts for a photo whose reading was cut off by 
 # (usually once the mission is over), up to LATE_RETRY_LIMIT attempts in total.
 LATE_RETRY_LIMIT = 6
 LATE_RETRY_AFTER = 600      # seconds since its last attempt
-LATE_RETRY_MEMORY = 2.1     # GiB free for a retry = the worker's start headroom (worker.START_HEADROOM_GIB)
+LATE_RETRY_MEMORY = 1.95    # GiB free to queue a retry = the worker's lowest start level (worker.START_FALLBACK_GIB);
+                            # the worker itself decides when to start it
 # A photo stopped by the memory guard (other extensions using the Core I/O while the robot walks) is read again,
 # without an attempt limit, whenever the Core I/O has the room, for GUARD_RETRY_HOURS after it was taken. 1.6.4 never
 # retried these at all: the failed attempt's diagnostic was stored as the job's result, and only jobs without a

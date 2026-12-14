@@ -1,6 +1,6 @@
 
 ######## B1. INSTALL_ALL; the sftp copy of the image is killed once mid-file (as when the cable or Wi-Fi drops)
-(test: image at 154844160 bytes on the Core I/O: killing the copy)
+(test: image at 152232960 bytes on the Core I/O: killing the copy)
 ==== 3/6 Base: Docker image and model files
   MISSING  image inspection-qwen:xavier-r35.4.1-coreio2
   MISSING  model 4b: /data/home/spot/vlm-trial/models/4b/Qwen3VL-4B-Instruct-Q4_K_M.gguf
@@ -8,13 +8,13 @@
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
 BASE: 5 item(s) MISSING
-Copying what the Core I/O still needs (up to 9.4 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
+Copying what the Core I/O still needs (up to 10 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
 If it stops, run INSTALL_ALL again: the copy continues where it stopped.
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: checking it on this computer ...
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: copying 600 MB
 Progress meter enabled
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: the copy stopped; trying again in 5 s
-  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: continuing at 156 of 600 MB
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: continuing at 154 of 600 MB
 Progress meter enabled
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: on the Core I/O (600 MB)
   models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: checking it on this computer ...
@@ -61,9 +61,9 @@ image loaded: yes
 base_upload removed
 
 ######## B2. fresh robot again; the whole INSTALL_ALL is stopped mid-image (window closed), then run again
-(test: image at 256158720 bytes: stopping INSTALL_ALL and everything it started)
+(test: image at 251458560 bytes: stopping INSTALL_ALL and everything it started)
 Terminated
-on the Core I/O after the stop: 256680960 bytes of 600101748
+on the Core I/O after the stop: 252241920 bytes of 600101748
 
 ######## B2 run again (saved robot)
 ==== 3/6 Base: Docker image and model files
@@ -73,10 +73,10 @@ on the Core I/O after the stop: 256680960 bytes of 600101748
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
 BASE: 5 item(s) MISSING
-Copying what the Core I/O still needs (up to 9.4 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
+Copying what the Core I/O still needs (up to 10 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
 If it stops, run INSTALL_ALL again: the copy continues where it stopped.
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: checking it on this computer ...
-  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: continuing at 258 of 600 MB
+  image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: continuing at 253 of 600 MB
 Progress meter enabled
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: on the Core I/O (600 MB)
   models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: checking it on this computer ...

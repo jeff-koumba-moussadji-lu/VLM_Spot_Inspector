@@ -1,3 +1,27 @@
+# VLM_Spot_Inspector 1.6.8 — release notes (2026-12-13)
+
+Final check before the fleet: every READ value of 614 photos (26 missions of 02-00, 07-00, 13-00, 16-00; the four
+07-00 dryer runs of 10-11 Dec; the two 07-00 lab missions of 9 Dec) was looked at on the photo.
+* **A value read on another, smaller scale is not accepted.** When the numbers read stop below 35 % of the top of
+  the scale in the asset record, the reading goes to REVIEW (press_200_01, 9 Dec 19:41: the inner 0-14 bar ring of a
+  0-200 psi gauge cut off at the bottom gave READ 7.13 psi; the gauge showed about 104).
+* **A unit is not relabelled silently.** If the reader saw another unit and the printed scale does not confirm the
+  record, the reading goes to REVIEW instead of taking the record's unit.
+* **Asset table:** FB1A-PI243-2B/2C/3A/3B-40RB are 0-600 **kPa** gauges (outer 0-85 psi ring), not 0-600 psi; 13-00
+  sent 550 and 543 as psi. FB1A-PI243-3B-40RA is a compound -100..150 kPa gauge like 3A-40RA.
+* **Robots that never reach 2.1 GiB free** (more extensions than 07-00) start photos at 1.95 GiB after an hour of
+  waiting (guard 1.5 + reader peak 0.42); a photo that still crosses the guard is read again later.
+  (`worker.memory_gate`, `START_FALLBACK_GIB`; late retries queue at 1.95 GiB.)
+* SUPPORT.ps1 saved with Windows line endings.
+* Audit result: 162 READ dial values and 20 READ keypad screens. Wrong: the press_200_01 value (now REVIEW), two
+  kPa gauges sent as psi (value right, unit fixed in the table), one keypad current 50.2 A where the blurred photo
+  may show 50.3. Close-up vs wide shots of the same dryer gauges: mean difference 1.3 psi (45 pairs). Nothing
+  else changed on the 614 photos.
+* Tests: `tests/test_v168.py` (5), memory-gate tests in `test_v167.py`. Suite: 675 passed, the same 5 baseline
+  failures.
+
+---
+
 # VLM_Spot_Inspector 1.6.7 — release notes (2026-12-13)
 
 * **Dual-gauge panels: both gauges are found.** `guided.pick_rims` compares whole sets of similar-sized,

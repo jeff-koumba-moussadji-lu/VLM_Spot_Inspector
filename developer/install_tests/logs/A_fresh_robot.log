@@ -1,6 +1,6 @@
 
 ######## A1. INSTALL_ALL (Linux), fresh robot, new computer, rear port 10.0.0.3:20022, sudo needs the password, link about 30 MB/s
-VLM_Spot_Inspector 1.6.4: install everything on one robot
+VLM_Spot_Inspector 1.6.7: install everything on one robot
 
 How is this computer connected to the robot?
   1) Cable in Spot's rear ethernet port (robot 10.0.0.3)
@@ -19,10 +19,10 @@ Robot: spot-A  Core I/O: spot@10.0.0.3 port 20022
 Connected; login key installed.
 
 ==== 2/6 Checking the Core I/O (changes nothing)
-== Core I/O check (changes nothing) — vm 2026-12-09T21:09:53Z
+== Core I/O check (changes nothing) — vm 2026-12-14T01:39:28Z
   MISSING  /data is not a mounted volume: is this the Core I/O?
-  MISSING  /data free: 19 GB (need 25 GB for the base)
-  OK       memory available now: 7.4 GiB (the reader starts the 2B model when about 4.4 GiB are free, the 4B at about 7.3 GiB; below that it reads without the model)
+  MISSING  /data free: 11 GB (need 25 GB for the base)
+  OK       memory available now: 7.5 GiB (the reader starts the 2B model when about 4.4 GiB are free, the 4B at about 7.3 GiB; below that it reads without the model)
   OK       python3 3.13.18
   OK       docker command present
   (sudo password may be asked once)
@@ -91,11 +91,11 @@ BASE: OK
 Uploaded copy removed (/data/home/spot/gauge-ai/base_upload). INSTALL_BASE: DONE
 
 ==== 4/6 Program and boot service
-Kit unpacked: 1.6.4
+Kit unpacked: 1.6.7
 STOPPED: /data is not a mounted volume on this machine; is this the Core I/O?
 
 STOPPED: the program install failed (see above)
-exit=1  (77 s)
+exit=1  (81 s)
 
 ######## A1 result on the Core I/O
 image loaded: yes
@@ -126,10 +126,10 @@ Robot: spot-A  Core I/O: spot@10.0.0.3 port 20022
 Login key already accepted by the Core I/O.
 
 ==== 2/6 Checking the Core I/O (changes nothing)
-== Core I/O check (changes nothing) — vm 2026-12-09T21:11:10Z
+== Core I/O check (changes nothing) — vm 2026-12-14T01:42:30Z
   MISSING  /data is not a mounted volume: is this the Core I/O?
-  MISSING  /data free: 18 GB (need 25 GB for the base)
-  OK       memory available now: 7.3 GiB (the reader starts the 2B model when about 4.4 GiB are free, the 4B at about 7.3 GiB; below that it reads without the model)
+  MISSING  /data free: 10 GB (need 25 GB for the base)
+  OK       memory available now: 7.1 GiB (the reader starts the 2B model when about 4.4 GiB are free, the 4B at about 7.3 GiB; below that it reads without the model)
   OK       python3 3.13.18
   OK       docker command present
   (sudo password may be asked once)

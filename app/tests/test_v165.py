@@ -115,7 +115,8 @@ class Headroom(unittest.TestCase):
         # guard 1.5 + reader peak 0.41 GiB < start headroom <= resting free memory on a shared Core I/O (2.2-2.5)
         self.assertGreaterEqual(worker.START_HEADROOM_GIB, 1.5 + 0.41)
         self.assertLessEqual(worker.START_HEADROOM_GIB, 2.2)
-        self.assertEqual(service.LATE_RETRY_MEMORY, worker.START_HEADROOM_GIB)
+        self.assertEqual(service.LATE_RETRY_MEMORY, worker.START_FALLBACK_GIB)
+        self.assertGreaterEqual(worker.START_FALLBACK_GIB, 1.5 + 0.42)
 
 
 if __name__ == '__main__':

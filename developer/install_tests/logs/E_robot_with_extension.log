@@ -1,9 +1,9 @@
 
 ######## E1. INSTALL_ALL must stop at step 2, before copying or changing anything
 ==== 2/6 Checking the Core I/O (changes nothing)
-== Core I/O check (changes nothing) — vm 2026-12-05T18:36:18Z
+== Core I/O check (changes nothing) — vm 2026-12-14T01:45:19Z
   MISSING  /data is not a mounted volume: is this the Core I/O?
-  MISSING  /data free: 22 GB (need 25 GB for the base)
+  MISSING  /data free: 11 GB (need 25 GB for the base)
   OK       memory available now: 7.0 GiB (the reader starts the 2B model when about 4.4 GiB are free, the 4B at about 7.3 GiB; below that it reads without the model)
   OK       python3 3.13.18
   OK       docker command present
@@ -33,9 +33,9 @@ container still there: yes; docker rm calls: 0
 
 ######## E2. same robot after the extensions are uninstalled in the portal (only the container label was left)
 ==== 2/6 Checking the Core I/O (changes nothing)
-== Core I/O check (changes nothing) — vm 2026-12-05T18:36:19Z
+== Core I/O check (changes nothing) — vm 2026-12-14T01:45:20Z
   MISSING  /data is not a mounted volume: is this the Core I/O?
-  MISSING  /data free: 22 GB (need 25 GB for the base)
+  MISSING  /data free: 11 GB (need 25 GB for the base)
   OK       memory available now: 7.0 GiB (the reader starts the 2B model when about 4.4 GiB are free, the 4B at about 7.3 GiB; below that it reads without the model)
   OK       python3 3.13.18
   OK       docker command present
@@ -69,7 +69,7 @@ No VLM_Spot_Inspector Spot Extension on this robot: OK
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
 BASE: 4 item(s) MISSING
-Copying what the Core I/O still needs (up to 9.4 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
+Copying what the Core I/O still needs (up to 10 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
 If it stops, run INSTALL_ALL again: the copy continues where it stopped.
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: already on the robot, not copied
   models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf: checking it on this computer ...

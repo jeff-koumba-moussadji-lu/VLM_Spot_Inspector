@@ -148,6 +148,9 @@ def _calibration(hint):
     return cal
 
 
+SMALL_SCALE = 0.35   # numbers read up to less than 35 % of the record's top: another scale
+
+
 def _apply_hint(result, hint):
     """Check an automatic reading against the scale and unit the Orbit asset record states.
 
@@ -174,6 +177,10 @@ def _apply_hint(result, hint):
         fits = False
     if span and hi is not None and (value > hi + 0.05 * span or (lo is not None and value < lo - 0.05 * span)):
         fits = False
+    if hi is not None and top is not None and hi > 0 and top < SMALL_SCALE * hi:
+        # the numbers read stop far below the record's top: the pointer was read on another, smaller scale
+        # (press_200_01, 9 Dec: the inner 0-14 bar ring of a 0-200 psi gauge cut off at the bottom gave 7.13 'psi')
+        fits = False
     if not fits:
         notes.append('This reading was taken on a scale %s-%s; the Orbit asset record describes %s-%s%s'
                      % (_g(bottom), _g(top), _g(lo), _g(hi), (' ' + unit) if unit else ''))
@@ -186,6 +193,10 @@ def _apply_hint(result, hint):
     if unit and result.get('unit') != unit:
         if result.get('unit') is not None:
             notes.append('Unit %s from the Orbit asset record (the reader had picked %s)' % (unit, result['unit']))
+            if not confirmed and result['status'] == 'ok':
+                # the printed scale does not confirm the record and the reader saw another unit: the value may
+                # belong to that unit's scale, so it is not relabelled silently
+                result['status'] = 'needs_review'
         notes[:] = [n for n in notes if 'Unit not established' not in n and 'unit unverified' not in n.lower()]
         result['unit'] = unit
         readings[0]['unit'] = unit

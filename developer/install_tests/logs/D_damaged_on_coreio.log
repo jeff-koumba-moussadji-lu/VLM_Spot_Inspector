@@ -7,7 +7,7 @@
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
 BASE: 5 item(s) MISSING
-Copying what the Core I/O still needs (up to 9.4 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
+Copying what the Core I/O still needs (up to 10 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
 If it stops, run INSTALL_ALL again: the copy continues where it stopped.
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: checking it on this computer ...
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: copying 600 MB
@@ -45,7 +45,7 @@ STOPPED: installing the base did not finish (see above). Run INSTALL_ALL again: 
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/Qwen3VL-2B-Instruct-Q4_K_M.gguf
   MISSING  model 2b: /data/home/spot/vlm-trial/models/2b/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
 BASE: 5 item(s) MISSING
-Copying what the Core I/O still needs (up to 9.4 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
+Copying what the Core I/O still needs (up to 10 GB: about 10 minutes on the rear ethernet cable, much longer on Wi-Fi).
 If it stops, run INSTALL_ALL again: the copy continues where it stopped.
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: checking it on this computer ...
   image/inspection-qwen_xavier-r35.4.1-coreio2.tar.gz: on the Core I/O (600 MB)

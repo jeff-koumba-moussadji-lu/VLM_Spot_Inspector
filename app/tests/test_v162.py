@@ -161,7 +161,7 @@ if __name__ == '__main__':
 class V164(unittest.TestCase):
     def test_late_retry_runs_on_a_shared_core_io(self):
         self.assertLessEqual(service.LATE_RETRY_MEMORY, 2.5)      # OC-RBT671-07-00 idles at 2.5 GiB (9 Dec)
-        self.assertGreaterEqual(service.LATE_RETRY_MEMORY, 2.0)   # never below the worker's start headroom
+        self.assertGreaterEqual(service.LATE_RETRY_MEMORY, 1.92)  # guard 1.5 + reader peak 0.42
 
     def test_quantities_switch_the_keypad_reader_on(self):
         specs = hybrid.keypad_specs({'quantities': ['speed', 'frequency', 'current']})

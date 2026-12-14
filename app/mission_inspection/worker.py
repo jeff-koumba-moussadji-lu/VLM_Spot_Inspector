@@ -93,6 +93,12 @@ SOFT_FAILURE_LIMIT = 3
 # GiB while the robot walks and is 2.2-2.5 GiB at rest (OC-RBT671-07-00, 2026-12-09/10), so photos wait during the
 # walk and are read when the robot is at rest instead of being stopped by the guard half-way.
 START_HEADROOM_GIB = 2.1
+# A Core I/O whose free memory never reaches 2.1 GiB (more extensions than 07-00) would never read. After
+# START_FALLBACK_AFTER seconds of waiting the worker starts at START_FALLBACK_GIB: the guard + the reader's usual peak.
+# A photo that still crosses the guard is simply read again later (1.6.5), so the worst case is a retry, never a
+# robot short of memory. Below START_FALLBACK_GIB STATUS says the robot has too little memory for the reader.
+START_FALLBACK_GIB = 1.95
+START_FALLBACK_AFTER = 3600   # longer than a mission walk, during which free memory is low on any shared robot
 
 
 def gauge_entry(job, registry):
@@ -206,6 +212,23 @@ def asset_context(store, job, wait=8.0, sleep=time.sleep):
         if hasattr(store, 'action_channels') else []
     found['companions'] = [c for c in channels if COMPANION.search(c)][:8]
     return found
+
+
+def memory_gate(free_bytes, gate, now):
+    """(start now?, the level in GiB, the new gate state). ``gate`` = {'since': time waiting began or None,
+    'low': this robot never reaches START_HEADROOM_GIB at rest}."""
+    gate = dict(gate or {'since': None, 'low': False})
+    if free_bytes >= START_HEADROOM_GIB * GIB:
+        return True, START_HEADROOM_GIB, {'since': None, 'low': False}
+    level = START_FALLBACK_GIB if gate['low'] else START_HEADROOM_GIB
+    if free_bytes >= level * GIB:
+        return True, level, gate
+    if gate['since'] is None:
+        gate['since'] = now
+    if not gate['low'] and now - gate['since'] >= START_FALLBACK_AFTER:
+        gate['low'] = True
+        return free_bytes >= START_FALLBACK_GIB * GIB, START_FALLBACK_GIB, gate
+    return False, level, gate
 
 
 # Channels of other inspection extensions. A stop that stores one of these is a thermal or acoustic inspection: its PTZ
@@ -542,6 +565,7 @@ def work(store, args):
                                          getattr(args, 'expected_model_run', None) is not None)
     completed, attempted, soft_failures = 0, 0, 0
     paused_for_memory = False
+    mem_gate = {'since': None, 'low': False}
     inference_lock = source / 'state/inference.lock'
     if gauge and not (source / 'state').is_dir():
         inference_lock = store.root / 'gauge-inference.lock'
@@ -575,11 +599,19 @@ def work(store, args):
                     continue
                 return
             # A disabled/pressured model never prevents the separate collector from queuing data.
-            if memory().get('MemAvailable', 0) < START_HEADROOM_GIB * GIB:
-                status('paused', reason='Waiting for %.1f GiB free (other extensions busy)' % START_HEADROOM_GIB)
+            free = memory().get('MemAvailable', 0)
+            was_low = mem_gate['low']
+            enough, start_gib, mem_gate = memory_gate(free, mem_gate, time.monotonic())
+            if mem_gate['low'] and not was_low:
+                # this Core I/O does not reach 2.1 GiB free at rest: it starts photos at the lower level from now on
+                store.event('low_memory_robot', {'free_gib': round(free / GIB, 2), 'start_gib': start_gib})
+            if not enough:
+                reason = ('Waiting for %.2f GiB free (other extensions busy)' % start_gib if not mem_gate['low']
+                          else 'Too little memory for the reader: waiting for %.2f GiB free' % start_gib)
+                status('paused', reason=reason)
                 if not paused_for_memory:
-                    print('Worker waiting: less than %.1f GiB available before starting an image.'
-                          % START_HEADROOM_GIB, flush=True)
+                    print('Worker waiting: less than %.2f GiB available before starting an image.' % start_gib,
+                          flush=True)
                 paused_for_memory = True
                 if args.watch:
                     time.sleep(5)

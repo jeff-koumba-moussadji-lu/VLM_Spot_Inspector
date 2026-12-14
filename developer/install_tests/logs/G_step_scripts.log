@@ -13,7 +13,7 @@ CONNECTED to vm
 Key installed for spot@10.0.0.3 (sudo will still ask the password once per install).
 Next:  bash linux/CHECK.sh
 exit=0
-# written by CONFIGURE.sh 2026-12-09T16:27:52Z; no passwords are stored
+# written by CONFIGURE.sh 2026-12-14T01:45:35Z; no passwords are stored
 ROBOT_NAME='steps-test'
 SITE='OC-TEST'
 COREIO_USER=spot
@@ -105,7 +105,7 @@ Base already installed. Nothing to do. Next:  bash linux/INSTALL.sh
 
 ######## INSTALL (stops at the ARM64 library step on x86)
 Copying the kit to the Core I/O ...
-Kit unpacked: 1.6.3
+Kit unpacked: 1.6.7
 Pseudo-terminal will not be allocated because stdin is not a terminal.
 STOPPED: /data is not a mounted volume on this machine; is this the Core I/O?
 
@@ -126,4 +126,4 @@ EXPORT_BASE: DONE. Upload the whole folder /tmp/exp_g to OneDrive (keep the fold
 
 ######## SUPPORT
 exit=0
-support_steps-test_20261209_082904.txt
+support_steps-test_20261213_174552.txt
