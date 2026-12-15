@@ -1,6 +1,6 @@
 # VLM_Spot_Inspector: developer guide
 
-For people who change the code. Technicians only need the top-level `README.md`.
+For people who change the code. Technicians only need the top-level `README.md` and `docs/`.
 
 ## Branches
 
@@ -27,7 +27,8 @@ git checkout dev
 | `tools/coreio_tools.sh` | Core I/O helper for the install scripts: preflight, base install/export, kit unpack, asset table, rollback. |
 | `windows/` | `*.cmd` (double-click) → `ps/*.ps1` (PowerShell 5.1+; built-in `ssh`, `scp`, `tar`). `ps/_robot.ps1` is shared. |
 | `linux/` | `*.sh`; `_robot.sh` is shared. Same commands as Windows. |
-| `sites/` | Asset-table template, OC19 example, `TAGS.md` (Orbit metadata tags). |
+| `sites/` | The asset table of every site (`ALL_SITES/`), the template, `TAGS.md` (Orbit metadata tags). |
+| `docs/` | The user documentation: how it works, install, daily use, troubleshooting, asset table, build and release, accuracy. |
 | `developer/` | This guide, release notes, `refresh_checksums.py`, `make_release.sh`, install tests, the offline bench, older reference docs. |
 | `app/gauge_reader/keypad.py` | Drive keypad screens (1.6.2): rows read one by one, speed and frequency checked against motor physics. |
 | `tools/base_expected.sha256` | Checksums of the base exported from the OC19 pilot robot on 2 Dec 2026 (pinned). |
