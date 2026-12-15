@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# For the person preparing the technicians' package (on the NUC, where the base exported from the pilot robot is):
+# For the person preparing the technicians' package (Linux, e.g. the NUC; on Windows: windows\MAKE_PACKAGE.cmd):
 # puts the base INSIDE this package, opens every base file to prove it is complete, records that, and checks the
 # whole package. The technicians then get ONE folder (or ONE zip) with everything: scripts, base, site tables, docs.
 #     bash linux/MAKE_PACKAGE.sh ~/Robot_Backup_2026-12-02/VLM_Spot_Inspector_BASE
@@ -23,6 +23,15 @@ if [ "$SRC" != "$DST" ]; then
   need=$(du -sb "$SRC" | cut -f1); [ "$ZIP" = 1 ] && need=$((need * 2))
   free=$(df -PB1 "$KIT" | awk 'NR==2 {print $4}')
   [ "$free" -gt $((need + 500000000)) ] || die "not enough free space next to the package: need $((need / 1000000000 + 1)) GB"
+fi
+
+if [ ! -f "$KIT/PACKAGE_FILES.sha256" ]; then
+  # code downloaded from GitHub has no file list yet: list every code file with its checksum, as it is here
+  echo "== the code files get their checksum list (PACKAGE_FILES.sha256), taken from this folder as it is"
+  ( cd "$KIT" && find . -type f ! -name PACKAGE_FILES.sha256 ! -path './VLM_Spot_Inspector_BASE/*' ! -path './.git/*' \
+      ! -path '*/__pycache__/*' ! -path '*/.pytest_cache/*' ! -path './developer/install_tests/logs/*' \
+      ! -name robot.conf ! -name .known_hosts ! -name 'support_*' ! -name '*.copying' -print0 \
+    | LC_ALL=C sort -z | xargs -0 sha256sum | sed 's#  \./#  #' > PACKAGE_FILES.sha256 )
 fi
 
 echo "== 1/5 the base goes inside the package: $DST"

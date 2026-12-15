@@ -2,22 +2,6 @@
 
 For people who change the code. Technicians only need the top-level `README.md` and `docs/`.
 
-## Branches
-
-| Branch | What is on it | Rule |
-|---|---|---|
-| `main` | What technicians download (Code → Download ZIP). | Only versions that ran on a robot. |
-| `dev` | Work in progress. | Change here; merge into `main` after a robot run. |
-
-Both branches have the same layout. Publishing a tested `dev` to `main`:
-
-```
-git checkout main
-git merge dev
-git push
-git checkout dev
-```
-
 ## Layout
 
 | Path | |
@@ -29,7 +13,7 @@ git checkout dev
 | `linux/` | `*.sh`; `_robot.sh` is shared. Same commands as Windows. |
 | `sites/` | The asset table of every site (`ALL_SITES/`), the template, `TAGS.md` (Orbit metadata tags). |
 | `docs/` | The user documentation: how it works, install, daily use, troubleshooting, asset table, build and release, accuracy. |
-| `developer/` | This guide, release notes, `refresh_checksums.py`, `make_release.sh`, install tests, the offline bench, older reference docs. |
+| `developer/` | This guide, release notes, `refresh_checksums.py`, `make_release.sh`, `merge_tables.py`, install tests, the offline bench, the accuracy tools of the Dec 2026 review. |
 | `app/gauge_reader/keypad.py` | Drive keypad screens (1.6.2): rows read one by one, speed and frequency checked against motor physics. |
 | `tools/base_expected.sha256` | Checksums of the base exported from the OC19 pilot robot on 2 Dec 2026 (pinned). |
 | `tools/check_base_files.py` | Opens the base files: Docker image layer by layer (as `docker load`), GGUF headers and lengths. |
@@ -50,9 +34,11 @@ reader is installed, since both would run a container named `spot-gauge-ai`.
 
 **Packages.** `bash developer/make_release.sh <out>` builds `VLM_Spot_Inspector_<version>_TECHNICIAN.zip` from the
 files in git and writes `PACKAGE_FILES.sha256` into it (Windows has no Python, so CHECK_PACKAGE compares
-checksums from that list). On the NUC, `linux/MAKE_PACKAGE.sh <base> --zip` puts the base inside, opens it
-(`tools/check_base_files.py`), writes `BASE_CHECKED.txt`, runs CHECK_PACKAGE and writes the FULL zip (stored, image in
-parts under 4 GB). Package tests: `developer/install_tests/` (test H: base inside the package).
+checksums from that list). `linux/MAKE_PACKAGE.sh <base> --zip` (Linux) or `windows\MAKE_PACKAGE.cmd <base> -Zip` (Windows) puts the base
+inside, checks it, writes `BASE_CHECKED.txt`, runs CHECK_PACKAGE and writes the FULL zip (stored, image in parts under
+4 GB). Linux opens every base file (`tools/check_base_files.py`); Windows compares every file with the pinned
+checksums of the 2 Dec export, and opens them too when Python 3 is installed (a different base requires it).
+Package tests: `developer/install_tests/` (test H: base inside the package).
 
 The scripts in `windows/` and `linux/` run on the technician's computer. They never run the reader. They
 reach the Core I/O over SSH (port 22 on the payload network, 20022 through the robot), upload
@@ -104,7 +90,7 @@ off unless `"live_service": true`, because Spot waits at inspections that call i
 
 ```
 cd app
-python -m pytest -q tests        # 753 on main (1.5.0), 755 on dev (1.5.1)
+python -m pytest -q tests        # 1.6.8: 675 passed; 5 known failures need the robot's OCR models
 ```
 
 Python 3.8+ with numpy, opencv and onnxruntime for the reader tests. The robot itself needs nothing installed:
@@ -112,7 +98,7 @@ the ARM64 wheels are in `app/vision_wheels` and `app/sdk_wheels`.
 
 Offline accuracy: `developer/bench/` (x86 + GPU; see its RUN_BENCH.md). The offline replay does not reproduce
 the robot's pointer search exactly (Temp_ashcroft_08: robot 75.1, replay 352). **Check every accuracy change on
-a robot before merging into `main`.**
+a robot before handing out a new package.**
 
 ## Changing the version
 
@@ -121,7 +107,7 @@ The version is in `VERSION`, `app/VERSION`, `app/mission_inspection/__init__.py`
 **any** file in `app/`, refresh the checksums, or the install on the robot stops:
 
 ```
-python3 developer/refresh_checksums.py app 1.5.1
+python3 developer/refresh_checksums.py app 1.6.9
 python3 app/VERIFY_PACKAGE.py
 ```
 

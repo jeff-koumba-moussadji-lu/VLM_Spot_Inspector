@@ -89,7 +89,7 @@ else
   if [ "$DEEP" = 0 ] && [ "$PROBLEMS" = "$before" ]; then
     if [ -f "$BASE/BASE_CHECKED.txt" ] && diff -q <(sums_lines "$BASE/SHA256SUMS" | sort) \
          <(sums_lines "$BASE/BASE_CHECKED.txt" | sort) >/dev/null; then
-      ok "Docker image opened and found complete when the package was made ($(head -1 "$BASE/BASE_CHECKED.txt" | tr -d '\r'))"
+      ok "base files checked complete when the package was made ($(head -1 "$BASE/BASE_CHECKED.txt" | tr -d '\r'))"
     else
       info "the Docker image was not opened yet (only compared): run  bash linux/CHECK_PACKAGE.sh --deep  once"
     fi

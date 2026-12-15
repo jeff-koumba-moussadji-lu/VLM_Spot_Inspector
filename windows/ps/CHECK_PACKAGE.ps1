@@ -100,7 +100,7 @@ if (-not (Test-Path -LiteralPath $Base) -and -not $given) {
     $opened = ($a.Count -gt 0) -and (($a -join ';') -eq ($b -join ';'))
   }
   if ($script:Problems -ne $before) { }
-  elseif ($opened) { Ok ("Docker image and model files opened and found complete when the package was made ({0})" -f (Get-Content -LiteralPath $checked -TotalCount 1)) }
+  elseif ($opened) { Ok ("base files checked complete when the package was made ({0})" -f (Get-Content -LiteralPath $checked -TotalCount 1)) }
   else { Info 'the Docker image was not opened yet, only compared (on the NUC: bash linux/CHECK_PACKAGE.sh --deep)' }
 }
 

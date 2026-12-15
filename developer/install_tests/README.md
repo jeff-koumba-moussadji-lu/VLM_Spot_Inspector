@@ -6,7 +6,7 @@ on one Linux machine (as root): user `spot` with a password and password-protect
 `/usr/local/bin/docker`, and the link limited to about 30 MB/s (`tc`), close to NUC <-> Core I/O.
 It is not a robot: the program install stops at the bundled ARM64 libraries (step 4), as expected on x86.
 
-Results of 4 Dec are in `logs/`: fresh robot, second run, copy killed mid-file, whole run stopped and run again,
+Tested on 4 Dec (logs not kept in the repository): fresh robot, second run, copy killed mid-file, whole run stopped and run again,
 image in parts with the models already on the robot, damaged part refused, damaged file on the Core I/O removed and
 copied again, robot with the web-portal extension refused, wrong password, unreachable Wi-Fi address, step-by-step
 scripts. The Windows scripts were not run (no PowerShell in that session).

@@ -2,6 +2,9 @@
 
 Final check before the fleet: every READ value of 614 photos (26 missions of 02-00, 07-00, 13-00, 16-00; the four
 07-00 dryer runs of 10-11 Dec; the two 07-00 lab missions of 9 Dec) was looked at on the photo.
+* **Packaging (15 Dec):** the package can now be built on Windows too (`windows\MAKE_PACKAGE.cmd <base> -Zip`),
+  as well as on Linux. Both create the file list (`PACKAGE_FILES.sha256`) when the code comes straight from GitHub.
+  The documentation is in `docs/`; old notes and test logs were removed from the repository. No change to the reader.
 * **A value read on another, smaller scale is not accepted.** When the numbers read stop below 35 % of the top of
   the scale in the asset record, the reading goes to REVIEW (press_200_01, 9 Dec 19:41: the inner 0-14 bar ring of a
   0-200 psi gauge cut off at the bottom gave READ 7.13 psi; the gauge showed about 104).
